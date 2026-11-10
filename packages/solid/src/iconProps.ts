@@ -14,7 +14,6 @@ export const LOCAL_PROP_KEYS = [
   'class',
   'icon',
   'iconNode',
-  'absoluteStrokeWidth',
   'nonScalingStroke',
 ] as const;
 
@@ -36,7 +35,6 @@ export const getIconBuildParams = (
   width: props.width ?? props.size ?? globalProps.size,
   height: props.height ?? props.size ?? globalProps.size,
   strokeWidth: props.strokeWidth ?? globalProps.strokeWidth,
-  absoluteStrokeWidth: props.absoluteStrokeWidth ?? globalProps.absoluteStrokeWidth,
   nonScalingStroke: props.nonScalingStroke ?? globalProps.nonScalingStroke,
   className: mergeClasses('lucide-icon', globalProps.class, props.class),
   hasA11yProp: hasA11yProp(rest),

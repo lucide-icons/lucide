@@ -4,17 +4,12 @@ export const LucideContext = createContext<{
   size?: number | string;
   color?: string;
   strokeWidth?: number | string;
-  /**
-   * @deprecated Use `nonScalingStroke` instead.
-   */
-  absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string;
 }>({
   size: 24,
   color: 'currentColor',
   strokeWidth: 2,
-  absoluteStrokeWidth: false,
   nonScalingStroke: false,
   class: '',
 });
@@ -24,10 +19,6 @@ interface LucideProviderProps {
   size?: number | string;
   color?: string;
   strokeWidth?: number | string;
-  /**
-   * @deprecated Use `nonScalingStroke` instead.
-   */
-  absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string;
 }
@@ -37,7 +28,6 @@ export function LucideProvider(props: LucideProviderProps) {
     'size',
     'color',
     'strokeWidth',
-    'absoluteStrokeWidth',
     'nonScalingStroke',
     'class',
   ]);

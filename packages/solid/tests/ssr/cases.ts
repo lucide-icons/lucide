@@ -20,7 +20,6 @@ export interface PropCase {
     size?: number;
     color?: string;
     strokeWidth?: number;
-    absoluteStrokeWidth?: boolean;
     nonScalingStroke?: boolean;
     class?: string;
   };
@@ -31,8 +30,6 @@ export const propCases: Record<string, PropCase> = {
   size: { props: { size: 48 } },
   'width and height': { props: { width: 16, height: '2em' } },
   'color and stroke width': { props: { color: 'red', strokeWidth: 1.5 } },
-  'absolute stroke width': { props: { size: 48, absoluteStrokeWidth: true } },
-  'absolute stroke width with a CSS size': { props: { size: '1em', absoluteStrokeWidth: true } },
   'non-scaling stroke': { props: { nonScalingStroke: true } },
   class: { props: { class: 'my-icon  lucide extra' } },
   'aria-label': { props: { 'aria-label': 'Home' } },
@@ -51,9 +48,9 @@ export const propCases: Record<string, PropCase> = {
     props: {},
     provider: { size: 32, color: 'green', strokeWidth: 3, class: 'from-provider' },
   },
-  'provider non-scaling and absolute': {
+  'provider non-scaling': {
     props: { size: 12 },
-    provider: { absoluteStrokeWidth: true, nonScalingStroke: true },
+    provider: { nonScalingStroke: true },
   },
   'props override provider': {
     props: { size: 20, color: 'purple', class: 'own', strokeWidth: 1 },
