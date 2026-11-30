@@ -1,0 +1,31 @@
+{
+  "name": "@lucide/integration-solid-solid-start",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.declarations.json",
+    "test:browser": "vitest run",
+    "check": "pnpm build && pnpm typecheck && pnpm test:browser"
+  },
+  "dependencies": {
+    "@solidjs/meta": "catalog:solid1",
+    "@solidjs/router": "catalog:solid1",
+    "@solidjs/start": "catalog:",
+    "lucide-solid": "workspace:*",
+    "nitro": "catalog:",
+    "solid-js": "catalog:solid1"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-solid": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-solid": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

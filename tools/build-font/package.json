@@ -3,16 +3,27 @@
   "description": "A internal used package to build the font.",
   "private": true,
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "main.ts",
+  "type": "module",
   "scripts": {
-    "start": "node ./main.mjs"
+    "start": "node ./src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "fs-extra": "^11.2.0",
-    "minimist": "^1.2.8",
-    "svgtofont": "^6.0.0"
+    "@vercel/blob": "catalog:",
+    "fs-extra": "catalog:",
+    "minimist": "catalog:",
+    "oslllo-svg-fixer": "catalog:",
+    "svgtofont": "catalog:"
+  },
+  "devDependencies": {
+    "@lucide/helpers": "workspace:*",
+    "@types/fs-extra": "catalog:",
+    "@types/minimist": "catalog:",
+    "@types/node": "catalog:"
   }
 }

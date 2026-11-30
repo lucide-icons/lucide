@@ -1,0 +1,34 @@
+name: Icon preview
+description: Writes a preview image for every added or changed icon into the pull request description, between the "Icon preview" markers.
+
+inputs:
+  pr-number:
+    description: Number of the pull request to update.
+    required: true
+  head-sha:
+    description: Head commit SHA of the pull request, used to bust GitHub's image cache.
+    required: true
+  added-files:
+    description: Space-separated list of added icon files, relative to the repository root.
+    required: true
+  changed-files:
+    description: >-
+      Space-separated list of added, modified and renamed icon files, relative to the repository
+      root. Deleted files should be left out.
+    required: true
+  github-token:
+    description: 'GitHub token with `pull-requests: write` permission to edit the description.'
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Update PR description
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/updatePullRequestDescriptionPreview.mts"
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+        ADDED_FILES: ${{ inputs.added-files }}
+        CHANGED_FILES: ${{ inputs.changed-files }}

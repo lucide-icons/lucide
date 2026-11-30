@@ -1,0 +1,29 @@
+{
+  "name": "@lucide/integration-solid-2-vite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.declarations.json",
+    "test:browser": "vitest run",
+    "check": "pnpm build && pnpm typecheck && pnpm test:browser"
+  },
+  "dependencies": {
+    "@lucide/solid": "workspace:*",
+    "@solidjs/meta": "catalog:solid2",
+    "@solidjs/router": "catalog:solid2",
+    "@solidjs/web": "catalog:solid2",
+    "solid-js": "catalog:solid2"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "catalog:solid2",
+    "@solidjs/vite-plugin": "catalog:solid2",
+    "@vitest/browser-playwright": "catalog:",
+    "filesystem-routing": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}
