@@ -9,7 +9,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 18H4a2 2 0 01-2-2v-4.5a2 2 0 012-2h6.5" />
-  <circle cx="16" cy="12" r="2" />
-  <circle cx="16" cy="12" r="6" />
+  <path d="M12 14.472V18a2 2 0 01-2 2H5.914a2 2 0 01-2-2v-3.606" />
+  <path d="M12 16h8a2 2 0 002-2v-4a2 2 0 00-2-2h-6.341" />
+  <circle cx="8" cy="10" r="2" />
+  <circle cx="8" cy="10" r="6" />
 </svg>

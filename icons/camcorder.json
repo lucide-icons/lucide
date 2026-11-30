@@ -1,7 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "HACENE-IHAB"
+    "HACENE-IHAB",
+    "karsa-mistmere"
   ],
   "use-cases": [
     "Marking video recording controls in camera apps",
