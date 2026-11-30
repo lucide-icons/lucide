@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, cleanup } from '@solidjs/testing-library';
 import { createSignal, flush } from 'solid-js';
 import { Edit2, Grid, Pen, Droplet, House, LucideProvider } from '../src/lucide-solid';
+import { expectSameNodes } from './expectSameNodes';
 
 describe('Using lucide icon components', () => {
   it('should render a component', () => {
@@ -132,7 +133,7 @@ describe('Using lucide icon components', () => {
     flush();
 
     expect(container.firstElementChild).toBe(svg);
-    expect([...svg.children]).toEqual(paths);
+    expectSameNodes(svg.children, paths);
     expect(svg).toHaveAttribute('width', '48');
     expect(svg).toHaveAttribute('height', '48');
     expect(svg).toHaveAttribute('stroke', 'red');

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, inject, it, vi } from 'vitest'
 import { createSignal, flush } from 'solid-js';
 import { hydrate } from '@solidjs/web';
 import HydrationApp, { initialAppProps } from './HydrationApp';
+import { expectSameNodes } from '../expectSameNodes';
 
 // Installs `_$HY`, as the script Solid's server adds to the page would.
 new Function(inject('hydrationScript'))();
@@ -50,7 +51,7 @@ describe('Hydrating server-rendered icons', () => {
     expect(warn).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
     // Hydration reused every server-rendered element instead of creating new ones.
-    expect([...container.querySelectorAll('svg, svg *')]).toEqual(serverNodes);
+    expectSameNodes(container.querySelectorAll('svg, svg *'), serverNodes);
 
     const house = container.querySelector('.lucide-house')!;
     expect(house).toHaveAttribute('width', '24');
@@ -79,5 +80,15 @@ describe('Hydrating server-rendered icons', () => {
     expect(house.querySelector('path')).not.toHaveAttribute('vector-effect');
     expect(warn).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
+  });
+
+  it('rejects re-created nodes in the reuse check', () => {
+    const serverNodes = [...container.querySelectorAll('svg, svg *')];
+    for (const svg of container.querySelectorAll('svg')) svg.replaceWith(svg.cloneNode(true));
+    const clones = container.querySelectorAll('svg, svg *');
+
+    // Same markup, different nodes: structural equality can't tell them apart.
+    expect([...clones]).toEqual(serverNodes);
+    expect(() => expectSameNodes(clones, serverNodes)).toThrow();
   });
 });

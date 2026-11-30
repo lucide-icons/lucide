@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import solidPlugin from '@solidjs/vite-plugin';
 
@@ -23,6 +24,12 @@ export default defineConfig({
           name: 'ssr',
           include: ['tests/ssr/*.spec.tsx'],
           globalSetup: './tests/ssr/globalSetup.ts',
+          // Vitest keys its module cache by plugin names, not plugin options, so both projects
+          // would share one compiled copy of each source file. Whichever project transformed a
+          // file first would decide whether the other got hydratable output.
+          fsModuleCachePath: fileURLToPath(
+            new URL('../../node_modules/.vitest-cache/solid-hydratable', import.meta.url),
+          ),
         },
       },
     ],
