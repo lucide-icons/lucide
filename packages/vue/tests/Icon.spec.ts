@@ -76,6 +76,7 @@ describe('Icon Component Accessibility', () => {
     const { container } = render(Icon, {
       props: {
         iconNode: airVent,
+        name: 'AirVent',
         size: 48,
         color: 'red',
         absoluteStrokeWidth: true,
@@ -89,6 +90,7 @@ describe('Icon Component Accessibility', () => {
     const { container } = render(Icon, {
       props: {
         iconNode: airVent,
+        name: 'AirVent',
         size: 48,
         color: 'red',
         absoluteStrokeWidth: true,
@@ -104,9 +106,11 @@ describe('Icon Component Accessibility', () => {
     const { container } = render(Icon, {
       props: {
         iconNode: airVent,
+        name: 'AirVent',
         size: 48,
         color: 'red',
         absoluteStrokeWidth: true,
+        // @ts-expect-error
         title: 'Air conditioning',
       },
     });
@@ -118,6 +122,7 @@ describe('Icon Component Accessibility', () => {
     const { container } = render(Icon, {
       props: {
         iconNode: airVent,
+        name: 'AirVent',
         size: 48,
         color: 'red',
         absoluteStrokeWidth: true,
