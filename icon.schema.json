@@ -225,6 +225,7 @@
         "$group:pause",
         "$group:pen",
         "$group:percent",
+        "$group:person",
         "$group:play",
         "$group:plus",
         "$group:position-bottom",
@@ -241,6 +242,7 @@
         "$group:star",
         "$group:stop",
         "$group:sync",
+        "$group:text",
         "$group:user",
         "$group:x"
       ]

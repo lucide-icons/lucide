@@ -13,13 +13,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "ajv": "^8.20.0",
-    "jsonc-eslint-parser": "^3.3.0",
+    "ajv": "catalog:",
+    "jsonc-eslint-parser": "catalog:",
     "saxes": "^6.0.0",
-    "svgo": "^4.1.0"
+    "svgo": "catalog:"
   },
   "devDependencies": {
     "@eslint/core": "^1.2.1",
-    "@types/node": "^26.4.1"
+    "@types/node": "catalog:"
   }
 }

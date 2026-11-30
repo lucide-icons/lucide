@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:person"
+  ],
+  "use-cases": [
+    "Opening street view imagery from maps and location pages",
+    "Identifying embedded street view panoramas on websites"
+  ],
+  "tags": [
+    "$group:person",
+    "street view",
+    "street",
+    "panorama",
+    "panoramic",
+    "360",
+    "maps",
+    "location",
+    "navigation",
+    "viewpoint",
+    "virtual tour",
+    "street-level",
+    "360-degree",
+    "immersive",
+    "exploration"
+  ],
+  "categories": [
+    "people",
+    "navigation",
+    "travel"
+  ]
+}
