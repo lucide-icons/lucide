@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:app-window-mac-plus",
+    "AeonSake"
+  ],
+  "use-cases": [
+    "Closing a window of a native macOS application",
+    "Indicating a macOS app that failed to launch or quit unexpectedly",
+    "Removing a macOS app from a dock or launcher"
+  ],
+  "tags": [
+    "$extends:app-window-mac",
+    "$group:x",
+    "uninstall",
+    "crash",
+    "quit"
+  ],
+  "categories": [
+    "$extends:app-window-mac"
+  ]
+}
