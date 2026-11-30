@@ -15,6 +15,14 @@
     "trip"
   ],
   "categories": [
-    "transportation"
+    "transportation",
+    "people"
+  ],
+  "aliases": [
+    {
+      "name": "bike",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
   ]
 }

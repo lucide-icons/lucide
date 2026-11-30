@@ -2,14 +2,11 @@
   "$schema": "../icon.schema.json",
   "contributors": [
     "mittalyashu",
-    "ericfennis"
+    "ericfennis",
+    "karsa-mistmere"
   ],
   "use-cases": [],
   "tags": [
-    "people",
-    "human",
-    "accessibility",
-    "stick figure"
   ],
   "categories": [
     "accessibility",
