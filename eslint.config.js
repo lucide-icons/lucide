@@ -8,6 +8,7 @@ import defaultAttrs from './tools/build-icons/render/default-attrs.json' with { 
 import tseslint from 'typescript-eslint';
 import { jsonSchema, svg } from './tools/eslint-plugin/src/index.ts';
 import * as jsoncParser from 'jsonc-eslint-parser';
+import svgoPlugins from './scripts/render/svgoConfig.mts';
 
 const gitignorePath = path.join(import.meta.dirname, '.gitignore');
 
@@ -130,6 +131,8 @@ export default defineConfig([
             'Icons must inherit their colors: `fill` and `stroke` may only be `none` or `currentColor`.',
         },
       ],
+      // Icons must stay the way `pnpm optimize` leaves them. Fixable with `eslint --fix`.
+      'svg/optimized': ['error', { plugins: svgoPlugins }],
     },
   },
   {

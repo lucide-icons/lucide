@@ -244,3 +244,105 @@ ruleTester.run('no-text', svg.rules['no-text'], {
     ],
   });
 }
+
+{
+  // The settings of `pnpm optimize`, see scripts/render/svgoConfig.mts.
+  const options = [
+    {
+      plugins: [
+        {
+          name: 'preset-default',
+          params: { overrides: { convertShapeToPath: false, mergePaths: false } },
+        },
+      ],
+    },
+  ];
+
+  /** A path that is not optimized, with what the fix makes of it. */
+  const path = (from: string, to: string) => ({
+    code: icon(`<path d="${from}" />`),
+    output: icon(`<path d="${to}" />`),
+    options,
+    errors: [{ message: `"d" is not optimized. Expected d="${to}".` }],
+  });
+
+  ruleTester.run('optimized', svg.rules.optimized, {
+    valid: [
+      { code: heart, options },
+      // The order of the attributes is up to the formatter.
+      { code: icon('<rect x="2" y="5" width="20" height="14" rx="2" />'), options },
+      { code: icon('<circle cx="12" cy="12" r=".5" fill="currentColor" />'), options },
+      // The root element is not compared.
+      { code: '<svg viewBox="0 0 24 24" stroke-width="2.0"><path d="M12 8v8"/></svg>', options },
+      // A file SVGO can't make sense of is left to the other rules.
+      { code: '<html />', options },
+    ],
+    invalid: [
+      // A closing `Z` on a path that already ends where it started.
+      path(
+        'M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z',
+        'M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5',
+      ),
+      // A last line back to the start, which closing the path draws as well.
+      path(
+        'M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z',
+        'M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z',
+      ),
+      // A command that does not move.
+      path('M12 6.528V3a1 1 0 0 1 1-1h0', 'M12 6.528V3a1 1 0 0 1 1-1'),
+      // Absolute commands and spaces that take more characters than needed.
+      path('M 22 14 L 22 10', 'M22 14v-4'),
+      path('M7 15h4M15 15h2M7 11h2M13 11h4', 'M7 15h4m4 0h2M7 11h2m4 0h4'),
+      // Arc flags without spaces between them.
+      path('M18 20v-8a6 6 0 00-12 0v8', 'M18 20v-8a6 6 0 0 0-12 0v8'),
+      // More decimals than the precision of 3.
+      path('M16.8607 4.4824A6 6 0 0 0 6 8', 'M16.86 4.482A6 6 0 0 0 6 8'),
+      {
+        // Every attribute is reported and fixed on its own, in the quotes it has.
+        code: icon(`<circle cx='16.0' cy="13" r="0.5" fill="currentColor" />`),
+        output: icon(`<circle cx='16' cy="13" r=".5" fill="currentColor" />`),
+        options,
+        errors: [
+          {
+            message: '"cx" is not optimized. Expected cx="16".',
+            line: 7,
+            column: 14,
+            endColumn: 20,
+          },
+          { messageId: 'value', data: { name: 'r', expected: '.5' } },
+        ],
+      },
+      {
+        code: icon('<path d="M12 8v8" id="line" />'),
+        output: icon('<path d="M12 8v8" />'),
+        options,
+        errors: [{ message: '"id" is redundant, SVGO removes it.', column: 21, endColumn: 30 }],
+      },
+      {
+        code: icon('<ellipse cx="12" cy="12" rx="10" ry="10" />'),
+        output: null,
+        options,
+        errors: [
+          {
+            message: 'SVGO turns this <ellipse> into <circle>. Optimize the file with SVGO.',
+            line: 7,
+            column: 3,
+            endColumn: 11,
+          },
+        ],
+      },
+      {
+        // Without knowing which element is gone, nothing can be compared or fixed.
+        code: icon('<path d="" />', '<path d="M 22 14 L 22 10" />'),
+        output: null,
+        options,
+        errors: [
+          {
+            message: 'SVGO leaves 1 element(s) of the 2 in here. Optimize the file with SVGO.',
+            line: 1,
+          },
+        ],
+      },
+    ],
+  });
+}

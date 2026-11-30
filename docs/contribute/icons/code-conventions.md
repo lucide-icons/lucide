@@ -70,10 +70,17 @@ You can automatically format SVG files with Prettier:
 pnpm run lint:icons-fix
 ```
 
-To check that the SVG files only contain allowed elements and attributes, run:
+To check that the SVG files only contain allowed elements and attributes, and that their paths and numbers are optimized, run:
 
 ```sh
 pnpm run lint:svg:icons
+```
+
+Values that are not optimized can be fixed automatically, either for one icon or for all of them:
+
+```sh
+pnpm exec eslint --fix icons/my-icon.svg
+pnpm run optimize
 ```
 
 To check icon names, categories, metadata, and SVG structure together, run:
