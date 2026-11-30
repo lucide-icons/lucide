@@ -4,8 +4,27 @@
     "ericfennis",
     "karsa-mistmere"
   ],
+  "use-cases": [
+    "Selecting running workouts in fitness apps",
+    "Tracking pace and distance during runs",
+    "Marking jogging routes on recreation maps"
+  ],
   "tags": [
+    "$group:person",
+    "run",
+    "jogging",
+    "jog",
+    "sprint",
+    "marathon",
+    "race",
+    "pace",
+    "exercise",
+    "fitness",
+    "cardio",
+    "athlete"
   ],
   "categories": [
+    "people",
+    "sports"
   ]
 }

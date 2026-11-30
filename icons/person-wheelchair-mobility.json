@@ -5,16 +5,29 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Identifying accessible facilities with an active accessibility symbol",
+    "Representing independent wheelchair movement in rehabilitation apps",
+    "Categorizing wheelchair sports and adaptive fitness activities"
+  ],
   "tags": [
+    "$group:person",
+    "accessibility",
+    "accessible",
     "disability",
     "disabled",
     "dda",
-    "wheelchair"
+    "independence",
+    "active",
+    "adaptive",
+    "adaptive sports",
+    "propulsion"
   ],
   "categories": [
+    "people",
     "accessibility",
-    "medical"
+    "medical",
+    "transportation"
   ],
   "aliases": [
     {

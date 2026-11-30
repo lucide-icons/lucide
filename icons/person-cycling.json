@@ -8,15 +8,28 @@
     "jguddas",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Selecting bicycle routes in navigation apps",
+    "Tracking cycling workouts in fitness dashboards",
+    "Marking cycle lanes and trails on maps"
+  ],
   "tags": [
+    "$group:person",
     "bicycle",
+    "bike",
+    "cyclist",
+    "ride",
+    "pedal",
+    "commute",
     "transport",
-    "trip"
+    "trip",
+    "exercise",
+    "fitness"
   ],
   "categories": [
     "transportation",
-    "people"
+    "people",
+    "sports"
   ],
   "aliases": [
     {

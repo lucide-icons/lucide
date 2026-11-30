@@ -5,11 +5,24 @@
     "ericfennis",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Tracking standing time in activity dashboards",
+    "Indicating standing room on public transport",
+    "Opening accessibility options in application settings"
+  ],
   "tags": [
+    "$group:person",
+    "upright",
+    "posture",
+    "stance",
+    "idle",
+    "activity",
+    "accessibility",
+    "passenger"
   ],
   "categories": [
     "accessibility",
-    "people"
+    "people",
+    "medical"
   ]
 }

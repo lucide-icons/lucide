@@ -4,8 +4,26 @@
     "ericfennis",
     "karsa-mistmere"
   ],
+  "use-cases": [
+    "Marking wheelchair accessible entrances and parking on maps",
+    "Indicating accessible seating in ticket booking interfaces",
+    "Representing wheelchair assistance in patient care plans"
+  ],
   "tags": [
+    "$group:person",
+    "accessibility",
+    "accessible",
+    "disability",
+    "disabled",
+    "seating",
+    "parking",
+    "ramp",
+    "assistance"
   ],
   "categories": [
+    "people",
+    "accessibility",
+    "medical",
+    "transportation"
   ]
 }

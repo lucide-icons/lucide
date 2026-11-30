@@ -5,12 +5,21 @@
     "ericfennis",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Opening accessibility settings in applications and websites",
+    "Representing stretching exercises in fitness guides",
+    "Indicating body measurements in clothing sizing tools"
+  ],
   "tags": [
-    "people",
-    "human",
+    "$group:person",
     "accessibility",
-    "stick figure"
+    "inclusion",
+    "universal",
+    "stretching",
+    "posture",
+    "balance",
+    "anatomy",
+    "measurements"
   ],
   "categories": [
     "accessibility",

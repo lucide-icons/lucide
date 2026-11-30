@@ -4,8 +4,25 @@
     "ericfennis",
     "karsa-mistmere"
   ],
+  "use-cases": [
+    "Indicating facilities for people using mobility aids",
+    "Selecting assisted walking activities in rehabilitation apps",
+    "Representing mobility support in patient care plans"
+  ],
   "tags": [
+    "$group:person",
+    "cane",
+    "support",
+    "balance",
+    "assistance",
+    "assisted",
+    "rehabilitation",
+    "physiotherapy",
+    "accessibility",
+    "disability"
   ],
   "categories": [
+    "people",
+    "travel"
   ]
 }
