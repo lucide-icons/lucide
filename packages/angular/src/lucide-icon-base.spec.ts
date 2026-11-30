@@ -39,6 +39,26 @@ export class LucideCircleCheck extends LucideIconBase {
 })
 class ClassHostComponent {}
 
+@Component({
+  template: `<svg lucideCircleCheck aria-label="Done"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class AriaLabelHostComponent {}
+
+@Component({
+  template: `<svg lucideCircleCheck role="img" aria-labelledby="done-title"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class RoleHostComponent {}
+
+@Component({
+  template: `<svg lucideCircleCheck [attr.aria-label]="label()"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class BoundAriaLabelHostComponent {
+  readonly label = signal<string | null>(null);
+}
+
 describe('LucideIconBase', () => {
   let component: LucideCircleCheck;
   let fixture: ComponentFixture<LucideCircleCheck>;
@@ -219,6 +239,33 @@ describe('LucideIconBase', () => {
       title.set(undefined);
       fixture.detectChanges();
       expect(getSvgAttribute('aria-hidden')).toBe('true');
+    });
+  });
+
+  describe('accessibility attributes', () => {
+    const renderSvg = <T>(host: new () => T) => {
+      const hostFixture = TestBed.createComponent(host);
+      hostFixture.detectChanges();
+      return { hostFixture, svg: hostFixture.nativeElement.querySelector('svg') as SVGElement };
+    };
+    it('should not set aria-hidden when an aria attribute is present', () => {
+      const { svg } = renderSvg(AriaLabelHostComponent);
+      expect(svg.getAttribute('aria-label')).toBe('Done');
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+    });
+    it('should not set aria-hidden when a role attribute is present', () => {
+      const { svg } = renderSvg(RoleHostComponent);
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+    });
+    it('should follow a bound aria attribute', () => {
+      const { hostFixture, svg } = renderSvg(BoundAriaLabelHostComponent);
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+      hostFixture.componentInstance.label.set('Done');
+      hostFixture.detectChanges();
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+      hostFixture.componentInstance.label.set(null);
+      hostFixture.detectChanges();
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
     });
   });
 

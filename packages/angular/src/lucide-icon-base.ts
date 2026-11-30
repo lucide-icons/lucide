@@ -1,9 +1,10 @@
-import { Component, computed, inject, input, Signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, Signal } from '@angular/core';
 import { LUCIDE_CONFIG } from './lucide-config';
 import { LucideIconData, LucideIconNode, Nullable } from './types';
 import defaultAttributes from './default-attributes';
 import { lucideIconTemplate } from './lucide-icon-template';
 import buildLucideIconNode from './utils/buildLucideIconNode';
+import { hasA11yProp } from './utils/hasA11yProp';
 
 /**
  * @internal
@@ -25,10 +26,11 @@ import buildLucideIconNode from './utils/buildLucideIconNode';
 export abstract class LucideIconBase {
   protected abstract readonly icon: Signal<Nullable<LucideIconData>>;
   protected readonly iconConfig = inject(LUCIDE_CONFIG);
+  private readonly elementRef = inject<ElementRef<SVGElement>>(ElementRef);
   /**
    * An optional accessible label for the icon.
    * - If provided, it will add the title as an [`<svg:title>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title).
-   * - If not provided, the component will add an `aria-hidden="true"` attribute automatically.
+   * - If not provided, and the element has no `aria-*`, `role` or `title` attribute, the component will add an `aria-hidden="true"` attribute automatically.
    *
    * @remarks
    * Please refer to our [Accessibility guide](https://lucide.dev/guide/advanced/accessibility) regarding this matter.
@@ -100,7 +102,6 @@ export abstract class LucideIconBase {
           absoluteStrokeWidth: this.absoluteStrokeWidth(),
           nonScalingStroke: this.nonScalingStroke(),
           className: this.class() ?? undefined,
-          hasA11yProp: this.title() != null,
         })
       : null;
   });
@@ -148,9 +149,23 @@ export abstract class LucideIconBase {
   /**
    * @internal
    */
-  protected readonly computedAriaHidden = computed(
-    () => this.computedAttributes()?.['aria-hidden'] === 'true',
-  );
+  protected computedAriaHidden(): boolean {
+    return this.title() == null && !this.hasA11yAttribute();
+  }
+
+  /**
+   * Whether the host element has an `aria-*`, `role` or `title` attribute.
+   * Read from the DOM on every host binding check, since attributes set by the parent are not signals.
+   * `aria-hidden` is skipped because this component sets it itself.
+   *
+   * @internal
+   */
+  private hasA11yAttribute(): boolean {
+    const names = this.elementRef.nativeElement
+      .getAttributeNames()
+      .filter((name) => name !== 'aria-hidden');
+    return hasA11yProp(Object.fromEntries(names.map((name) => [name, true])));
+  }
 
   /**
    * @internal

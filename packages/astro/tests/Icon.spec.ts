@@ -87,4 +87,17 @@ describe('Icon Component Accessibility', () => {
 
     expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('should never override aria-hidden prop', async () => {
+    const { container } = await render(Rocket, {
+      props: {
+        size: 48,
+        stroke: 'red',
+        absoluteStrokeWidth: true,
+        'aria-hidden': 'false',
+      },
+    });
+
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'false');
+  });
 });
