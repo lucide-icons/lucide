@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:rotate-ccw-square",
+    "$extends:vault",
+    "Carl-Lambert"
+  ],
+  "use-cases": [
+    "Representing a secure storage location for backups, such as a backup vault",
+    "Marking a restore point or a restore from backup action",
+    "Indicating backup policy or retention settings"
+  ],
+  "tags": [
+    "$extends:vault",
+    "backup",
+    "restore",
+    "restore point",
+    "recovery",
+    "snapshot",
+    "retention",
+    "archive"
+  ],
+  "categories": [
+    "security",
+    "files"
+  ]
+}
