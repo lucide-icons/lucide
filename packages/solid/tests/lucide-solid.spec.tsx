@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, cleanup } from '@solidjs/testing-library';
-import { Edit2, Grid, Pen, Droplet } from '../src/lucide-solid';
+import { createSignal, flush } from 'solid-js';
+import { Edit2, Grid, Pen, Droplet, House, LucideProvider } from '../src/lucide-solid';
 
 describe('Using lucide icon components', () => {
   it('should render a component', () => {
@@ -101,5 +102,63 @@ describe('Using lucide icon components', () => {
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
     expect(container.firstChild).toHaveAttribute('aria-labelledby', 'droplet-title');
     expect(container.querySelector('title#droplet-title')).toHaveTextContent('Water droplet');
+  });
+
+  it('should update the attributes when reactive props change', () => {
+    const [size, setSize] = createSignal(24);
+    const [color, setColor] = createSignal<string>();
+    const [className, setClassName] = createSignal('first');
+    const [label, setLabel] = createSignal<string>();
+    const { container } = render(() => (
+      <House
+        size={size()}
+        color={color()}
+        class={className()}
+        aria-label={label()}
+      />
+    ));
+    const svg = container.firstElementChild!;
+    const paths = [...svg.children];
+
+    expect(svg).toHaveAttribute('width', '24');
+    expect(svg).toHaveAttribute('stroke', 'currentColor');
+    expect(svg).toHaveClass('lucide', 'lucide-house', 'lucide-home', 'first');
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+
+    setSize(48);
+    setColor('red');
+    setClassName('second');
+    setLabel('Home');
+    flush();
+
+    expect(container.firstElementChild).toBe(svg);
+    expect([...svg.children]).toEqual(paths);
+    expect(svg).toHaveAttribute('width', '48');
+    expect(svg).toHaveAttribute('height', '48');
+    expect(svg).toHaveAttribute('stroke', 'red');
+    expect(svg).toHaveClass('second');
+    expect(svg).not.toHaveClass('first');
+    expect(svg).toHaveAttribute('aria-label', 'Home');
+    expect(svg).not.toHaveAttribute('aria-hidden');
+  });
+
+  it('should add vector-effect to every child when nonScalingStroke is set', () => {
+    const [nonScalingStroke, setNonScalingStroke] = createSignal(false);
+    const { container } = render(() => (
+      <LucideProvider nonScalingStroke={nonScalingStroke()}>
+        <Grid />
+      </LucideProvider>
+    ));
+    const children = [...container.firstElementChild!.children];
+
+    expect(children.length).toBeGreaterThan(1);
+    for (const child of children) expect(child).not.toHaveAttribute('vector-effect');
+
+    setNonScalingStroke(true);
+    flush();
+
+    for (const child of children) {
+      expect(child).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+    }
   });
 });
