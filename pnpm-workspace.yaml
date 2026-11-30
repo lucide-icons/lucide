@@ -196,7 +196,7 @@ catalog:
   vitest-browser-solid: 1.0.1
   vitest-browser-svelte: 3.1.0
   vitest-browser-vue: 3.1.0
-  vue: 3.5.45
+  vue: 3.5.46
   vue-color: ^3.3.3
   vue-router: 5.3.1
   vue-sonner: ^2.0.9
