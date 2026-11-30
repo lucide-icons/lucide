@@ -24,5 +24,12 @@
   "categories": [
     "accessibility",
     "people"
+  ],
+  "aliases": [
+    {
+      "name": "person-standing",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
   ]
 }
