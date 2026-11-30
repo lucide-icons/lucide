@@ -34,7 +34,11 @@
     "transport",
     "trip",
     "exercise",
-    "fitness"
+    "fitness",
+    "bicycling",
+    "bicyclist",
+    "biking",
+    "rider"
   ],
   "categories": [
     "transportation",

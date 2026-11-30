@@ -19,10 +19,16 @@
     "rehabilitation",
     "physiotherapy",
     "accessibility",
-    "disability"
+    "disability",
+    "mobility",
+    "mobility aid",
+    "walking aid",
+    "limited mobility"
   ],
   "categories": [
     "people",
-    "travel"
+    "travel",
+    "accessibility",
+    "medical"
   ]
 }

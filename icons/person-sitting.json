@@ -19,7 +19,10 @@
     "posture",
     "ergonomics",
     "passenger",
-    "waiting"
+    "waiting",
+    "sit",
+    "sitter",
+    "occupant"
   ],
   "categories": [
     "people",

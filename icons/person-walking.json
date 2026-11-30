@@ -19,11 +19,16 @@
     "hiking",
     "footpath",
     "fitness",
-    "exercise"
+    "exercise",
+    "ambulation",
+    "trekking",
+    "trail",
+    "outdoors"
   ],
   "categories": [
     "people",
     "transportation",
-    "sports"
+    "sports",
+    "navigation"
   ]
 }
