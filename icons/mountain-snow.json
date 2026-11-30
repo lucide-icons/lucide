@@ -2,15 +2,27 @@
   "$schema": "../icon.schema.json",
   "contributors": [
     "kerkeslager",
-    "ericfennis"
+    "ericfennis",
+    "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Identifying ski resorts and winter holiday destinations",
+    "Categorizing skiing and snowboarding activities in sports apps",
+    "Marking snow-covered peaks and alpine terrain on maps"
+  ],
   "tags": [
+    "$extends:mountain",
     "alpine",
-    "climb",
-    "snow"
+    "winter",
+    "ice",
+    "glacier",
+    "ski",
+    "skiing",
+    "snowboarding",
+    "resort",
+    "cold"
   ],
   "categories": [
-    "nature"
+    "$extends:mountain"
   ]
 }
