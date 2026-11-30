@@ -76,9 +76,9 @@ catalog:
   '@sentry/vue': ^11.16.0
   '@solidjs/start': 2.0.5
   '@sveltejs/adapter-auto': ^9.0.0
-  '@sveltejs/kit': ^3.4.0
+  '@sveltejs/kit': ^3.4.1
   '@sveltejs/package': ^3.0.3
-  '@sveltejs/vite-plugin-svelte': ^7.3.1
+  '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@tanstack/react-router': 1.170.41
   '@tanstack/react-start': 1.168.60
   '@tanstack/router-plugin': 1.168.35
@@ -173,7 +173,7 @@ catalog:
   shiki: ^4.5.0
   simple-git: ^4.0.2
   sitemap: ^9.0.1
-  svelte: 5.58.0
+  svelte: 5.59.2
   svelte-check: ^4.7.8
   svelte-preprocess: ^6.0.5
   svg-path-commander: ^2.3.3
