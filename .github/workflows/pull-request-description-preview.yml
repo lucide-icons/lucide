@@ -27,8 +27,8 @@ jobs:
 
     steps:
       #  We check out the main branch of the main repository for security reasons.
-      #  The script only reads its input from the environment, so it never runs
-      #  any code from the (untrusted) pull request.
+      #  The icon-preview action only reads its input from the inputs below, so it
+      #  never runs any code from the (untrusted) pull request.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: lucide-icons/lucide
@@ -46,11 +46,11 @@ jobs:
           use_rest_api: true
 
       - name: Update PR description
-        run: node ./scripts/updatePullRequestDescriptionPreview.mts
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          ADDED_FILES: ${{ steps.changed-files.outputs.added_files }}
+        uses: ./.github/actions/icon-preview
+        with:
+          pr-number: ${{ github.event.pull_request.number }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          added-files: ${{ steps.changed-files.outputs.added_files }}
           # Added, copied, modified and renamed files; deleted icons are left out.
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          changed-files: ${{ steps.changed-files.outputs.all_changed_files }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}

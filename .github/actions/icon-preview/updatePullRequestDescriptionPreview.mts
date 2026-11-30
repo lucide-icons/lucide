@@ -3,13 +3,14 @@
  * of a pull request, between the "Icon preview" markers from the PR template.
  *
  * The images are rendered by review.lucide.dev, so this script only writes
- * markup that points to them. Like `updateSponsors.mts`, it replaces whatever
- * is between the markers and leaves the rest of the description untouched.
+ * markup that points to them. Like `scripts/updateSponsors.mts`, it replaces
+ * whatever is between the markers and leaves the rest of the description
+ * untouched.
  *
- * It follows the convention of `generatePullRequestTitle.mts`: the markup is
- * built by pure functions, and the CLI wrapper at the bottom reads its input
- * from the environment. It only imports Node built-ins, so Node can run it
- * natively as an `.mts` file without a `pnpm install` step.
+ * The markup is built by pure functions, and the CLI wrapper at the bottom
+ * reads its input from the environment (see `action.yml` and `.env.example`).
+ * It only imports Node built-ins, so the action runs it natively as an `.mts`
+ * file without a `pnpm install` step.
  *
  * Env input (CLI wrapper at the bottom):
  * - `PR_NUMBER`: the pull request number.
@@ -109,7 +110,7 @@ export const renderIconPreview = ({ pr, sha, icons }: IconPreviewInput): string 
 
 /**
  * Replaces everything between the markers with `markup`, like
- * `updateSponsors.mts` does for the README. The text around the markers is kept
+ * `scripts/updateSponsors.mts` does for the README. The text around the markers is kept
  * as is. When the markers are missing they are added, with the markup, at the
  * start of the body. CRLF bodies (as written by the GitHub web editor) keep
  * their line endings.
