@@ -67,11 +67,7 @@ const Icon = (props: LucideProps & IconProps) => {
     </For>
   );
 
-  return (
-    <svg {...builtIcon()[1]}>
-      {[paths, localProps.children]}
-    </svg>
-  );
+  return <svg {...builtIcon()[1]}>{[paths, localProps.children]}</svg>;
 };
 
 export default Icon;
