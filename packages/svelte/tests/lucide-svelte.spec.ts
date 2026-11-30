@@ -3,6 +3,7 @@ import { render, cleanup } from '@testing-library/svelte';
 import { Smile, Pen, Edit2 } from '../src/lucide-svelte.js';
 import { __iconData, __iconNode } from '../src/icons/face-slightly-smiling.svelte';
 import TestSlots from './TestSlots.svelte';
+import TestSlotsTitle from './TestSlotsTitle.svelte';
 import ContextWrapper from './ContextWrapper.svelte';
 
 describe('Using lucide icon components', () => {
@@ -127,10 +128,26 @@ describe('Icon Component Accessibility', () => {
     expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('should not have aria-hidden prop when there are children that could be a <title> element', async () => {
+  it('should keep aria-hidden prop when there are only children', async () => {
     const { container } = render(TestSlots);
 
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('should render a labelled title child and not have aria-hidden prop', async () => {
+    const { container } = render(TestSlotsTitle, {
+      props: {
+        role: 'img',
+        'aria-labelledby': 'warn-title',
+      },
+    });
+
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
+    expect(container.firstChild).toHaveAttribute('role', 'img');
+    expect(container.firstChild).toHaveAttribute('aria-labelledby', 'warn-title');
+    expect(container.querySelector('title#warn-title')).toHaveTextContent(
+      'Warning: Action cannot be undone',
+    );
   });
 });
 

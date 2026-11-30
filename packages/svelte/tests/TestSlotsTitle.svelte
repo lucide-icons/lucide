@@ -6,5 +6,5 @@
 </script>
 
 <FaceSlightlySmiling {...props}>
-  <title>Air conditioning</title>
+  <title id="warn-title">Warning: Action cannot be undone</title>
 </FaceSlightlySmiling>
