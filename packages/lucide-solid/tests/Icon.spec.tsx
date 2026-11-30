@@ -122,48 +122,45 @@ describe('Icon Component Accessibility', () => {
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
   });
 
-  it('should not have aria-hidden prop and should render child elements when children are present', async () => {
+  it('should render a labelled title child and not have aria-hidden prop', async () => {
     const { container } = render(() => (
       <Icon
         iconNode={airVent}
         size={48}
         stroke="red"
         absoluteStrokeWidth
+        role="img"
+        aria-labelledby="warn-title"
       >
-        <title>Some title</title>
+        <title id="warn-title">Warning: Action cannot be undone</title>
       </Icon>
     ));
 
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
-    expect(container.querySelector('title')).toHaveTextContent('Some title');
+    expect(container.firstChild).toHaveAttribute('role', 'img');
+    expect(container.firstChild).toHaveAttribute('aria-labelledby', 'warn-title');
+    expect(container.querySelector('title#warn-title')).toHaveTextContent(
+      'Warning: Action cannot be undone',
+    );
   });
 
-  it('should keep aria-hidden prop when children resolve to falsy values', async () => {
+  it('should update reactive children', async () => {
+    const [showTitle, setShowTitle] = createSignal(false);
     const { container } = render(() => (
       <Icon
         iconNode={airVent}
-        size={48}
+        role="img"
+        aria-labelledby="dynamic-title"
       >
-        {false}
+        {showTitle() && <title id="dynamic-title">Dynamic title</title>}
       </Icon>
     ));
 
-    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  it('should update reactive children and aria-hidden state', async () => {
-    const [showTitle, setShowTitle] = createSignal(false);
-    const { container } = render(() => (
-      <Icon iconNode={airVent}>{showTitle() && <title>Dynamic title</title>}</Icon>
-    ));
-
-    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('title')).toBeNull();
 
     setShowTitle(true);
 
-    expect(container.firstChild).not.toHaveAttribute('aria-hidden');
-    expect(container.querySelector('title')).toHaveTextContent('Dynamic title');
+    expect(container.querySelector('title#dynamic-title')).toHaveTextContent('Dynamic title');
   });
 
   it('should never override aria-hidden prop', async () => {

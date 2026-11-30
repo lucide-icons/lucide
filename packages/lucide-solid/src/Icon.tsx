@@ -1,4 +1,4 @@
-import { children, createMemo, For, splitProps, useContext } from 'solid-js';
+import { createMemo, For, splitProps, useContext } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import { buildLucideIconNode, hasA11yProp, mergeClasses } from '@lucide/shared';
 import { LucideIconData, LucideIconNode, LucideProps } from './types';
@@ -30,7 +30,6 @@ const Icon = (props: LucideProps & IconProps) => {
   ]);
 
   const globalProps = useContext(LucideContext);
-  const resolvedChildren = children(() => localProps.children);
 
   const icon = createMemo<LucideIconData>(
     () =>
@@ -41,8 +40,6 @@ const Icon = (props: LucideProps & IconProps) => {
       },
   );
 
-  const hasChildren = () => resolvedChildren.toArray().some(Boolean);
-
   const builtIcon = createMemo(() =>
     buildLucideIconNode(icon(), {
       color: localProps.color ?? globalProps.color,
@@ -52,7 +49,7 @@ const Icon = (props: LucideProps & IconProps) => {
       absoluteStrokeWidth: localProps.absoluteStrokeWidth ?? globalProps.absoluteStrokeWidth,
       nonScalingStroke: localProps.nonScalingStroke ?? globalProps.nonScalingStroke,
       className: mergeClasses('lucide-icon', globalProps.class, localProps.class),
-      hasA11yProp: hasChildren() || hasA11yProp(rest),
+      hasA11yProp: hasA11yProp(rest),
       attributes: rest,
     }),
   );
@@ -72,14 +69,7 @@ const Icon = (props: LucideProps & IconProps) => {
 
   return (
     <svg {...builtIcon()[1]}>
-      {hasChildren() ? (
-        <>
-          {paths}
-          {resolvedChildren()}
-        </>
-      ) : (
-        paths
-      )}
+      {[paths, localProps.children]}
     </svg>
   );
 };

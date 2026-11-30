@@ -90,12 +90,16 @@ describe('Using lucide icon components', () => {
 
   it('should render child elements inside icon components', () => {
     const { container } = render(() => (
-      <Droplet>
-        <title>Water droplet</title>
+      <Droplet
+        role="img"
+        aria-labelledby="droplet-title"
+      >
+        <title id="droplet-title">Water droplet</title>
       </Droplet>
     ));
 
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
-    expect(container.querySelector('title')).toHaveTextContent('Water droplet');
+    expect(container.firstChild).toHaveAttribute('aria-labelledby', 'droplet-title');
+    expect(container.querySelector('title#droplet-title')).toHaveTextContent('Water droplet');
   });
 });
