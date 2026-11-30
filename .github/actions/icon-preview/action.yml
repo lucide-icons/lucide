@@ -9,12 +9,12 @@ inputs:
     description: Head commit SHA of the pull request, used to bust GitHub's image cache.
     required: true
   added-files:
-    description: Space-separated list of added files, relative to the repository root.
+    description: Space-separated list of added icon files, relative to the repository root.
     required: true
   changed-files:
     description: >-
-      Space-separated list of added, modified and renamed files, relative to the repository root.
-      Deleted files should be left out.
+      Space-separated list of added, modified and renamed icon files, relative to the repository
+      root. Deleted files should be left out.
     required: true
   github-token:
     description: 'GitHub token with `pull-requests: write` permission to edit the description.'

@@ -1,4 +1,4 @@
-name: PR description icon preview
+name: Pull request icon preview
 
 on:
   pull_request_target:
@@ -13,12 +13,12 @@ on:
 permissions: {}
 
 concurrency:
-  group: pr-description-preview-${{ github.event.pull_request.number }}
+  group: icon-preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  update-description-preview:
-    name: Update Icon Preview
+  icon-preview:
+    name: Icon Preview
     if: github.repository == 'lucide-icons/lucide'
     runs-on: ubuntu-latest
     permissions:
@@ -27,8 +27,8 @@ jobs:
 
     steps:
       #  We check out the main branch of the main repository for security reasons.
-      #  The icon-preview action only reads its input from the inputs below, so it
-      #  never runs any code from the (untrusted) pull request.
+      #  The action only gets the changed file names and the head SHA as inputs, so no
+      #  code from the (untrusted) pull request is checked out or run.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: lucide-icons/lucide
