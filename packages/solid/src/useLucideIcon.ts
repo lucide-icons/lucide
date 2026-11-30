@@ -4,7 +4,7 @@ import type { LucideIconData, LucideIconNode, LucideProps } from './types';
 import { LucideContext } from './context';
 import { getIconBuildParams, omitLocalProps } from './iconProps';
 
-/** An icon's name, size and aliases. Its children are compiled into the icon's template. */
+/** An icon's name, size and aliases. Its elements are compiled into the icon component. */
 export type LucideIconMetadata = Omit<LucideIconData, 'node'>;
 
 const noChildren: LucideIconNode[] = [];
@@ -12,8 +12,8 @@ const noChildren: LucideIconNode[] = [];
 /**
  * Reactive `<svg>` attributes and child `vector-effect` for a generated icon component.
  *
- * Each generated icon writes its children as static JSX, so Solid's compiler puts them in the
- * icon's template and hydration claims them with the `<svg>` instead of creating them one by one.
+ * Each generated icon writes its elements as static JSX, so Solid's compiler gives each one a
+ * template instead of building it at run time with `For` and `Dynamic`, as `Icon` does.
  * The `<svg>` attributes still come from `buildLucideIconNode`, with the same parameters `Icon`
  * passes, so attribute values and order match `Icon`'s output.
  */
@@ -28,8 +28,8 @@ export default function useLucideIcon(props: LucideProps, icon: LucideIconMetada
       )[1],
   );
 
-  // `buildLucideIconNode` puts `vector-effect` before each child's own attributes, so the
-  // templates list it first too. `undefined` leaves the attribute out.
+  // `buildLucideIconNode` puts `vector-effect` before each element's own attributes, so the
+  // generated elements list it first too. `undefined` leaves the attribute out.
   const vectorEffect = () =>
     (props.nonScalingStroke ?? globalProps.nonScalingStroke) ? 'non-scaling-stroke' : undefined;
 

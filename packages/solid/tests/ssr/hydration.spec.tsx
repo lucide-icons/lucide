@@ -34,6 +34,8 @@ describe('Hydrating server-rendered icons', () => {
     const [color, setColor] = createSignal(initialAppProps.color);
     const [className, setClassName] = createSignal(initialAppProps.class);
     const [nonScalingStroke, setNonScalingStroke] = createSignal(initialAppProps.nonScalingStroke);
+    const [title, setTitle] = createSignal(initialAppProps.title);
+    const [label, setLabel] = createSignal(initialAppProps.label);
 
     dispose = hydrate(
       () => (
@@ -42,6 +44,8 @@ describe('Hydrating server-rendered icons', () => {
           color={color()}
           class={className()}
           nonScalingStroke={nonScalingStroke()}
+          title={title()}
+          label={label()}
         />
       ),
       container,
@@ -78,6 +82,73 @@ describe('Hydrating server-rendered icons', () => {
     setNonScalingStroke(false);
     flush();
     expect(house.querySelector('path')).not.toHaveAttribute('vector-effect');
+    expect(warn).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it('claims children and updates them', () => {
+    const serverNodes = [...container.querySelectorAll('svg, svg *')];
+    const inbox = container.querySelector('.lucide-inbox')!;
+    const binary = container.querySelector('.lucide-binary')!;
+    const database = container.querySelector('.lucide-database-arrow-down')!;
+    const binaryElements = [...binary.querySelectorAll('path, rect')];
+
+    // Server markup: the icon's elements, then the children, with no hydration markers.
+    expect(inbox.lastElementChild!.localName).toBe('title');
+    expect(inbox.lastElementChild).toHaveTextContent('Inbox');
+    expect(binary.lastElementChild!.localName).toBe('desc');
+    expect(binary.lastElementChild).toHaveTextContent('initial');
+    expect(binary.querySelector('title')).toBeNull();
+    expect(database.lastChild!.nodeValue).toBe('initial');
+    for (const svg of [inbox, binary, database]) expect(svg.innerHTML).not.toContain('<!--');
+
+    const [title, setTitle] = createSignal<string>();
+    const [label, setLabel] = createSignal(initialAppProps.label);
+    const [nonScalingStroke, setNonScalingStroke] = createSignal(false);
+
+    dispose = hydrate(
+      () => (
+        <HydrationApp
+          {...initialAppProps}
+          nonScalingStroke={nonScalingStroke()}
+          title={title()}
+          label={label()}
+        />
+      ),
+      container,
+    );
+    flush();
+
+    expect(warn).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+    expectSameNodes(container.querySelectorAll('svg, svg *'), serverNodes);
+    expect(inbox).not.toHaveAttribute('aria-hidden');
+
+    setTitle('Binary');
+    setLabel('updated');
+    setNonScalingStroke(true);
+    flush();
+
+    expect(container.querySelector('.lucide-binary')).toBe(binary);
+    expectSameNodes(binary.querySelectorAll('path, rect'), binaryElements);
+    expect([...binary.children].map((child) => child.localName)).toEqual([
+      ...binaryElements.map((element) => element.localName),
+      'title',
+      'desc',
+    ]);
+    expect(binary.querySelector('title')).toHaveTextContent('Binary');
+    expect(binary.querySelector('desc')).toHaveTextContent('updated');
+    for (const element of binaryElements) {
+      expect(element).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+    }
+    expect(database.lastChild!.nodeValue).toBe('updated');
+    expect(container.querySelector('.icon-with-children desc')).toHaveTextContent('updated');
+
+    setTitle(undefined);
+    flush();
+
+    expect(binary.querySelector('title')).toBeNull();
+    expectSameNodes(binary.querySelectorAll('path, rect'), binaryElements);
     expect(warn).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
   });

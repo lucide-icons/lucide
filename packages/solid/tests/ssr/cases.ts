@@ -5,7 +5,7 @@ export const sampleIcons = [
   'house',
   'grid-3x3',
   'air-vent',
-  'accessibility',
+  'person-arms-spread',
   'badge-info',
   'binary',
   'database-arrow-down',

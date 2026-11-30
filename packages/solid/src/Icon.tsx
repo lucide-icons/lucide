@@ -17,8 +17,8 @@ type IconProps =
 
 /**
  * Renders an icon from an icon node at run time. The generated icon components compile their
- * children into a template instead (see `useLucideIcon`); use this for custom icon nodes such
- * as `@lucide/lab` icons.
+ * elements instead (see `useLucideIcon`); use this for custom icon nodes such as `@lucide/lab`
+ * icons.
  */
 const Icon = (props: LucideProps & IconProps) => {
   const globalProps = useContext(LucideContext);

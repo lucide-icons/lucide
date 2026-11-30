@@ -3,6 +3,9 @@ import {
   Grid3x3,
   BadgeInfo,
   Navigation2,
+  Inbox,
+  Binary,
+  DatabaseArrowDown,
   LucideProvider,
   Icon,
 } from '../../src/lucide-solid';
@@ -13,6 +16,10 @@ export interface AppProps {
   color: string;
   class: string;
   nonScalingStroke: boolean;
+  /** Rendered as a `<title>` child when set. */
+  title?: string;
+  /** Rendered as a `<desc>` child and as a text child. */
+  label: string;
 }
 
 export const initialAppProps: AppProps = {
@@ -20,6 +27,7 @@ export const initialAppProps: AppProps = {
   color: 'currentColor',
   class: 'initial',
   nonScalingStroke: false,
+  label: 'initial',
 };
 
 /** Rendered on the server by the global setup, then hydrated in `hydration.spec.tsx`. */
@@ -42,6 +50,23 @@ export default function HydrationApp(props: AppProps) {
         iconNode={airVent}
         size={props.size}
       />
+      <Inbox
+        role="img"
+        aria-labelledby="inbox-title"
+      >
+        <title id="inbox-title">Inbox</title>
+      </Inbox>
+      <Binary nonScalingStroke={props.nonScalingStroke}>
+        {props.title && <title>{props.title}</title>}
+        <desc>{props.label}</desc>
+      </Binary>
+      <DatabaseArrowDown>{props.label}</DatabaseArrowDown>
+      <Icon
+        iconNode={airVent}
+        class="icon-with-children"
+      >
+        <desc>{props.label}</desc>
+      </Icon>
     </main>
   );
 }

@@ -4,38 +4,42 @@ import defineExportTemplate from '@lucide/build-icons/utils/defineExportTemplate
 type IconNode = [tag: string, attrs: Record<string, string | number>];
 
 /**
- * Writes an icon's children as static JSX elements, so Solid's compiler puts them in the icon's
- * template. `vector-effect` comes first, as `buildLucideIconNode` puts it before the child's own
- * attributes. The `key` attribute exists for frameworks that render children in a keyed loop;
+ * Writes an icon's elements as static JSX, so Solid's compiler gives each one a template.
+ * `vector-effect` comes first, as `buildLucideIconNode` puts it before the element's own
+ * attributes. The `key` attribute exists for frameworks that render elements in a keyed loop;
  * Solid doesn't use it, and `Icon` used to render it into the markup.
  */
-const renderChildren = (node: IconNode[]) =>
-  node
-    .map(([tag, attributes]) => {
-      if (!/^[a-z][a-zA-Z]*$/.test(tag)) {
-        throw new Error(`Unexpected icon element <${tag}>`);
-      }
+const renderElements = (node: IconNode[]) =>
+  node.map(([tag, attributes]) => {
+    if (!/^[a-z][a-zA-Z]*$/.test(tag)) {
+      throw new Error(`Unexpected icon element <${tag}>`);
+    }
 
-      const attrs = Object.entries(attributes)
-        .filter(([name]) => name !== 'key')
-        .map(([name, value]) => {
-          if (!/^[a-z][a-zA-Z0-9-]*$/.test(name)) {
-            throw new Error(`Unexpected attribute "${name}" on <${tag}>`);
-          }
-          // A string literal in braces is still static for Solid's compiler, and it escapes the
-          // value for the template and for SSR.
-          return `${name}={${JSON.stringify(String(value))}}`;
-        });
+    const attrs = Object.entries(attributes)
+      .filter(([name]) => name !== 'key')
+      .map(([name, value]) => {
+        if (!/^[a-z][a-zA-Z0-9-]*$/.test(name)) {
+          throw new Error(`Unexpected attribute "${name}" on <${tag}>`);
+        }
+        // A string literal in braces is still static for Solid's compiler, and it escapes the
+        // value for the template and for SSR.
+        return `${name}={${JSON.stringify(String(value))}}`;
+      });
 
-      return `<${tag} vector-effect={icon.vectorEffect()} ${attrs.join(' ')} />`;
-    })
-    .join('\n');
+    return `<${tag} vector-effect={icon.vectorEffect()} ${attrs.join(' ')} />`;
+  });
 
 export default defineExportTemplate(
   async ({ componentName, iconName, iconData, getSvg, deprecated, deprecationReason }) => {
     const svgContents = await getSvg();
     const svgBase64 = base64SVG(svgContents);
     const { node, ...metadata } = iconData;
+    const elements = renderElements(node as IconNode[]).join(',\n');
+
+    // The elements and `props.children` render as one list, as in `Icon`. A slot for children
+    // next to the elements in one template would add hydration markers to every icon's markup
+    // and an empty text node to its DOM. The elements are created once, outside the list, so
+    // changing children keeps their nodes.
 
     return `
 import useLucideIcon, { type LucideIconMetadata } from '../useLucideIcon';
@@ -57,11 +61,11 @@ const iconData: LucideIconMetadata = ${JSON.stringify(metadata)};
 const ${componentName} = (props: LucideProps) => {
   const icon = useLucideIcon(props, iconData);
 
-  return (
-    <svg {...icon.attributes()}>
-      ${renderChildren(node as IconNode[])}
-    </svg>
-  );
+  const elements = [
+    ${elements},
+  ];
+
+  return <svg {...icon.attributes()}>{[...elements, props.children]}</svg>;
 };
 
 export default ${componentName};

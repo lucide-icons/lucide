@@ -10,6 +10,7 @@ import type { SsrCase } from './render';
 declare module 'vitest' {
   export interface ProvidedContext {
     ssrCases: SsrCase[];
+    ssrChildCases: SsrCase[];
     hydrationHtml: string;
     hydrationScript: string;
   }
@@ -69,7 +70,9 @@ export default async function setup(project: TestProject) {
 
   try {
     const render = await server.ssrLoadModule('/tests/ssr/render.tsx');
-    project.provide('ssrCases', render.renderCases(await getIconData()));
+    const iconData = await getIconData();
+    project.provide('ssrCases', render.renderCases(iconData));
+    project.provide('ssrChildCases', render.renderChildCases(iconData));
     project.provide('hydrationHtml', render.renderHydrationApp());
     project.provide('hydrationScript', render.renderHydrationScript());
   } finally {
