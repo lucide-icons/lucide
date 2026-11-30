@@ -109,11 +109,21 @@ export const renderIconPreview = ({ pr, sha, icons }: IconPreviewInput): string 
 };
 
 /**
+ * Removes every occurrence of `marker` together with the line break after it
+ * (or before it, when it's on the last line), so no empty line is left behind.
+ */
+const removeMarker = (body: string, marker: string): string => {
+  const escaped = marker.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return body.replaceAll(new RegExp(`${escaped}\\r?\\n|\\r?\\n${escaped}$|${escaped}`, 'g'), '');
+};
+
+/**
  * Replaces everything between the markers with `markup`, like
- * `scripts/updateSponsors.mts` does for the README. The text around the markers is kept
- * as is. When the markers are missing they are added, with the markup, at the
- * start of the body. CRLF bodies (as written by the GitHub web editor) keep
- * their line endings.
+ * `scripts/updateSponsors.mts` does for the README. The text around the
+ * markers is kept as is. When the markers are missing they are added, with the
+ * markup, at the start of the body; a lone start or end marker is removed
+ * first. CRLF bodies (as written by the GitHub web editor) keep their line
+ * endings.
  */
 export const replaceBetweenMarkers = (body: string, markup: string): string => {
   const eol = body.includes('\r\n') ? '\r\n' : '\n';
@@ -124,8 +134,11 @@ export const replaceBetweenMarkers = (body: string, markup: string): string => {
   const endIndex = body.indexOf(endMarker);
 
   if (startIndex === -1 || endIndex === -1) {
+    // A lone marker is removed, so the body ends up with exactly one pair.
+    const orphan = startIndex !== -1 ? startMarker : endIndex !== -1 ? endMarker : null;
+    const rest = orphan == null ? body : removeMarker(body, orphan);
     const block = [startMarker, content, endMarker].filter(Boolean).join(separator);
-    return body === '' ? block : `${block}${separator}${body}`;
+    return rest === '' ? block : `${block}${separator}${rest}`;
   }
 
   if (endIndex < startIndex) {

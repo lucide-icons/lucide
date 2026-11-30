@@ -150,6 +150,40 @@ describe('replaceBetweenMarkers', () => {
     assert.throws(() => replaceBetweenMarkers(body, markup), /comes before/);
   });
 
+  const count = (text: string, search: string) => text.split(search).length - 1;
+
+  for (const [name, orphan] of [
+    ['start', startMarker],
+    ['end', endMarker],
+  ]) {
+    it(`replaces a lone ${name} marker with a fresh pair`, () => {
+      const body = `Intro\n\n${orphan}\nOutro`;
+      const result = replaceBetweenMarkers(body, markup);
+
+      assert.equal(result, `${startMarker}\n\n${markup}\n\n${endMarker}\n\nIntro\n\nOutro`);
+      assert.equal(count(result, startMarker), 1);
+      assert.equal(count(result, endMarker), 1);
+      assert.equal(replaceBetweenMarkers(result, markup), result);
+    });
+
+    it(`removes a lone ${name} marker from a CRLF body`, () => {
+      const body = `Intro\r\n\r\n${orphan}\r\nOutro\r\n`;
+      const result = replaceBetweenMarkers(body, '');
+
+      assert.equal(result, `${startMarker}\r\n\r\n${endMarker}\r\n\r\nIntro\r\n\r\nOutro\r\n`);
+      assert.equal(count(result, startMarker), 1);
+      assert.equal(count(result, endMarker), 1);
+      assert.equal(replaceBetweenMarkers(result, ''), result);
+    });
+
+    it(`removes a lone ${name} marker on the last line`, () => {
+      const result = replaceBetweenMarkers(`Intro\n${orphan}`, markup);
+
+      assert.equal(result, `${startMarker}\n\n${markup}\n\n${endMarker}\n\nIntro`);
+      assert.equal(replaceBetweenMarkers(result, markup), result);
+    });
+  }
+
   it('keeps CRLF line endings', () => {
     const body = `Intro\r\n\r\n${startMarker}\r\n${endMarker}\r\n\r\nOutro\r\n`;
     assert.equal(
