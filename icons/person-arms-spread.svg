@@ -9,8 +9,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <circle cx="18.5" cy="17.5" r="3.5" />
-  <circle cx="5.5" cy="17.5" r="3.5" />
-  <circle cx="15" cy="5" r="1" />
-  <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+  <path d="M12 8v6" />
+  <path d="m16 21-.59-1.27A32.6 32.6 0 0012 14a32.6 32.6 0 00-3.41 5.73L8 21" />
+  <path d="M5 6s3.5 2 7 2 7-2 7-2" />
+  <circle cx="12" cy="4" r="1" fill="currentColor" />
 </svg>
