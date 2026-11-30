@@ -7,6 +7,9 @@ const visible = (text: string) =>
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0').toUpperCase()}`,
   );
 
+const isXmlWhitespace = (char: string) =>
+  char === ' ' || char === '\t' || char === '\r' || char === '\n';
+
 const rule: SvgRule = {
   meta: {
     type: 'problem',
@@ -23,11 +26,17 @@ const rule: SvgRule = {
     return {
       Text(node) {
         // XML whitespace only: a no-break or zero-width space is text, even if it can't be seen.
-        const content = node.value.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
-        if (content === '') return;
+        // Scanned by hand: a trailing `[ \t\r\n]+$` regex backtracks quadratically on long whitespace runs.
+        const { value } = node;
+        let from = 0;
+        let to = value.length;
+        while (from < to && isXmlWhitespace(value[from])) from += 1;
+        while (to > from && isXmlWhitespace(value[to - 1])) to -= 1;
+        if (from === to) return;
 
         // Report just the text, not the line breaks and indentation around it.
-        const start = node.range[0] + node.value.indexOf(content);
+        const content = value.slice(from, to);
+        const start = node.range[0] + from;
         const preview = content.replace(/[ \t\r\n]+/g, ' ');
         context.report({
           loc: {
