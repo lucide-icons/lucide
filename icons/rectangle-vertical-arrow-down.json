@@ -4,17 +4,17 @@
     "tallneil"
   ],
   "use-cases": [
-    "Downloading files to a mobile device",
-    "Importing data to a mobile device",
-    "Installing apps on a mobile device"
-  ],
   "tags": [
     "$extends:download",
+    "$extends:rectangle-vertical",
+    "$group:direction-down",
     "smartphone",
     "cellphone",
     "mobile",
     "iphone",
-    "app"
+    "app",
+    "file",
+    "application"
   ],
   "categories": [
     "connectivity",
