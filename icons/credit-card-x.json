@@ -14,20 +14,9 @@
   "tags": [
     "$extends:credit-card",
     "$group:x",
-    "debit",
-    "banking",
-    "finance",
-    "transaction",
-    "wallet",
-    "checkout",
-    "billing",
-    "account",
-    "cardholder",
     "declined",
     "rejected",
-    "failed",
-    "invalid",
-    "error"
+    "invalid"
   ],
   "categories": [
     "$extends:credit-card",
