@@ -257,14 +257,14 @@ describe('LucideIconBase', () => {
       const { svg } = renderSvg(RoleHostComponent);
       expect(svg.getAttribute('aria-hidden')).toBe('false');
     });
-    it('should follow a bound aria attribute', () => {
+    it('should follow a bound aria attribute', async () => {
       const { hostFixture, svg } = renderSvg(BoundAriaLabelHostComponent);
       expect(svg.getAttribute('aria-hidden')).toBe('true');
       hostFixture.componentInstance.label.set('Done');
-      hostFixture.detectChanges();
+      await hostFixture.whenStable();
       expect(svg.getAttribute('aria-hidden')).toBe('false');
       hostFixture.componentInstance.label.set(null);
-      hostFixture.detectChanges();
+      await hostFixture.whenStable();
       expect(svg.getAttribute('aria-hidden')).toBe('true');
     });
   });
