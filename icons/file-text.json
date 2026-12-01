@@ -8,9 +8,14 @@
   "use-cases": [],
   "tags": [
     "$extends:file",
+    "$group:text",
     "data",
     "txt",
-    "pdf"
+    "pdf",
+    "doc",
+    "docx",
+    "word",
+    "docs"
   ],
   "categories": [
     "$extends:file",

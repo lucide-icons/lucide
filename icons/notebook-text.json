@@ -6,11 +6,14 @@
   "use-cases": [],
   "tags": [
     "$extends:notebook",
+    "$group:text",
     "pages",
     "paper",
     "write",
-    "lines",
-    "opened"
+    "opened",
+    "docs",
+    "wiki",
+    "knowledge base"
   ],
   "categories": [
     "text"

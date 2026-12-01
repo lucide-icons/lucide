@@ -6,9 +6,11 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "$group:check",
     "list",
-    "bom"
+    "bom",
+    "checklist"
   ],
   "categories": [
     "$extends:list"

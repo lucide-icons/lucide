@@ -8,7 +8,9 @@
   "use-cases": [],
   "tags": [
     "$extends:clipboard",
-    "tasks"
+    "$group:text",
+    "tasks",
+    "checklist"
   ],
   "categories": [
     "$extends:clipboard"

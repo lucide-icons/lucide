@@ -6,7 +6,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "$extends:scroll"
+    "$extends:scroll",
+    "$group:text",
+    "changelog",
+    "release notes"
   ],
   "categories": [
     "$extends:scroll"
