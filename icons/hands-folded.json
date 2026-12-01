@@ -2,7 +2,14 @@
   "$schema": "../icon.schema.json",
   "contributors": [
     "jamiemlaw",
-    "karsa-mistmere"
+    "karsa-mistmere",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Welcoming users on onboarding screens",
+    "Thanking users after form submissions",
+    "Making a polite request for user action",
+    "Representing meditation or mindfulness practices"
   ],
   "tags": [
     "prayer",
@@ -19,7 +26,6 @@
     "greeting",
     "respect",
     "begging",
-    "hope",
     "faith",
     "meditation",
     "mindfulness"
