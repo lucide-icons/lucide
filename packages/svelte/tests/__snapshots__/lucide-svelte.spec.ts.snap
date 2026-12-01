@@ -190,6 +190,7 @@ exports[`Using lucide icon components > should render an component 1`] = `
 exports[`Using lucide icon components > should render an icon slot 1`] = `
 <div>
   <svg
+    aria-hidden="true"
     class="lucide lucide-face-slightly-smiling lucide-smile lucide-icon"
     fill="none"
     height="24"
