@@ -1,0 +1,34 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Selecting walking directions in navigation apps",
+    "Tracking step counts and daily walks",
+    "Marking pedestrian zones and footpaths on maps"
+  ],
+  "tags": [
+    "$group:person",
+    "walk",
+    "pedestrian",
+    "steps",
+    "stroll",
+    "hike",
+    "hiking",
+    "footpath",
+    "fitness",
+    "exercise",
+    "ambulation",
+    "trekking",
+    "trail",
+    "outdoors"
+  ],
+  "categories": [
+    "people",
+    "transportation",
+    "sports",
+    "navigation"
+  ]
+}

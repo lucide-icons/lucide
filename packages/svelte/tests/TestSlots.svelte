@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Smile from '../src/icons/smile.svelte';
-  import type { IconProps } from '../src/types.js';
+  import FaceSlightlySmiling from '../src/icons/face-slightly-smiling.svelte';
+  import type { LucideProps } from '../src/types.js';
 
-  const props: IconProps = $props();
+  const props: LucideProps = $props();
 </script>
 
-<Smile {...props}>
+<FaceSlightlySmiling {...props}>
   <text>Test</text>
-</Smile>
+</FaceSlightlySmiling>

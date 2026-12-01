@@ -5,12 +5,14 @@
     "csandman",
     "karsa-mistmere"
   ],
+  "use-cases": [],
   "tags": [
-    "number",
+    "$group:text",
+    "$group:digit",
     "order",
     "queue"
   ],
   "categories": [
-    "text"
+    "$extends:list"
   ]
 }
