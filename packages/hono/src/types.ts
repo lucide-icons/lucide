@@ -19,10 +19,6 @@ export interface LucideProps extends PropsWithChildren<Partial<Omit<DOMAttribute
   width?: string | number;
   height?: string | number;
   strokeWidth?: string | number;
-  /**
-   * @deprecated Use `nonScalingStroke` instead.
-   */
-  absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string | Promise<string>;
   className?: string | Promise<string>;

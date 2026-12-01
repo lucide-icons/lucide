@@ -53,7 +53,7 @@
     "@lucide/rollup-plugins": "workspace:*",
     "@lucide/shared": "workspace:*",
     "@testing-library/jest-dom": "catalog:",
-    "hono": "^4.13.11",
+    "hono": "catalog:",
     "jest-serializer-html": "catalog:",
     "rollup": "catalog:",
     "rollup-plugin-dts": "catalog:",

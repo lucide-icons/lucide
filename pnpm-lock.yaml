@@ -450,6 +450,9 @@ catalogs:
     h3:
       specifier: ^1.15.11
       version: 1.15.11
+    hono:
+      specifier: ^4.13.11
+      version: 4.13.23
     husky:
       specifier: ^9.1.7
       version: 9.1.7
@@ -1001,6 +1004,34 @@ importers:
       vue-tsc:
         specifier: 'catalog:'
         version: 3.3.14(typescript@6.0.3)
+
+  integrations/lucide-hono/vite:
+    dependencies:
+      '@lucide/hono':
+        specifier: workspace:*
+        version: link:../../../packages/hono
+      hono:
+        specifier: 'catalog:'
+        version: 4.13.23
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.0.5(playwright@1.64.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vitest@5.0.5)
+      playwright:
+        specifier: 'catalog:'
+        version: 1.64.1
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: ^8.3.5
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: 5.0.5
+        version: 5.0.5(@types/node@26.6.11)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   integrations/lucide-react/nextjs:
     dependencies:
@@ -1655,7 +1686,7 @@ importers:
         specifier: 'catalog:'
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.0.5)
       hono:
-        specifier: ^4.13.11
+        specifier: 'catalog:'
         version: 4.13.23
       jest-serializer-html:
         specifier: 'catalog:'
