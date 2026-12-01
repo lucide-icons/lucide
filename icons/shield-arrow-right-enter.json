@@ -2,8 +2,9 @@
   "$schema": "../icon.schema.json",
   "contributors": [
     "$extends:shield",
-    "$extends:square-arrow-right-enter",
-    "Carl-Lambert"
+    "$extends:file-input",
+    "Carl-Lambert",
+    "karsa-mistmere"
   ],
   "use-cases": [
     "Representing private network access to a service, such as a private endpoint or private link",
