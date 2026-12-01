@@ -319,6 +319,7 @@ exports[`Using lucide icon components > should work with a single child componen
      stroke-linecap="round"
      stroke-linejoin="round"
      class="lucide lucide-grid-3x3 lucide-grid lucide-grid-3-x-3"
+     aria-hidden="true"
      data-testid="single-child"
 >
   <rect fill="none"
@@ -437,6 +438,7 @@ exports[`Using lucide icon components > should work with several children compon
      stroke-linecap="round"
      stroke-linejoin="round"
      class="lucide lucide-grid-3x3 lucide-grid lucide-grid-3-x-3"
+     aria-hidden="true"
      data-testid="multiple-children"
 >
   <rect fill="none"
