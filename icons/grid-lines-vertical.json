@@ -1,8 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "anindosarker",
-    "danielbayley"
+    "$extends:columns-3",
+    "anindosarker"
   ],
   "use-cases": [
     "Toggling column borders in a table",
@@ -10,13 +10,13 @@
     "Representing a table border style with column lines only"
   ],
   "tags": [
+    "$extends:columns-3",
     "table",
     "columns",
     "borders",
     "dividers",
     "separators",
-    "spreadsheet",
-    "gutters"
+    "spreadsheet"
   ],
   "categories": [
     "layout",

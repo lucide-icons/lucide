@@ -1,8 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "anindosarker",
-    "danielbayley"
+    "$extends:rows-3",
+    "anindosarker"
   ],
   "use-cases": [
     "Toggling row borders in a table",
@@ -10,6 +10,7 @@
     "Representing a table border style with row lines only"
   ],
   "tags": [
+    "$extends:rows-3",
     "table",
     "rows",
     "borders",

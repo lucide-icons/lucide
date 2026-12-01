@@ -1,13 +1,9 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:grid-3x3",
     "anindosarker",
-    "danielbayley",
-    "colebemis",
-    "zenoamaro",
-    "ericfennis",
-    "csandman",
-    "mittalyashu"
+    "danielbayley"
   ],
   "use-cases": [
     "Toggling both row and column borders in a table",
@@ -15,20 +11,26 @@
     "Representing a table border style with all lines"
   ],
   "tags": [
-    "table",
-    "rows",
-    "columns",
+    "$extends:grid-3x3",
     "cells",
     "borders",
     "dividers",
     "separators",
     "spreadsheet",
     "borderless",
-    "frameless"
+    "frameless",
+    "guides",
+    "number",
+    "pound",
+    "tic-tac-toe",
+    "noughts and crosses"
   ],
   "categories": [
     "layout",
     "design",
-    "text"
+    "text",
+    "tools",
+    "math",
+    "gaming"
   ]
 }
