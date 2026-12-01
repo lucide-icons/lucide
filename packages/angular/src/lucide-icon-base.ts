@@ -27,10 +27,12 @@ export abstract class LucideIconBase {
   protected abstract readonly icon: Signal<Nullable<LucideIconData>>;
   protected readonly iconConfig = inject(LUCIDE_CONFIG);
   private readonly elementRef = inject<ElementRef<SVGElement>>(ElementRef);
+
   /**
    * An optional accessible label for the icon.
    * - If provided, it will add the title as an [`<svg:title>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title).
    * - If not provided, and the element has no `aria-*`, `role` or `title` attribute, the component will add an `aria-hidden="true"` attribute automatically.
+   * - An explicit `aria-hidden` attribute takes precedence over this automatic behavior.
    *
    * @remarks
    * Please refer to our [Accessibility guide](https://lucide.dev/guide/advanced/accessibility) regarding this matter.
@@ -40,6 +42,10 @@ export abstract class LucideIconBase {
    * - If your icon is functional (e.g. used in place of a label), feel free to use this property.
    */
   readonly title = input<Nullable<string>>();
+  /**
+   * Overrides automatic accessibility visibility. Null or undefined restores automatic behavior.
+   */
+  readonly ariaHidden = input<Nullable<boolean | string>>(undefined, { alias: 'aria-hidden' });
   /**
    * Optional CSS classes for the icon.
    */
@@ -149,8 +155,8 @@ export abstract class LucideIconBase {
   /**
    * @internal
    */
-  protected computedAriaHidden(): boolean {
-    return this.title() == null && !this.hasA11yAttribute();
+  protected computedAriaHidden(): boolean | string {
+    return this.ariaHidden() ?? (this.title() == null && !this.hasA11yAttribute());
   }
 
   /**

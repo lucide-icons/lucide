@@ -68,6 +68,29 @@ class BoundPlainAriaDescriptionHostComponent {
   description: string | null = null;
 }
 
+@Component({
+  template: `<svg lucideCircleCheck aria-hidden="true" aria-label="Done" [title]="title()"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class ExplicitlyHiddenHostComponent {
+  readonly title = signal<string | null>(null);
+}
+
+@Component({
+  template: `<svg lucideCircleCheck aria-hidden="false"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class ExplicitlyExposedHostComponent {}
+
+@Component({
+  template: `<svg lucideCircleCheck [aria-hidden]="hidden()" [attr.aria-label]="label()"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class BoundAriaHiddenHostComponent {
+  readonly hidden = signal<boolean | string | null | undefined>(null);
+  readonly label = signal<string | null>('Done');
+}
+
 describe('LucideIconBase', () => {
   let component: LucideCircleCheck;
   let fixture: ComponentFixture<LucideCircleCheck>;
@@ -264,6 +287,41 @@ describe('LucideIconBase', () => {
     });
     it('should not set aria-hidden when a role attribute is present', () => {
       const { svg } = renderSvg(RoleHostComponent);
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+    });
+    it('should preserve explicit aria-hidden even when an accessible label or title is present', async () => {
+      const { hostFixture, svg } = renderSvg(ExplicitlyHiddenHostComponent);
+      expect(svg.getAttribute('aria-label')).toBe('Done');
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+
+      hostFixture.componentInstance.title.set('Done');
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+
+      hostFixture.componentInstance.title.set(null);
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+    });
+    it('should preserve explicit aria-hidden="false" without an accessible label', () => {
+      const { svg } = renderSvg(ExplicitlyExposedHostComponent);
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+    });
+    it('should follow an aria-hidden input binding and restore automatic behavior when unset', async () => {
+      const { hostFixture, svg } = renderSvg(BoundAriaHiddenHostComponent);
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+
+      for (const hidden of [true, false, 'true', 'false', undefined, null]) {
+        hostFixture.componentInstance.hidden.set(hidden);
+        await hostFixture.whenStable();
+        expect(svg.getAttribute('aria-hidden')).toBe(String(hidden ?? false));
+      }
+
+      hostFixture.componentInstance.label.set(null);
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+
+      hostFixture.componentInstance.hidden.set(false);
+      await hostFixture.whenStable();
       expect(svg.getAttribute('aria-hidden')).toBe('false');
     });
     it('should follow a bound aria attribute', async () => {
