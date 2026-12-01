@@ -3,8 +3,7 @@
   "contributors": [
     "$extends:shield",
     "$extends:file-input",
-    "Carl-Lambert",
-    "karsa-mistmere"
+    "Carl-Lambert"
   ],
   "use-cases": [
     "Representing private network access to a service, such as a private endpoint or private link",
