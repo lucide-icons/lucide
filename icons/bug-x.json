@@ -6,26 +6,17 @@
     "rrod497"
   ],
   "use-cases": [
-    "stopping or clearing a paused debugging session",
-    "indicating when a bug or issue has been marked as invalid or no longer relevant",
-    "toggling off or disabling automated bug scanning tools",
-    "indicating a failed test case or an unresolved error"
+    "Dismissing an invalid or irrelevant bug report",
+    "Removing a reported issue from a bug tracker",
+    "Indicating a failed test case or an unresolved error"
   ],
   "tags": [
-    "issue",
-    "testing",
-    "debug",
-    "reproduce",
-    "code",
-    "insect",
-    "remove",
-    "clear",
-    "cancel",
-    "defect",
-    "error"
+    "$extends:bug",
+    "$group:x",
+    "invalid",
+    "unresolved"
   ],
   "categories": [
-    "development",
-    "animals"
+    "$extends:bug"
   ]
 }

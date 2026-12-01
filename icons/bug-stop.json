@@ -6,22 +6,15 @@
     "rrod497"
   ],
   "use-cases": [
-    "immediately stopping or pausing code execution or debugging sessions",
-    "indicating when an error-tracking service is paused",
-    "freezing or canceling a live code inspection process"
+    "Stopping an active debugging session",
+    "Terminating code execution while investigating a bug",
+    "Canceling an automated test or live code inspection"
   ],
   "tags": [
-    "issue",
-    "testing",
-    "debug",
-    "reproduce",
-    "code",
-    "insect",
-    "defect",
-    "error"
+    "$extends:bug",
+    "$group:stop"
   ],
   "categories": [
-    "development",
-    "animals"
+    "$extends:bug"
   ]
 }

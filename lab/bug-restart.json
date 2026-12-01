@@ -6,21 +6,29 @@
     "rrod497"
   ],
   "use-cases": [
-    "restarting a paused debugging session, bug-hunting script or monitoring process",
-    "re-running a failed debugging session or a test suite",
-    "re-triggering a scan of your codebase for unresolved bugs and errors",
-    "reverting changes made during a debugging session"
+    "Restarting a debugging session after changing code",
+    "Rerunning a failed test to reproduce a reported bug",
+    "Repeating a code scan to check for unresolved bugs and errors"
   ],
   "tags": [
     "issue",
+    "error",
+    "defect",
     "testing",
+    "troubleshoot",
+    "problem",
+    "report",
     "debug",
-    "reproduce",
     "code",
     "insect",
-    "revert",
-    "defect",
-    "error"
+    "beetle",
+    "restart",
+    "rerun",
+    "retry",
+    "reload",
+    "reset",
+    "repeat",
+    "reproduce"
   ],
   "categories": [
     "development",
