@@ -9,7 +9,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M15 10v4" />
-  <path d="M9 10v4" />
-  <rect width="18" height="14" x="3" y="5" rx="2" />
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="7" r="0.5" fill="currentColor" />
+  <circle cx="16" cy="12" r="0.5" fill="currentColor" />
+  <circle cx="8" cy="12" r="0.5" fill="currentColor" />
 </svg>
