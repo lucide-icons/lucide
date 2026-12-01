@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   inputBinding,
   signal,
@@ -57,6 +58,14 @@ class RoleHostComponent {}
 })
 class BoundAriaLabelHostComponent {
   readonly label = signal<string | null>(null);
+}
+
+@Component({
+  template: `<svg lucideCircleCheck [attr.aria-description]="description"></svg>`,
+  imports: [LucideCircleCheck],
+})
+class BoundPlainAriaDescriptionHostComponent {
+  description: string | null = null;
 }
 
 describe('LucideIconBase', () => {
@@ -265,6 +274,23 @@ describe('LucideIconBase', () => {
       expect(svg.getAttribute('aria-hidden')).toBe('false');
       hostFixture.componentInstance.label.set(null);
       await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+    });
+    it('should follow a non-signal aria binding when the host is marked for check', async () => {
+      const { hostFixture, svg } = renderSvg(BoundPlainAriaDescriptionHostComponent);
+      const changeDetectorRef = hostFixture.debugElement.injector.get(ChangeDetectorRef);
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+
+      hostFixture.componentInstance.description = 'Done';
+      changeDetectorRef.markForCheck();
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-description')).toBe('Done');
+      expect(svg.getAttribute('aria-hidden')).toBe('false');
+
+      hostFixture.componentInstance.description = null;
+      changeDetectorRef.markForCheck();
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('aria-description')).toBeNull();
       expect(svg.getAttribute('aria-hidden')).toBe('true');
     });
   });
