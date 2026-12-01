@@ -128,6 +128,14 @@ describe('Using lucide icon components', () => {
     ).not.toThrow();
   });
 
+  it('should kebab-case the icon class when created with a legacy PascalCase name', () => {
+    const Icon = createLucideIcon('ArrowUp', [['path', { d: 'M0 0h1', key: 'test-key' }]]);
+    const { container } = render(Icon);
+
+    expect(container.firstElementChild).toHaveClass('lucide-arrow-up');
+    expect(container.firstElementChild).not.toHaveClass('lucide-ArrowUp');
+  });
+
   it('should render the alias icon', () => {
     const { container } = render(Pen, {
       props: {

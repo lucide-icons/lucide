@@ -1,4 +1,5 @@
 import { h } from 'vue';
+import { toLucideIconData } from '@lucide/shared';
 import { LucideIcon, LucideIconData, LucideIconNode } from './types';
 import Icon from './Icon';
 
@@ -25,10 +26,7 @@ function createLucideIcon(
 ): LucideIcon {
   const icon: LucideIconData =
     typeof iconDataOrName === 'string'
-      ? {
-          name: iconDataOrName,
-          node: iconNode,
-        }
+      ? toLucideIconData(iconDataOrName, iconNode)
       : iconDataOrName;
   return (props, { slots }) =>
     h(
