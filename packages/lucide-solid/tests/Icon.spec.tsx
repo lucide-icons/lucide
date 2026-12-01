@@ -122,7 +122,29 @@ describe('Icon Component Accessibility', () => {
     expect(container.firstChild).not.toHaveAttribute('aria-hidden');
   });
 
-  it('should not have aria-hidden prop when there are children that could be a <title> element', async () => {
+  it('should render a labelled title child and not have aria-hidden prop', async () => {
+    const { container } = render(() => (
+      <Icon
+        iconNode={airVent}
+        size={48}
+        stroke="red"
+        absoluteStrokeWidth
+        role="img"
+        aria-labelledby="warn-title"
+      >
+        <title id="warn-title">Warning: Action cannot be undone</title>
+      </Icon>
+    ));
+
+    expect(container.firstChild).not.toHaveAttribute('aria-hidden');
+    expect(container.firstChild).toHaveAttribute('role', 'img');
+    expect(container.firstChild).toHaveAttribute('aria-labelledby', 'warn-title');
+    expect(container.querySelector('title#warn-title')).toHaveTextContent(
+      'Warning: Action cannot be undone',
+    );
+  });
+
+  it('should keep aria-hidden prop when there are only children', async () => {
     const { container } = render(() => (
       <Icon
         iconNode={airVent}
@@ -134,7 +156,27 @@ describe('Icon Component Accessibility', () => {
       </Icon>
     ));
 
-    expect(container.firstChild).not.toHaveAttribute('aria-hidden');
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('title')).toHaveTextContent('Some title');
+  });
+
+  it('should update reactive children', async () => {
+    const [showTitle, setShowTitle] = createSignal(false);
+    const { container } = render(() => (
+      <Icon
+        iconNode={airVent}
+        role="img"
+        aria-labelledby="dynamic-title"
+      >
+        {showTitle() && <title id="dynamic-title">Dynamic title</title>}
+      </Icon>
+    ));
+
+    expect(container.querySelector('title')).toBeNull();
+
+    setShowTitle(true);
+
+    expect(container.querySelector('title#dynamic-title')).toHaveTextContent('Dynamic title');
   });
 
   it('should never override aria-hidden prop', async () => {
