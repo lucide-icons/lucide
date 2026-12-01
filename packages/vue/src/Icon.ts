@@ -82,7 +82,7 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     absoluteStrokeWidth: isAbsoluteStrokeWidth,
     nonScalingStroke: isNonScalingStroke,
     className: contextClass,
-    hasA11yProp: (defaultSlot != null && defaultSlot.length > 0) || hasA11yProp(props),
+    hasA11yProp: hasA11yProp(props),
     attributes: props,
   });
 
