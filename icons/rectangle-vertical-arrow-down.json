@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "tallneil"
+  ],
+  "use-cases": [
+    "Downloading files to a mobile device",
+    "Importing data to a mobile device",
+    "Installing apps on a mobile device"
+  ],
+  "tags": [
+    "$extends:download",
+    "smartphone",
+    "cellphone",
+    "mobile",
+    "iphone",
+    "import",
+    "install",
+    "app",
+    "file",
+    "save"
+  ],
+  "categories": [
+    "connectivity",
+    "devices"
+  ]
+}
