@@ -209,7 +209,7 @@ catalogs:
   solid1:
     '@solidjs/meta': 0.29.4
     '@solidjs/router': 1.0.0
-    '@solidjs/testing-library': ^0.8.10
+    '@solidjs/testing-library': ^1.0.0-rc.2
     babel-preset-solid: ^1.9.15
     solid-js: 1.9.18
   solid2:
