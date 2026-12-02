@@ -151,8 +151,8 @@ catalog:
   p-memoize: ^8.0.0
   playwright: 1.64.1
   preact: ^11.1.0
-  prettier: 3.9.6
-  prettier-plugin-astro: ^0.14.1
+  prettier: 3.10.1
+  prettier-plugin-astro: ^1.1.2
   react: 19.3.1
   react-dom: 19.3.1
   react-native: ^0.88.1
