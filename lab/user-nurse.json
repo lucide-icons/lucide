@@ -1,0 +1,35 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:user",
+    "AdeboyeDN"
+  ],
+  "use-cases": [
+    "Identifying nurses and care team members in a hospital directory",
+    "Assigning medical staff to a patient or ward",
+    "Representing nursing care or requesting assistance from a caregiver"
+  ],
+  "tags": [
+    "$extends:user",
+    "nurse",
+    "nursing",
+    "caregiver",
+    "care team",
+    "medical staff",
+    "healthcare",
+    "medical",
+    "medicine",
+    "hospital",
+    "clinic",
+    "health",
+    "patient care",
+    "ward",
+    "uniform",
+    "cap",
+    "cross"
+  ],
+  "categories": [
+    "$extends:user",
+    "medical"
+  ]
+}
