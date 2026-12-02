@@ -10,6 +10,7 @@
     "test:integrations:solid-2": "pnpm --filter @lucide/solid build && pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-solid-2/**' check",
     "test:integrations:vue": "pnpm --filter @lucide/vue build && pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-vue/**' check",
     "test:integrations:svelte": "pnpm --filter @lucide/svelte build && pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-svelte/**' check",
+    "test:integrations:hono": "pnpm --filter @lucide/hono build && pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-hono/**' check",
     "test:font": "pnpm --filter build-font test",
     "test:eslint-plugin": "pnpm --filter @lucide/eslint-plugin test",
     "test:scripts": "node --test scripts/*.test.mts",
