@@ -1,13 +1,13 @@
 ---
 title: What is Lucide?
-description: An introduction to Lucide, an open-source icon library that provides 1600+ vector (svg) files for displaying icons and symbols in digital and non-digital projects.
+description: An introduction to Lucide, an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects.
 nextPage:
   - installation
 ---
 
 # What is Lucide?
 
-Lucide is an open-source icon library that provides 1600+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. The library aims to make it easier for designers and developers to incorporate icons into their projects by providing several official [packages](/packages).
+Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. The library aims to make it easier for designers and developers to incorporate icons into their projects by providing several official [packages](/packages).
 
 ## Available Icons
 
