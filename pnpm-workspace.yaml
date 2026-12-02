@@ -128,6 +128,7 @@ catalog:
   fs-extra: ^11.4.0
   fuse.js: ^7.5.0
   h3: ^1.15.11
+  hono: ^4.13.11
   husky: ^9.1.7
   isbot: 5.2.2
   jest-serializer-html: ^7.1.0
