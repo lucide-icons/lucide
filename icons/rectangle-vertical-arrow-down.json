@@ -3,7 +3,7 @@
   "contributors": [
     "tallneil"
   ],
-  "use-cases": [
+  "use-cases": [],
   "tags": [
     "$extends:download",
     "$extends:rectangle-vertical",
