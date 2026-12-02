@@ -1,5 +1,5 @@
-import iconNodes from '../../../data/iconNodes/index.ts';
 import fetchPackages from '../../../lib/fetchPackages.ts';
+import { getReleasedIconCount } from '../../../lib/releasedIcons.ts';
 
 const NPM_DOWNLOADS_API = 'https://api.npmjs.org/downloads/point/last-week';
 
@@ -71,7 +71,7 @@ const loader = {
     return {
       stars,
       weeklyDownloads,
-      iconsCount: Object.keys(iconNodes).length,
+      iconsCount: getReleasedIconCount(),
     };
   },
 };
