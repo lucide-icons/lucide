@@ -1,10 +1,10 @@
 import fs from 'fs';
 import path from 'path';
-import { readSvgDirectory, toCamelCase } from '@lucide/helpers';
+import { readAllMetadata } from '@lucide/helpers';
 
 const currentDir = process.cwd();
-const ICONS_DIR = path.resolve(currentDir, '../lab');
-const iconJsonFiles = await readSvgDirectory(ICONS_DIR, '.json');
+const ICONS_DIR = path.resolve(currentDir, '../icons');
+const LAB_DIR = path.resolve(currentDir, '../lab');
 
 const labDirectory = path.resolve(currentDir, '.vitepress/data/lab');
 const location = path.resolve(currentDir, labDirectory, 'iconMetaData.ts');
@@ -17,33 +17,17 @@ if (!fs.existsSync(labDirectory)) {
   fs.mkdirSync(labDirectory);
 }
 
-const iconMetaIndexFileImports = [];
-const iconMetaIndexFileExports = [];
-
-iconJsonFiles.forEach((iconJsonFile) => {
-  const iconName = path.basename(iconJsonFile, '.json');
-
-  iconMetaIndexFileImports.push(
-    `import ${toCamelCase(iconName)}Metadata from '../../../../lab/${iconName}.json';`,
-  );
-  iconMetaIndexFileExports.push(`  '${iconName}': ${toCamelCase(iconName)}Metadata,`);
-});
+// Bake resolved markers into the index; lab icons may extend core icons.
+const iconMetaData = await readAllMetadata(LAB_DIR, { baseDirectory: ICONS_DIR });
 
 try {
   await fs.promises.writeFile(
     location,
-    `\
-${iconMetaIndexFileImports.join('\n')}
-
-
-  export default {
-${iconMetaIndexFileExports.join('\n')}
-  }
-    `,
+    `export default ${JSON.stringify(iconMetaData, null, 2)};\n`,
     'utf-8',
   );
 
-  console.log('Successfully write icon json file index');
+  console.log('Successfully write lab icon json file index');
 } catch (error) {
-  throw new Error(`Something went wrong generating icon json file index file,\n ${error}`);
+  throw new Error(`Something went wrong generating lab icon json file index file,\n ${error}`);
 }
