@@ -10,7 +10,7 @@ export const sampleIcons = [
   'binary',
   'database-arrow-down',
   'inbox',
-  'navigation-2',
+  'navigation-vertical',
 ];
 
 export interface PropCase {
