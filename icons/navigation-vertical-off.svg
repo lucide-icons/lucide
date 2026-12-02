@@ -9,5 +9,7 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <polygon points="12 2 19 21 12 17 5 21 12 2" />
+  <path d="m10.26 4.6.81-1.98a1 1 0 011.86 0l3.25 7.9" />
+  <path d="m2 2 20 20" />
+  <path d="M20 19.97a1 1 0 01-1.43.93l-5.28-2.5a3 3 0 00-2.58 0l-5.28 2.5a1 1 0 01-1.36-1.28L8.61 8.61" />
 </svg>
