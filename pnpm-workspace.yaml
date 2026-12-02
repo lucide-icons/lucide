@@ -63,8 +63,6 @@ catalog:
   '@eslint/js': ^10.0.1
   '@floating-ui/vue': ^2.0.1
   '@headlessui/vue': ^1.7.23
-  '@html-eslint/eslint-plugin': ^0.65.0
-  '@html-eslint/parser': ^0.65.0
   '@lucide/helpers': '*'
   '@octokit/rest': ^22.0.1
   '@openpanel/web': ^1.4.2
