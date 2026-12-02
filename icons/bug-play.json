@@ -4,9 +4,14 @@
     "danielbayley",
     "jguddas",
     "karsa-mistmere",
-    "jamiemlaw"
+    "jamiemlaw",
+    "rrod497"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Starting or resuming a debugging session",
+    "Running code to reproduce a reported bug",
+    "Launching automated tests to investigate an issue"
+  ],
   "tags": [
     "$extends:bug",
     "$group:play",
