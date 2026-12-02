@@ -57,7 +57,7 @@ export async function createIconOGImage(iconName: string, tags: string[]) {
 
   const data = {
     name: iconName,
-    tags: tags.join(' • ').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&/g, '&amp;'),
+    tags: tags.join(' • ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
     iconSVG,
   };
 
