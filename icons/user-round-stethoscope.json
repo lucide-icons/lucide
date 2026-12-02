@@ -1,0 +1,37 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:user-round",
+    "AdeboyeDN",
+    "jamiemlaw",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Identifying a doctor or clinician in a healthcare staff directory",
+    "Selecting a healthcare provider when booking an appointment",
+    "Representing a medical consultation or examination"
+  ],
+  "tags": [
+    "$extends:user-round",
+    "doctor",
+    "physician",
+    "clinician",
+    "practitioner",
+    "healthcare",
+    "medical",
+    "medicine",
+    "hospital",
+    "clinic",
+    "stethoscope",
+    "health",
+    "consultation",
+    "examination",
+    "diagnosis",
+    "care provider",
+    "medical staff"
+  ],
+  "categories": [
+    "$extends:user-round",
+    "medical"
+  ]
+}
