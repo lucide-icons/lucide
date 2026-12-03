@@ -19,24 +19,15 @@ exports[`Using lucide icon components > should adjust the size, stroke color and
         x="3"
         y="3"
         rx="2"
-        key="afitv7"
   >
   </rect>
-  <path d="M3 9h18"
-        key="1pudct"
-  >
+  <path d="M3 9h18">
   </path>
-  <path d="M3 15h18"
-        key="5xshup"
-  >
+  <path d="M3 15h18">
   </path>
-  <path d="M9 3v18"
-        key="fh3hqa"
-  >
+  <path d="M9 3v18">
   </path>
-  <path d="M15 3v18"
-        key="14nvp0"
-  >
+  <path d="M15 3v18">
   </path>
 </svg>
 `;
@@ -59,24 +50,15 @@ exports[`Using lucide icon components > should render a component 1`] = `
         x="3"
         y="3"
         rx="2"
-        key="afitv7"
   >
   </rect>
-  <path d="M3 9h18"
-        key="1pudct"
-  >
+  <path d="M3 9h18">
   </path>
-  <path d="M3 15h18"
-        key="5xshup"
-  >
+  <path d="M3 15h18">
   </path>
-  <path d="M9 3v18"
-        key="fh3hqa"
-  >
+  <path d="M9 3v18">
   </path>
-  <path d="M15 3v18"
-        key="14nvp0"
-  >
+  <path d="M15 3v18">
   </path>
 </svg>
 `;
@@ -100,24 +82,15 @@ exports[`Using lucide icon components > should scale the strokeWidth when absolu
         x="3"
         y="3"
         rx="2"
-        key="afitv7"
   >
   </rect>
-  <path d="M3 9h18"
-        key="1pudct"
-  >
+  <path d="M3 9h18">
   </path>
-  <path d="M3 15h18"
-        key="5xshup"
-  >
+  <path d="M3 15h18">
   </path>
-  <path d="M9 3v18"
-        key="fh3hqa"
-  >
+  <path d="M9 3v18">
   </path>
-  <path d="M15 3v18"
-        key="14nvp0"
-  >
+  <path d="M15 3v18">
   </path>
 </svg>
 `;
