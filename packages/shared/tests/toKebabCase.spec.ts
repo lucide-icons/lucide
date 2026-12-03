@@ -35,6 +35,21 @@ describe('toKebabCase', () => {
     expect(toKebabCase('Clock12')).toBe('clock-12');
   });
 
+  it('should keep kebab-case icon names ending in a 3d suffix unchanged', () => {
+    expect(toKebabCase('rotate-3d')).toBe('rotate-3d');
+    expect(toKebabCase('axis-3d')).toBe('axis-3d');
+    expect(toKebabCase('file-axis-3d')).toBe('file-axis-3d');
+    expect(toKebabCase('move-3d')).toBe('move-3d');
+    expect(toKebabCase('printer-3d')).toBe('printer-3d');
+    expect(toKebabCase('scale-3d')).toBe('scale-3d');
+  });
+
+  it('should convert PascalCase icon names with a 3D suffix', () => {
+    expect(toKebabCase('Rotate3d')).toBe('rotate-3d');
+    expect(toKebabCase('Rotate3D')).toBe('rotate-3d');
+    expect(toKebabCase('FileAxis3d')).toBe('file-axis-3d');
+  });
+
   it('should handle empty string', () => {
     expect(toKebabCase('')).toBe('');
   });
