@@ -4,8 +4,8 @@
  * @param {string} value
  * @returns {string} A kebabized string
  */
-export const toKebabCase = (value: string): string =>
-  // `\d+[dD](?![a-z])` keeps names like `rotate-3d` intact instead of splitting them into `3-d`
-  (value.match(/\d+[xX]\d+|\d+[dD](?![a-z])|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? [])
-    .join('-')
-    .toLowerCase();
+export const toKebabCase = (value: string): string => {
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) return value;
+
+  return (value.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join('-').toLowerCase();
+};
