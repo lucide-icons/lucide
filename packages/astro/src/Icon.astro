@@ -39,6 +39,8 @@ const iconAttributes = {
 ---
 
 <svg {...iconAttributes}>
-  {builtIconNode.map(([Tag, attrs]) => <Tag {...attrs} />)}
+  {builtIconNode.map(([Tag, attrs]) => (
+    <Tag {...attrs} />
+  ))}
   <slot />
 </svg>
