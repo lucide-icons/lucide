@@ -34,7 +34,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: lucide-icons/lucide
-          fetch-depth: 0
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: 'package.json'
@@ -83,6 +85,8 @@ jobs:
     steps:
       # Checks out the base branch, so the allowed types can't be changed by the PR.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Read conventional commit types
         id: commit-types
