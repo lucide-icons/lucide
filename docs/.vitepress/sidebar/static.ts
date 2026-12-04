@@ -33,6 +33,11 @@ export const lucideStaticSidebar = [
         desc: 'Use SVG sprites in your project',
         link: '/guide/static/svg-sprite',
       },
+      {
+        text: 'Android & Jetpack Compose',
+        desc: 'Use Lucide icons on Android with Jetpack Compose',
+        link: '/guide/static/android',
+      },
     ],
   },
   {
