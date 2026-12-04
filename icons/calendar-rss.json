@@ -1,0 +1,43 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:calendar",
+    "jevail",
+    "karsa-mistmere",
+    "37chengshan"
+  ],
+  "use-cases": [
+    "Subscribing to external event feeds or shared schedules",
+    "Publishing a public schedule or event feed",
+    "Sharing a live calendar subscription link",
+    "Syndicating upcoming events, classes, or release schedules"
+  ],
+  "tags": [
+    "$extends:calendar",
+    "feed",
+    "subscribe",
+    "subscription",
+    "publish",
+    "publishing",
+    "schedule",
+    "events",
+    "ics",
+    "broadcast",
+    "syndication",
+    "updates",
+    "notifications",
+    "upcoming",
+    "agenda",
+    "public",
+    "live",
+    "follow",
+    "following",
+    "digest",
+    "channels"
+  ],
+  "categories": [
+    "$extends:calendar",
+    "social",
+    "communication"
+  ]
+}
