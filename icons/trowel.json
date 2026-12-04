@@ -14,7 +14,16 @@
     "mortar",
     "bricklaying",
     "builder",
-    "construction"
+    "construction",
+    "tool",
+    "hand tool",
+    "bricklayer",
+    "brick",
+    "cement",
+    "plaster",
+    "plastering",
+    "pointing",
+    "concrete"
   ],
   "categories": [
     "tools"
