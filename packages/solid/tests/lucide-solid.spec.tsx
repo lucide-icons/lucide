@@ -92,6 +92,34 @@ describe('Using lucide icon components', () => {
     expect(container.firstChild).toHaveClass('lucide-droplet');
   });
 
+  it('should add classes from a class object', () => {
+    const { container } = render(() => <Droplet class={{ 'rotate-180': true, hidden: false }} />);
+
+    expect(container.firstChild).toHaveClass('rotate-180');
+    expect(container.firstChild).not.toHaveClass('hidden');
+    expect(container.firstChild).toHaveClass('lucide');
+    expect(container.firstChild).toHaveClass('lucide-droplet');
+  });
+
+  it('should follow Solid class rules for arrays and objects', () => {
+    const inherited = Object.assign(Object.create({ inherited: true }), { own: true });
+    const { container } = render(() => (
+      <>
+        <Droplet class={['foo', { foo: false }, 'bar']} />
+        <Droplet class={['foo', NaN]} />
+        <Droplet class={inherited} />
+      </>
+    ));
+    const [overridden, nan, own] = container.children;
+
+    expect(overridden).toHaveClass('bar');
+    expect(overridden).not.toHaveClass('foo');
+    expect(nan).toHaveClass('foo');
+    expect(nan).not.toHaveClass('NaN');
+    expect(own).toHaveClass('own');
+    expect(own).not.toHaveClass('inherited');
+  });
+
   it('should render child elements inside icon components', () => {
     const { container } = render(() => (
       <Droplet
