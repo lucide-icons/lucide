@@ -131,4 +131,74 @@ describe('Using DynamicIcon Component', () => {
     expect(container.firstChild).toHaveClass('lucide-smile');
     expect(container.firstChild).not.toHaveClass('lucide-camera');
   });
+
+  it('should render fallback without logging an error for an unknown name', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
+
+    try {
+      const { getByTestId } = render(
+        <DynamicIcon
+          name={'not-a-real-icon' as never}
+          fallback={FallbackComponent}
+        />,
+      );
+
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve));
+      });
+
+      expect(getByTestId('fallback')).not.toBeNull();
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  it('should log an error for an unknown name when no fallback is provided', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      render(<DynamicIcon name={'not-a-real-icon' as never} />);
+
+      await waitFor(() => {
+        expect(consoleError).toHaveBeenCalled();
+      });
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  it('should render fallback when the name changes from a valid icon to an unknown name', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
+
+    try {
+      const { container, getByTestId, rerender } = render(
+        <DynamicIcon
+          name="smile"
+          fallback={FallbackComponent}
+        />,
+      );
+
+      await waitFor(() => {
+        expect(container.firstChild).toHaveClass('lucide-smile');
+      });
+
+      rerender(
+        <DynamicIcon
+          name={'not-a-real-icon' as never}
+          fallback={FallbackComponent}
+        />,
+      );
+
+      await waitFor(() => {
+        expect(getByTestId('fallback')).not.toBeNull();
+      });
+
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
 });
