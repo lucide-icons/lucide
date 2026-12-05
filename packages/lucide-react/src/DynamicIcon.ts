@@ -53,6 +53,7 @@ async function getIconData(name: IconName) {
 const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
   ({ name, fallback: Fallback, ...props }, ref) => {
     const [iconData, setIconData] = useState<LucideIconData>();
+    const hasFallback = Fallback != null;
 
     useEffect(() => {
       let ignore = false;
@@ -64,13 +65,19 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
           }
         })
         .catch((error) => {
-          console.error(error);
+          if (!ignore) {
+            setIconData(undefined);
+
+            if (!hasFallback) {
+              console.error(error);
+            }
+          }
         });
 
       return () => {
         ignore = true;
       };
-    }, [name]);
+    }, [name, hasFallback]);
 
     if (iconData == null) {
       if (Fallback == null) {
