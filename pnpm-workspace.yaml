@@ -139,7 +139,7 @@ catalog:
   p-memoize: ^9.0.0
   playwright: 1.64.1
   preact: ^11.1.0
-  prettier: 3.9.6
+  prettier: 3.10.2
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
   react-dom: 19.3.1
