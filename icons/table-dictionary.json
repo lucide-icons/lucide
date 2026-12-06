@@ -1,23 +1,26 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "colebemis",
+    "zenoamaro",
+    "ericfennis",
+    "csandman",
+    "mittalyashu",
     "michaelsogos"
   ],
   "use-cases": [
-    "Dictionary and vocabulary pages listing code/label or key/value rows",
-    "Reference data, lookup table and taxonomy management"
+    "Managing lookup tables in reference-data settings",
+    "Editing dictionary entries in localization tools"
   ],
   "tags": [
-    "$extends:table-properties",
-    "dictionary",
+    "$extends:table",
     "lookup",
     "key-value",
     "vocabulary",
-    "lexicon",
     "taxonomy"
   ],
   "categories": [
     "$extends:table",
-    "layout"
+    "development"
   ]
 }
