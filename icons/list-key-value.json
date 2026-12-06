@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "michaelsogos"
+  ],
+  "use-cases": [
+    "Editing key-value pairs in settings panels",
+    "Displaying lookup entries in reference-data lists"
+  ],
+  "tags": [
+    "lookup",
+    "entries",
+    "pairs",
+    "fields"
+  ],
+  "categories": [
+    "development",
+    "layout"
+  ]
+}
