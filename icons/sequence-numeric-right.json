@@ -1,19 +1,19 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "samuelalake",
     "michaelsogos"
   ],
   "use-cases": [
-    "Numeric sequencer entities — counters and numbering generators emitting ordered values",
-    "Ordered progressions and enumerated series advancing through N items"
+    "Configuring auto-increment numbering in form builders",
+    "Displaying ordered numeric progressions in data interfaces"
   ],
   "tags": [
     "$group:digit",
     "$group:direction-right",
-    "sequence",
     "increment",
-    "right",
-    "numbers"
+    "counter",
+    "progression"
   ],
   "categories": [
     "letters-digits",
