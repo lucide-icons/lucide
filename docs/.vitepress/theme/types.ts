@@ -1,6 +1,16 @@
 export type IconNode = [elementName: string, attrs: Record<string, string>][];
 export type IconNodeWithKeys = [elementName: string, attrs: Record<string, string>, key: string][];
 
+export type SketchPoint = [x: number, y: number];
+
+export type SketchSearchRequest =
+  { type: 'index'; icons: IconNode[] } | { type: 'search'; id: number; strokes: SketchPoint[][] };
+
+export interface SketchSearchResult {
+  id: number;
+  matches: number[];
+}
+
 export interface Alias {
   name: string;
   deprecationReason?: string;
