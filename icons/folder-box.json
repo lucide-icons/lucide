@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "michaelsogos",
+    "colebemis",
+    "csandman",
+    "ericfennis",
+    "karsa-mistmere",
+    "wojtekmaj"
+  ],
+  "use-cases": [
+    "Browsing directories that contain 3D model assets",
+    "Managing collections of packaged project resources",
+    "Identifying archives of printable or manufacturable 3D assets",
+    "Organizing downloadable asset packs"
+  ],
+  "tags": [
+    "$extends:folder",
+    "cube",
+    "3d",
+    "model",
+    "asset",
+    "object",
+    "package",
+    "archive"
+  ],
+  "categories": [
+    "$extends:folder",
+    "design",
+    "development"
+  ]
+}
