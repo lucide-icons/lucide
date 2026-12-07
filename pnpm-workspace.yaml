@@ -92,8 +92,8 @@ catalog:
   '@vitejs/plugin-react': ^6.3.0
   '@vitejs/plugin-vue': ^6.0.11
   '@vitest/browser-playwright': 5.0.5
-  '@vitest/coverage-v8': 5.0.5
-  '@vitest/ui': 5.0.5
+  '@vitest/coverage-v8': 5.1.2
+  '@vitest/ui': 5.1.2
   '@vue/test-utils': 2.6.0
   '@vue/tsconfig': ^0.9.1
   '@vueuse/components': ^15.1.0
@@ -180,7 +180,7 @@ catalog:
   vitepress: 2.0.0-alpha.21
   vitepress-plugin-group-icons: ^1.7.6
   vitepress-plugin-llms: ^1.13.5
-  vitest: 5.0.5
+  vitest: 5.1.2
   vitest-browser-react: 2.3.0
   vitest-browser-solid: 1.0.1
   vitest-browser-svelte: 3.1.0
