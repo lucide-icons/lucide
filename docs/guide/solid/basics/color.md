@@ -3,7 +3,7 @@ title: Color - Solid
 description: Learn how to adjust the color of icons in your Solid application using the `color` prop or by using parent elements text color value.
 ---
 <script setup>
-import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue'
+import Sandpack from '~/.vitepress/theme/components/editors/SandpackSolid.vue'
 </script>
 
 # Color
@@ -16,10 +16,10 @@ Read more about [ `currentColor` on MDN](https://developer.mozilla.org/en-US/doc
 
 The color can be adjusted by passing the color prop to the element.
 
-::: sandpack {template=vite-solid showTabs=false editorHeight=295 editorWidthPercentage=60 dependencies="lucide-solid"}
+::: sandpack {template=vite-solid showTabs=false editorHeight=295 editorWidthPercentage=60}
 
 ```tsx ./App.tsx [active]
-import Smile from 'lucide-solid/icons/smile';
+import Smile from '@lucide/solid/icons/face-slightly-smiling';
 
 function App() {
   return (
@@ -39,10 +39,10 @@ Because the color of lucide icons uses `currentColor`, the color of the icon dep
 
 For example, if a parent element's color value is `#fff` and one of the children is a lucide icon, the color of the icon will be rendered  as `#fff`. This is browser native behavior.
 
-::: sandpack {template=vite-solid editorHeight=320 editorWidthPercentage=60 dependencies="lucide-solid"}
+::: sandpack {template=vite-solid editorHeight=320 editorWidthPercentage=60}
 
 ```tsx ./Button.tsx [active]
-import ThumbsUp from 'lucide-solid/icons/thumbs-up';
+import ThumbsUp from '@lucide/solid/icons/thumbs-up';
 
 function LikeButton() {
   return (
