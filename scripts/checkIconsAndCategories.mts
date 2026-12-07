@@ -14,7 +14,7 @@ const ICONS_DIR = path.resolve(currentDir, '../icons');
 let icons: Record<string, IconMetadata>;
 
 try {
-  icons = (await readAllMetadata(ICONS_DIR)) as Record<string, IconMetadata>;
+  icons = await readAllMetadata(ICONS_DIR);
 } catch (error) {
   console.error(
     `Failed to read icon metadata: ${error instanceof Error ? error.message : String(error)}`,
@@ -26,13 +26,7 @@ try {
 }
 
 const CATEGORIES_DIR = path.resolve(currentDir, '../categories');
-const categories = (await readAllMetadata(CATEGORIES_DIR)) as unknown as Record<
-  string,
-  {
-    icon: string;
-    name: string;
-  }
->;
+const categories = await readAllMetadata<{ icon: string; name: string }>(CATEGORIES_DIR);
 
 console.log('Reading all icons');
 
