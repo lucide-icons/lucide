@@ -814,7 +814,42 @@ importers:
         specifier: 'catalog:'
         version: 18.2.0
 
+  .github/actions/generate-pr-title:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   .github/actions/icon-preview: {}
+
+  .github/actions/lint-format:
+    dependencies:
+      prettier:
+        specifier: 'catalog:'
+        version: 3.9.6
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  .github/actions/lint-spelling:
+    dependencies:
+      cspell:
+        specifier: 'catalog:'
+        version: 10.7.0
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   .github/actions/suggest-metadata:
     dependencies:

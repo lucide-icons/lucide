@@ -83,5 +83,8 @@ jobs:
       - name: Install Chromium
         run: pnpm --filter @lucide/integration-solid-vite exec playwright install --with-deps chromium
 
+      - name: Build lucide-solid
+        run: pnpm --filter lucide-solid build
+
       - name: Run integration checks
-        run: pnpm test:integrations:solid
+        run: pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-solid/**' check

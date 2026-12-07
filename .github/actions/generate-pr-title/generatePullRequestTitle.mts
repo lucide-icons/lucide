@@ -25,7 +25,7 @@ import { readFileSync } from 'node:fs';
 
 // Single source of truth for the conventional-commit types, shared with
 // `lint-pr-title` (amannn/action-semantic-pull-request).
-import VALID_TYPES from '../.github/conventional-commit-types.json' with { type: 'json' };
+import VALID_TYPES from '../../conventional-commit-types.json' with { type: 'json' };
 
 // Default type used in prefix mode when the current title has no valid type.
 // The path reliably tells us the scope but nothing about whether a change is a
