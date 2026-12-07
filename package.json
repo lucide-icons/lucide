@@ -20,7 +20,6 @@
     "format:fix": "prettier \"**/*.{js,mjs,ts,jsx,tsx,html,css,scss,json,yml,yaml}\" --write",
     "format:icons": "prettier \"icons/*.svg\" --check",
     "format:icons:fix": "prettier \"icons/*.svg\" --write",
-    "format:ci": "node ./.github/actions/lint-format/lintFormat.mts",
     "lint:es": "eslint . --ignore-pattern 'icons/*.json' --ignore-pattern 'categories/*.json' --ignore-pattern 'groups/*.json'",
     "lint:svg:icons": "eslint 'icons/*.svg'",
     "lint:json:icons": "eslint 'icons/*.json'",
@@ -28,7 +27,6 @@
     "lint:json:groups": "eslint 'groups/*.json'",
     "lint:json": "eslint 'icons/*.json' 'categories/*.json' 'groups/*.json'",
     "spelling": "cspell --no-progress 'icons/*.json' 'categories/*.json' 'groups/*.json'",
-    "spelling:ci": "node ./.github/actions/lint-spelling/lintSpelling.mts",
     "lint": "pnpm lint:es && pnpm format && pnpm lint:json && pnpm spelling && pnpm format:icons",
     "postinstall": "husky"
   },
