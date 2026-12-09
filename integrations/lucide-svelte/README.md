@@ -12,7 +12,8 @@ From the repository root, install Chromium once and run the complete suite:
 
 ```sh
 pnpm --filter @lucide/integration-svelte-vite exec playwright install chromium
-pnpm test:integrations:svelte
+pnpm --filter @lucide/svelte build
+pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-svelte/**' check
 ```
 
-The fixtures depend on `@lucide/svelte` through `workspace:*`, but import only its public package entry point. The root command builds `@lucide/svelte` before running any consumer checks.
+The fixtures depend on `@lucide/svelte` through `workspace:*`, but import only its public package entry point. The first command builds `@lucide/svelte` before running any consumer checks.

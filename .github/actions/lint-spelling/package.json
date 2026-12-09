@@ -1,0 +1,16 @@
+{
+  "name": "@lucide/lint-spelling-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub action that reports spelling mistakes in icon metadata as inline pull request annotations",
+  "scripts": {
+    "start": "node ./lintSpelling.mts"
+  },
+  "dependencies": {
+    "cspell": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

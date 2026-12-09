@@ -27,10 +27,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Execute unit tests for build-font
-        run: pnpm test:font
+        run: pnpm --filter build-font test
 
       - name: Create font in ./lucide-font
-        run: pnpm build:font
+        run: pnpm --filter build-font start
 
       - name: 'Upload to Artifacts'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

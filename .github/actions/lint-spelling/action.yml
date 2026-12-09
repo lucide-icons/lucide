@@ -1,0 +1,11 @@
+name: Lint spelling
+description: >-
+  Spell checks icon, category and group metadata with cspell and reports every unknown word as an
+  inline annotation in the pull request. Expects the workspace dependencies to be installed.
+
+runs:
+  using: composite
+  steps:
+    - name: Spell check metadata
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/lintSpelling.mts"
