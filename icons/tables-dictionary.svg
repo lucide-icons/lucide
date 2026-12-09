@@ -9,7 +9,7 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M13.667 2v15" />
+  <path d="M12 2v15" />
   <rect width="15" height="15" x="7" y="2" rx="2" />
   <path d="M7 7h15" />
   <path d="M7 12h15" />
