@@ -20,7 +20,9 @@
     "multiple",
     "copy",
     "lookup",
-    "vocabulary"
+    "vocabulary",
+    "taxonomy",
+    "glossary"
   ],
   "categories": [
     "$extends:table",
