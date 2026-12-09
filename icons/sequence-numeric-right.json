@@ -13,7 +13,10 @@
     "$group:direction-right",
     "increment",
     "counter",
-    "progression"
+    "progression",
+    "numbering",
+    "enumeration",
+    "indexing"
   ],
   "categories": [
     "letters-digits",
