@@ -22,7 +22,10 @@
     "asset",
     "object",
     "package",
-    "archive"
+    "archive",
+    "isometric",
+    "cad",
+    "blueprint"
   ],
   "categories": [
     "$extends:folder",
