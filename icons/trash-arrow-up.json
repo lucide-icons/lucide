@@ -15,7 +15,8 @@
     "$extends:trash",
     "restore",
     "undelete",
-    "recover"
+    "recover",
+    "retrieve"
   ],
   "categories": [
     "$extends:trash"
