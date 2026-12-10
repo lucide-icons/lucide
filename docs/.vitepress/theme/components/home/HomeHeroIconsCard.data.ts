@@ -1,4 +1,5 @@
 import iconNodes from '../../../data/iconNodes/index.ts';
+import { getReleasedIconCount } from '../../../lib/releasedIcons.ts';
 
 const pickIcons = [
   'bot',
@@ -92,7 +93,7 @@ const loader = {
 
     return {
       icons: selectedIcons,
-      iconsCount: icons.length,
+      iconsCount: getReleasedIconCount(),
     };
   },
 };

@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HACENE-IHAB",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Marking video recording controls in camera apps",
+    "Representing video capture devices in equipment lists"
+  ],
+  "tags": [
+    "camera",
+    "video",
+    "recording",
+    "capture",
+    "footage",
+    "film",
+    "movie",
+    "lens",
+    "equipment"
+  ],
+  "categories": [
+    "photography",
+    "devices",
+    "multimedia"
+  ]
+}

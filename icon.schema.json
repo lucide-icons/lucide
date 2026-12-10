@@ -225,6 +225,7 @@
         "$group:pause",
         "$group:pen",
         "$group:percent",
+        "$group:person",
         "$group:play",
         "$group:plus",
         "$group:position-bottom",
