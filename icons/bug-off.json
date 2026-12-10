@@ -5,20 +5,21 @@
     "jamiemlaw",
     "jguddas"
   ],
+  "use-cases": [
+    "Indicating that a software bug has been fixed or resolved",
+    "Disabling bug reporting or automated error tracking",
+    "Representing pest control or insect prevention"
+  ],
   "tags": [
-    "issue",
+    "$extends:bug",
+    "$group:off",
     "fixed",
     "resolved",
-    "testing",
-    "debug",
-    "code",
-    "insect",
     "kill",
     "exterminate",
     "pest control"
   ],
   "categories": [
-    "development",
-    "animals"
+    "$extends:bug"
   ]
 }

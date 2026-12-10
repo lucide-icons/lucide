@@ -1,4 +1,5 @@
-import iconNodes from '../../../data/iconNodes';
+import iconNodes from '../../../data/iconNodes/index.ts';
+import { getReleasedIconCount } from '../../../lib/releasedIcons.ts';
 
 const pickIcons = [
   'bot',
@@ -18,7 +19,7 @@ const pickIcons = [
   'clapperboard',
   'tool-case',
   'printer',
-  'album',
+  'square-bookmark',
   'pencil-ruler',
   'calendar',
   'brain',
@@ -38,7 +39,7 @@ const pickIcons = [
   'map-pinned',
   'megaphone',
   'moon',
-  'music',
+  'sixteenth-notes',
   'phone',
   'power-off',
   'radio',
@@ -53,7 +54,7 @@ const pickIcons = [
   'terminal',
   'thermometer',
   'thumbs-up',
-  'trash-2',
+  'trash',
   'umbrella',
   'watch',
   'sparkles',
@@ -69,7 +70,7 @@ const pickIcons = [
   'stethoscope',
 ];
 
-export default {
+const loader = {
   async load() {
     const icons = Object.entries(iconNodes).map(([name, iconNode]) => ({ name, iconNode }));
 
@@ -92,7 +93,12 @@ export default {
 
     return {
       icons: selectedIcons,
-      iconsCount: icons.length,
+      iconsCount: getReleasedIconCount(),
     };
   },
 };
+
+declare const data: Awaited<ReturnType<typeof loader.load>>;
+
+export { data };
+export default loader;

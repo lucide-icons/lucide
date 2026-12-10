@@ -2,6 +2,7 @@
 title: Combining icons - Solid
 description: Learn how to combine multiple icons into a single icon nested SVG elements in your Solid application.
 ---
+
 <!-- Not working yet -->
 <script setup>
 import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue'
@@ -10,7 +11,7 @@ import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue'
 # Combining icons
 
 You can combine multiple icons into a single icon by nesting SVG elements.
-This is useful if you want to create custom icons icons by combining existing ones.
+This is useful if you want to create custom icons by combining existing ones.
 
 ::: sandpack {template=vite-solid showTabs=false editorHeight=400 editorWidthPercentage=60 dependencies="lucide-solid"}
 
@@ -21,12 +22,15 @@ import User from 'lucide-solid/icons/user';
 function App() {
   return (
     <div class="app">
-      <Scan size={48}>
+      <Scan
+        size={48}
+        nonScalingStroke
+      >
         <User
           size={12}
           x={6}
           y={6}
-          absoluteStrokeWidth
+          nonScalingStroke
         />
       </Scan>
     </div>

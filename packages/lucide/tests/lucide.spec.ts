@@ -111,6 +111,38 @@ describe('createIcons', () => {
     expect(element).toHaveAttribute('aria-label', 'Volume');
   });
 
+  it('should not add aria-hidden attribute when a title attribute is present', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2" class="lucide" title="Volume"></i>`;
+
+    createIcons({ icons });
+
+    const element = document.querySelector('svg') as SVGSVGElement;
+
+    expect(element).not.toHaveAttribute('aria-hidden');
+    expect(element).toHaveAttribute('title', 'Volume');
+  });
+
+  it('should not add aria-hidden attribute when a role attribute is present', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2" class="lucide" role="img"></i>`;
+
+    createIcons({ icons });
+
+    const element = document.querySelector('svg') as SVGSVGElement;
+
+    expect(element).not.toHaveAttribute('aria-hidden');
+    expect(element).toHaveAttribute('role', 'img');
+  });
+
+  it('should never override aria-hidden attribute', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2" class="lucide" aria-hidden="false"></i>`;
+
+    createIcons({ icons });
+
+    const element = document.querySelector('svg') as SVGSVGElement;
+
+    expect(element).toHaveAttribute('aria-hidden', 'false');
+  });
+
   it('should not replace icons inside template elements by default', () => {
     document.body.innerHTML = `<template><i data-lucide="house"></i></template>`;
 
@@ -125,5 +157,21 @@ describe('createIcons', () => {
     createIcons({ icons, inTemplates: true });
     const hasIcon = !!document.querySelector('template')?.content.querySelector('svg');
     expect(hasIcon).toBeTruthy();
+  });
+
+  it('should throw an error when icons object is empty', () => {
+    expect(() => createIcons({ icons: {} })).toThrowError(/Please provide an icons object/);
+  });
+
+  it('should replace icons within a DocumentFragment root', () => {
+    const fragment = document.createDocumentFragment();
+    const iconEl = document.createElement('i');
+    iconEl.setAttribute('data-lucide', 'volume-2');
+    fragment.appendChild(iconEl);
+
+    createIcons({ icons, root: fragment });
+
+    const hasSvg = !!fragment.querySelector('svg.lucide-volume-2');
+    expect(hasSvg).toBeTruthy();
   });
 });

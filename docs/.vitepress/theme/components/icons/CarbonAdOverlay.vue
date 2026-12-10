@@ -1,49 +1,49 @@
 <script setup lang="ts">
 import { useData } from 'vitepress';
 import { useSessionStorage } from '@vueuse/core';
-import IconButton from '../base/IconButton.vue';
+import Button from '../base/Button.vue';
 import VPDocAsideCarbonAds from 'vitepress/dist/client/theme-default/components/VPDocAsideCarbonAds.vue';
 import { x } from '../../../data/iconNodes';
 import Icon from '@lucide/vue/src/Icon';
-import { onMounted, ref } from 'vue';
+import { computed } from 'vue';
 
 const { theme } = useData();
-const showAd = useSessionStorage('show-carbon-ads', true);
-const carbonLoaded = ref(true);
+const showAd = useSessionStorage('show-carbon-ads', true, {
+  initOnMounted: true,
+});
+// When an adblocker stops Carbon, the ad slot shows the merch card instead, so the overlay stays.
+const shouldHideAd = computed(() => !showAd.value);
+
+function hideAd() {
+  showAd.value = false;
+}
 
 defineProps<{
   drawerOpen: boolean;
 }>();
-
-onMounted(() => {
-  setTimeout(() => {
-    if (window?._carbonads == null) {
-      carbonLoaded.value = false;
-    }
-  }, 5000);
-});
 </script>
 
 <template>
   <div
     :class="{
       'drawer-open': drawerOpen,
-      'hide-ad': !(showAd && carbonLoaded),
+      'hide-ad': shouldHideAd,
     }"
     class="floating-ad"
     v-if="theme.carbonAds"
   >
-    <IconButton
-      @click="showAd = false"
+    <Button
+      @click="hideAd"
       class="hide-button"
     >
       <Icon
         :iconNode="x"
+        name="x"
         :size="20"
-        absoluteStrokeWidth
+        nonScalingStroke
       />
-    </IconButton>
-    <VPDocAsideCarbonAds :carbon-ads="theme.carbonAds" />
+    </Button>
+    <VPDocAsideCarbonAds :carbon-ads="theme.carbonAds" overlay />
   </div>
 </template>
 
@@ -66,6 +66,7 @@ onMounted(() => {
 .floating-ad.hide-ad {
   transform: translateX(224px);
   opacity: 0;
+  pointer-events: none;
 }
 
 .floating-ad.drawer-open.hide-ad {
@@ -79,13 +80,13 @@ onMounted(() => {
     transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 80rem) {
   .floating-ad {
     display: block;
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .floating-ad {
     right: calc(((100% - (var(--vp-layout-max-width) - var(--vp-sidebar-width))) - 272px) / 2);
   }
@@ -96,6 +97,7 @@ onMounted(() => {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 3;
   background-color: transparent;
 }
 </style>

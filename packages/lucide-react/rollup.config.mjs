@@ -4,6 +4,11 @@ import pkg from './package.json' with { type: 'json' };
 import dts from 'rollup-plugin-dts';
 import getAliasesEntryNames from './scripts/getAliasesEntryNames.mts';
 
+const dtsOptions = {
+  includeExternal: ['@lucide/shared/types'],
+  tsconfig: './tsconfig.json',
+};
+
 const aliasesEntries = await getAliasesEntryNames();
 
 const packageName = 'LucideReact';
@@ -14,12 +19,14 @@ const bundles = [
     format: 'cjs',
     inputs,
     outputDir: 'dist/cjs',
+    extension: 'js',
   },
   {
     format: 'esm',
     inputs,
     outputDir: 'dist/esm',
     preserveModules: true,
+    extension: 'mjs',
   },
   {
     format: 'esm',
@@ -27,11 +34,12 @@ const bundles = [
     outputDir: 'dist/esm',
     external: [/src/],
     preserveModules: true,
+    extension: 'mjs',
     paths: (id) => {
       if (id.match(/src/)) {
         const [, modulePath] = id.match(/src\/(.*)\.ts/);
 
-        return `./${modulePath}.js`;
+        return `./${modulePath}.mjs`;
       }
     },
   },
@@ -40,15 +48,21 @@ const bundles = [
     inputs: ['src/dynamic.ts'],
     outputFile: 'dynamic.mjs',
     external: [/src/],
+    extension: 'mjs',
     paths: (id) => {
       if (id.match(/src/)) {
         const [, modulePath] = id.match(/src\/(.*)\.ts/);
 
-        return `dist/esm/${modulePath}.js`;
+        return `dist/esm/${modulePath}.mjs`;
       }
     },
   },
 ];
+
+// Only add the license banner to Icon.mjs in ESM builds, so it appears once in a bundle (#3744).
+// Every icon imports Icon. The CJS build is one file and keeps its banner.
+const licenseModuleMatcher = /[/\\]src[/\\]Icon\.ts$/;
+const isNotLicenseChunk = (chunk) => !licenseModuleMatcher.test(chunk.facadeModuleId ?? '');
 
 const configs = bundles
   .map(
@@ -60,13 +74,18 @@ const configs = bundles
       minify,
       preserveModules,
       entryFileNames,
+      extension = 'js',
       external = [],
       paths,
     }) =>
       inputs.map((input) => ({
         input,
         plugins: [
-          ...plugins({ pkg, minify }),
+          ...plugins({
+            pkg,
+            minify,
+            licenseBannerExclude: format === 'esm' ? isNotLicenseChunk : undefined,
+          }),
           // Make sure we emit "use client" directive to make it compatible with Next.js
           preserveDirectives({
             include: ['src/lucide-react.ts', 'src/DynamicIcon.ts', 'src/context.ts', 'src/Icon.ts'],
@@ -79,12 +98,12 @@ const configs = bundles
           ...(preserveModules
             ? {
                 dir: outputDir,
+                entryFileNames: entryFileNames ?? `[name].${extension}`,
               }
             : {
-                file: outputFile ?? `${outputDir}/${outputFileName}.js`,
+                file: outputFile ?? `${outputDir}/${outputFileName}.${extension}`,
               }),
           paths,
-          entryFileNames,
           format,
           sourcemap: true,
           preserveModules,
@@ -100,6 +119,16 @@ const configs = bundles
 
 export default [
   {
+    input: 'src/types.ts',
+    output: { file: 'dist/lucide-types.d.ts', format: 'es' },
+    plugins: [dts(dtsOptions)],
+  },
+  {
+    input: 'src/lucide-icon.d.ts',
+    output: { file: 'dist/lucide-icon.d.mts', format: 'es' },
+    plugins: [dts(dtsOptions)],
+  },
+  {
     input: 'src/dynamicIconImports.ts',
     output: [
       {
@@ -112,7 +141,7 @@ export default [
         format: 'es',
       },
     ],
-    plugins: [dts()],
+    plugins: [dts(dtsOptions)],
   },
   {
     input: 'src/dynamic.ts',
@@ -127,7 +156,7 @@ export default [
         format: 'es',
       },
     ],
-    plugins: [dts()],
+    plugins: [dts(dtsOptions)],
   },
   {
     input: inputs[0],
@@ -137,7 +166,7 @@ export default [
         format: 'es',
       },
     ],
-    plugins: [dts()],
+    plugins: [dts(dtsOptions)],
   },
   {
     input: `src/${outputFileName}.suffixed.ts`,
@@ -147,7 +176,7 @@ export default [
         format: 'es',
       },
     ],
-    plugins: [dts()],
+    plugins: [dts(dtsOptions)],
   },
   {
     input: `src/${outputFileName}.prefixed.ts`,
@@ -157,7 +186,7 @@ export default [
         format: 'es',
       },
     ],
-    plugins: [dts()],
+    plugins: [dts(dtsOptions)],
   },
   ...configs,
 ];

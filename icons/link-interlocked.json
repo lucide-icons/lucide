@@ -1,0 +1,17 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "colebemis",
+    "csandman",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "$extends:link"
+  ],
+  "tags": [
+    "$extends:link"
+  ],
+  "categories": [
+    "$extends:link"
+  ]
+}

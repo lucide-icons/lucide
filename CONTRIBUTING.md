@@ -30,7 +30,7 @@ Read it here: [ICON_GUIDELINES](https://lucide.dev/contribute/icon-design-guide)
 
 #### Lucide Studio
 
-For formatting and adjusting SVG icons, [@jguddas](https://github.com/jguddas) made a great tool called [Lucide Studio](https://studio.lucide.dev/). It is a web-based SVG editor that allows you to edit and adjust icons in the Lucide style. You can use it to create new icons or modify existing ones.
+For formatting and adjusting SVG icons, [@jguddas](https://github.com/jguddas) made a great tool called [Lucide Studio](https://studio.lucide.dev/?utm_source=lucide.dev&utm_medium=contributing-guide). It is a web-based SVG editor that allows you to edit and adjust icons in the Lucide style. You can use it to create new icons or modify existing ones.
 
 #### Editor guides
 
@@ -97,11 +97,11 @@ The commands for generating this code you will read in the next chapter.
 The build script includes multiple subcommands to: clean the dist directory, generate icon files, generate types files, and build/transpile code for each build format.
 
 ```sh
-pnpm [package-name] build
+pnpm --filter [package-name] build
 
 #example:
 
-pnpm lucide-react build
+pnpm --filter lucide-react build
 ```
 
 #### Testing
@@ -109,21 +109,21 @@ pnpm lucide-react build
 Run unit tests with jest for each package to make sure all the package apis still works as expected.
 
 ```sh
-pnpm [package-name] test
+pnpm --filter [package-name] test
 
 #example:
 
-pnpm lucide-vue test
+pnpm --filter @lucide/vue test
 ```
 
 Recommended to run the test watcher when making changes.
 
 ```sh
-pnpm [package-name] test:watch
+pnpm --filter [package-name] test:watch
 
 #example:
 
-pnpm lucide-preact test:watch
+pnpm --filter lucide-preact test:watch
 ```
 
 ### Unit Testing

@@ -2,6 +2,7 @@
 title: Combining icons - Svelte
 description: Learn how to combine multiple icons into a single icon nested SVG elements in your Svelte application.
 ---
+
 <script setup>
 import Sandpack from '~/.vitepress/theme/components/editors/SandpackSvelte.vue';
 </script>
@@ -9,7 +10,7 @@ import Sandpack from '~/.vitepress/theme/components/editors/SandpackSvelte.vue';
 # Combining icons
 
 You can combine multiple icons into a single icon by nesting SVG elements.
-This is useful if you want to create custom icons icons by combining existing ones.
+This is useful if you want to create custom icons by combining existing ones.
 
 ::: sandpack {template=vite-svelte showTabs=false editorHeight=400 editorWidthPercentage=60}
 
@@ -20,12 +21,12 @@ import User from '@lucide/svelte/icons/user';
 </script>
 
 <div class="app">
-  <Scan size="48">
+  <Scan size="48" nonScalingStroke>
     <User
       size="12"
       x="6"
       y="6"
-      absoluteStrokeWidth
+      nonScalingStroke
     />
   </Scan>
 </div>
