@@ -1,6 +1,6 @@
 import { createContext, omit, type Element } from 'solid-js';
 
-export const LucideContext = createContext<{
+export interface LucideContextValue {
   size?: number;
   color?: string;
   strokeWidth?: number;
@@ -10,7 +10,9 @@ export const LucideContext = createContext<{
   absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string;
-}>({
+}
+
+export const LucideContext = createContext<LucideContextValue>({
   size: 24,
   color: 'currentColor',
   strokeWidth: 2,
