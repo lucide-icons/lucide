@@ -1,8 +1,72 @@
 import { nextTick } from 'vue';
 import type { Router } from 'vitepress';
-import { OpenPanel } from '@openpanel/web';
+import { OpenPanel, type TrackHandlerPayload } from '@openpanel/web';
 
 const clientId = import.meta.env.VITE_OPENPANEL_CLIENT_ID;
+
+/**
+ * Query params that may reach OpenPanel. OpenPanel stores every param of the page URL with
+ * each event, so anything else (an email, the waitlist `contactId`, ad click ids) is dropped.
+ */
+const ALLOWED_QUERY_PARAMS = new Set([
+  'search',
+  'focus',
+  'library',
+  'product',
+  'status',
+  'ref',
+  'via',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+]);
+
+/**
+ * Removes every query param that isn't in `ALLOWED_QUERY_PARAMS` from a lucide.dev URL.
+ * Other sites' URLs (the referrer of an outside visit) keep only their origin and path.
+ */
+export function sanitizeUrl(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return value;
+  }
+
+  if (url.origin !== window.location.origin) {
+    url.search = '';
+  } else {
+    for (const key of [...url.searchParams.keys()]) {
+      if (!ALLOWED_QUERY_PARAMS.has(key)) url.searchParams.delete(key);
+    }
+  }
+
+  // Anchors like `#installation` stay; a hash holding key=value pairs could carry a token.
+  if (url.hash.includes('=')) url.hash = '';
+
+  return url.href;
+}
+
+/**
+ * Runs on every payload right before it is sent, including queued ones, and cleans the
+ * page URL and referrer the SDK adds to each event.
+ */
+function sanitizePayload(payload: TrackHandlerPayload) {
+  if (payload.type !== 'track') return true;
+
+  const properties = payload.payload.properties;
+  if (!properties) return true;
+
+  for (const key of ['__path', '__referrer']) {
+    if (typeof properties[key] === 'string') {
+      properties[key] = sanitizeUrl(properties[key]);
+    }
+  }
+
+  return true;
+}
 
 /**
  * Shared OpenPanel instance, only created in the browser and when a client ID is configured.
@@ -17,6 +81,7 @@ export const op =
         trackScreenViews: false,
         trackOutgoingLinks: false,
         trackAttributes: false,
+        filter: sanitizePayload,
       })
     : undefined;
 

@@ -22,6 +22,15 @@ onMounted(() => {
   contactId.value = params.get('contactId') || undefined;
   useCase.value = params.get('use-case') || undefined;
 
+  // The survey has what it needs now. Keep the contact id out of the address bar, so it isn't
+  // shared, bookmarked or sent along as a referrer.
+  if (params.has('contactId') || params.has('use-case')) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('contactId');
+    url.searchParams.delete('use-case');
+    window.history.replaceState(window.history.state, '', url);
+  }
+
   product.value =
     productId && Object.hasOwn(waitlistProducts, productId)
       ? waitlistProducts[productId]
