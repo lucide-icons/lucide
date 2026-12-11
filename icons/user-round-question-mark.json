@@ -1,0 +1,15 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:user-round"
+  ],
+  "use-cases": [
+    "$extends:user-question-mark"
+  ],
+  "tags": [
+    "$extends:user-question-mark"
+  ],
+  "categories": [
+    "$extends:user-question-mark"
+  ]
+}
