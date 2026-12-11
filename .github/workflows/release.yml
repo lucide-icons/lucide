@@ -139,10 +139,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Execute unit tests for build-font
-        run: pnpm test:font
+        run: pnpm --filter build-font test
 
       - name: Create font in ./lucide-font
-        run: pnpm build:font --saveCodePoints
+        run: pnpm --filter build-font start --saveCodePoints
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
 

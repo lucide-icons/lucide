@@ -14,7 +14,8 @@ From the repository root, install Chromium once and run the complete suite:
 
 ```sh
 pnpm --filter @lucide/integration-hono-vite exec playwright install chromium
-pnpm test:integrations:hono
+pnpm --filter @lucide/hono build
+pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-hono/**' check
 ```
 
-The fixtures depend on `@lucide/hono` through `workspace:*`, but import only its public package entry point. The root command builds `@lucide/hono` before running any consumer checks.
+The fixtures depend on `@lucide/hono` through `workspace:*`, but import only its public package entry point. The first command builds `@lucide/hono` before running any consumer checks.

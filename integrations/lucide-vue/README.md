@@ -12,7 +12,8 @@ From the repository root, install Chromium once and run the complete suite:
 
 ```sh
 pnpm --filter @lucide/integration-vue-vite exec playwright install chromium
-pnpm test:integrations:vue
+pnpm --filter @lucide/vue build
+pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-vue/**' check
 ```
 
-The fixtures depend on `@lucide/vue` through `workspace:*`, but import only its public package entry point. The root command builds `@lucide/vue` before running any consumer checks.
+The fixtures depend on `@lucide/vue` through `workspace:*`, but import only its public package entry point. The first command builds `@lucide/vue` before running any consumer checks.
