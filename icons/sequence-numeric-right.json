@@ -1,0 +1,25 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "samuelalake",
+    "michaelsogos"
+  ],
+  "use-cases": [
+    "Configuring auto-increment numbering in form builders",
+    "Displaying ordered numeric progressions in data interfaces"
+  ],
+  "tags": [
+    "$group:digit",
+    "$group:direction-right",
+    "increment",
+    "counter",
+    "progression",
+    "numbering",
+    "enumeration",
+    "indexing"
+  ],
+  "categories": [
+    "letters-digits",
+    "layout"
+  ]
+}
