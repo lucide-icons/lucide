@@ -114,6 +114,7 @@ catalog:
   eslint-config-prettier: ^10.1.9
   eslint-plugin-import-x: ^4.19.0
   filesystem-routing: 0.5.0
+  fonteditor-core: ^2.6.3
   fs-extra: ^11.4.0
   fuse.js: ^7.5.0
   h3: ^1.15.11
@@ -210,3 +211,6 @@ catalogs:
     '@solidjs/web': next
     babel-preset-solid: next
     solid-js: next
+
+patchedDependencies:
+  svg2ttf@6.1.0: patches/svg2ttf@6.1.0.patch

@@ -435,6 +435,9 @@ catalogs:
     filesystem-routing:
       specifier: 0.5.0
       version: 0.5.0
+    fonteditor-core:
+      specifier: ^2.6.3
+      version: 2.6.3
     fs-extra:
       specifier: ^11.4.0
       version: 11.4.1
@@ -717,6 +720,9 @@ overrides:
   tar@<8.0.2: ^8.0.2
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   glob@<=14.0.5: ^14.0.6
+
+patchedDependencies:
+  svg2ttf@6.1.0: a97b1da2a908b619bf73c6b2d541bc5685dd1c6879c94eb89e66b0d615430692
 
 importers:
 
@@ -2240,6 +2246,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      fonteditor-core:
+        specifier: 'catalog:'
+        version: 2.6.3
 
   tools/build-helpers:
     devDependencies:
@@ -8201,6 +8210,10 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
+  '@xmldom/xmldom@0.8.15':
+    resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
+    engines: {node: '>=10.0.0'}
+
   '@xmldom/xmldom@0.9.12':
     resolution: {integrity: sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==}
     engines: {node: '>=14.6'}
@@ -9919,6 +9932,9 @@ packages:
 
   fontace@0.4.1:
     resolution: {integrity: sha512-lDMvbAzSnHmbYMTEld5qdtvNH2/pWpICOqpean9IgC7vUbUJc3k+k5Dokp85CegamqQpFbXf0rAVkbzpyTA8aw==}
+
+  fonteditor-core@2.6.3:
+    resolution: {integrity: sha512-YUryIKjkenjZ41E7JvM3V+02Ak4mTHDDTwBWgs9KBzypzHqLZHuua1UDRevZNTKawmnq1dbBAa70Jddl2+F4FQ==}
 
   fontkitten@1.0.3:
     resolution: {integrity: sha512-Wp1zXWPVUPBmfoa3Cqc9ctaKuzKAV6uLstRqlR56kSjplf5uAce+qeyYym7F+PHbGTk+tCEdkCW6RD7DX/gBZw==}
@@ -21053,6 +21069,8 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
+  '@xmldom/xmldom@0.8.15': {}
+
   '@xmldom/xmldom@0.9.12': {}
 
   '@xstate/fsm@1.6.5': {}
@@ -22899,6 +22917,10 @@ snapshots:
   fontace@0.4.1:
     dependencies:
       fontkitten: 1.0.3
+
+  fonteditor-core@2.6.3:
+    dependencies:
+      '@xmldom/xmldom': 0.8.15
 
   fontkitten@1.0.3:
     dependencies:
@@ -27283,7 +27305,7 @@ snapshots:
 
   svg-pathdata@9.0.0: {}
 
-  svg2ttf@6.1.0:
+  svg2ttf@6.1.0(patch_hash=a97b1da2a908b619bf73c6b2d541bc5685dd1c6879c94eb89e66b0d615430692):
     dependencies:
       '@xmldom/xmldom': 0.9.12
       argparse: 2.0.1
@@ -27340,7 +27362,7 @@ snapshots:
       fs-extra: 11.2.0
       image2uri: 2.1.3
       nunjucks: 3.2.4
-      svg2ttf: 6.1.0
+      svg2ttf: 6.1.0(patch_hash=a97b1da2a908b619bf73c6b2d541bc5685dd1c6879c94eb89e66b0d615430692)
       svgicons2svgfont: 15.0.1(supports-color@10.2.2)
       svgo: 3.3.5
       ttf2eot: 3.1.0

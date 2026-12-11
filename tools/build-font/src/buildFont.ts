@@ -33,6 +33,7 @@ export async function buildFont({
       outSVGReact: false,
       outSVGPath: false,
       addLigatures: true,
+      svg2ttf: { lineGap: 0 },
       svgicons2svgfont: {
         fontHeight: 1000, // At least 1000 is recommended
         normalize: false,
