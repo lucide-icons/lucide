@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere",
+    "jguddas",
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing a moderate temperature reading relative to a range",
+    "Indicating sensor or room temperature levels on dashboards"
+  ],
+  "tags": [
+    "$extends:thermometer",
+    "level",
+    "scale",
+    "mild",
+    "moderate"
+  ],
+  "categories": [
+    "$extends:thermometer"
+  ]
+}

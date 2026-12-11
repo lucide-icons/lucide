@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere",
+    "jguddas",
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing a temperature reading at the top of a range",
+    "Indicating sensor or room temperature levels on dashboards"
+  ],
+  "tags": [
+    "$extends:thermometer",
+    "level",
+    "scale",
+    "hot",
+    "maximum"
+  ],
+  "categories": [
+    "$extends:thermometer"
+  ]
+}
