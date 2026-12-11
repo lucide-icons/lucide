@@ -18,7 +18,7 @@
   gap: 16px;
 }
 
-.search-bar :deep(.select-button) {
+.search-bar :deep(:is(.select-button, .sketch-button)) {
   padding: 11px 14px;
   background-color: var(--vp-c-bg-alt);
   color: var(--vp-c-text-2);
@@ -34,47 +34,26 @@
   background: var(--vp-c-bg-alt);
 }
 
-.search-bar :deep(.select-options) {
-  min-width: 160px;
+.search-bar :deep(.sketch-button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
-.search-bar :deep(.select-option) {
-  padding-right: 36px;
-  padding-left: 8px;
-}
-
-.search-bar :deep(.select-icon) {
-  display: none;
-}
-
-.search-bar :deep(.select-button) .select-text {
-  display: none;
-}
-
-@media (min-width: 40rem) {
-  .search-bar :deep(.select-button) {
-    padding: 11px 16px 11px 16px;
-  }
-
-  .search-bar :deep(.select-button) .select-text {
-    display: block;
-  }
-}
-
-.search-bar :deep(.select-button) {
-  padding: 11px 14px;
-  background-color: var(--vp-c-bg-alt);
-  color: var(--vp-c-text-2);
-  flex-shrink: 0;
-  flex: 1;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.search-bar :deep(.select-button):hover,
-.search-bar :deep(.select-button):focus {
+.search-bar :deep(.sketch-button):hover,
+.search-bar :deep(.sketch-button):focus,
+.search-bar :deep(.sketch-button[aria-expanded='true']) {
+  outline: none;
   border-color: var(--vp-c-brand);
-  background: var(--vp-c-bg-alt);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vp-c-brand) 15%, transparent);
 }
 
 .search-bar :deep(.select-options) {
@@ -90,20 +69,21 @@
   display: none;
 }
 
-.search-bar :deep(.select-button) .select-text {
+.search-bar :deep(.select-button .select-text),
+.search-bar :deep(.sketch-button > span) {
   display: none;
 }
 
 @media (min-width: 40rem) {
-  .search-bar :deep(.select-button) {
-    padding: 11px 16px 11px 16px;
+  .search-bar :deep(:is(.select-button, .sketch-button)) {
+    padding-inline: 16px;
   }
 
-  .search-bar :deep(.select-button) .select-text {
+  .search-bar :deep(.select-button .select-text),
+  .search-bar :deep(.sketch-button > span) {
     display: block;
   }
 }
-
 
 @media (min-width: 60rem) {
   .search-bar {
@@ -112,7 +92,4 @@
     top: calc(var(--vp-layout-top-height, 0px) + 64px);
   }
 }
-
-
-
 </style>
