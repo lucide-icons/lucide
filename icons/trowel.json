@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "rrod497",
+    "theliper"
+  ],
+  "use-cases": [
+    "Identify masonry contractors in trade directories",
+    "Label bricklaying and mortar repair tasks"
+  ],
+  "tags": [
+    "masonry",
+    "mortar",
+    "bricklaying",
+    "builder",
+    "construction",
+    "tool",
+    "hand tool",
+    "bricklayer",
+    "brick",
+    "cement",
+    "plaster",
+    "plastering",
+    "pointing",
+    "concrete"
+  ],
+  "categories": [
+    "tools"
+  ]
+}
