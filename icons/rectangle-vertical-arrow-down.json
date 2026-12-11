@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "tallneil"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:download",
+    "$extends:rectangle-vertical",
+    "$group:direction-down",
+    "smartphone",
+    "cellphone",
+    "mobile",
+    "iphone",
+    "app",
+    "file",
+    "application"
+  ],
+  "categories": [
+    "connectivity",
+    "devices"
+  ]
+}

@@ -153,6 +153,7 @@ deno add lucide-solid
 ```
 
 :::
+> `@lucide/solid` is for Solid 2, for Solid 1 use the `lucide-solid` package. Solid 2 is still a release candidate.
 
 For more details, see the [documentation](./solid/index.md).
 
@@ -246,6 +247,36 @@ deno add @lucide/astro
 :::
 
 For more details, see the [documentation](./astro/index.md).
+
+## Hono
+
+Implementation of the Lucide icon library for Hono applications using Hono JSX.
+
+::: code-group
+
+```sh [pnpm]
+pnpm add @lucide/hono
+```
+
+```sh [yarn]
+yarn add @lucide/hono
+```
+
+```sh [npm]
+npm install @lucide/hono
+```
+
+```sh [bun]
+bun add @lucide/hono
+```
+
+```sh [deno]
+deno add @lucide/hono
+```
+
+:::
+
+For more details, see the [documentation](./hono/index.md).
 
 ## Static usage
 

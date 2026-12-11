@@ -1,0 +1,25 @@
+{
+  "name": "@lucide/eslint-plugin",
+  "description": "A internal used package with the ESLint plugins and formatter used to lint the Lucide repository.",
+  "private": true,
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ajv": "catalog:",
+    "jsonc-eslint-parser": "catalog:",
+    "saxes": "^6.0.0",
+    "svgo": "catalog:"
+  },
+  "devDependencies": {
+    "@eslint/core": "^1.2.1",
+    "@types/node": "catalog:"
+  }
+}

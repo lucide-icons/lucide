@@ -17,18 +17,22 @@ Most of the time, icons are used purely for decoration or visual reinforcement. 
 
 For a broader explanation of this, and other best practices on how to use icons accessibly in your application, please refer to our detailed guide on accessibility:
 
-<OverviewLink href="/guide/accessibility" title="Accessible Icons" desc="Best practices for accessible icons in your application."/>
+<OverviewLink href="/how-to/accessibility" title="Accessible Icons" desc="Best practices for accessible icons in your application."/>
 
 Only if an icon **conveys essential meaning on its own** should it be made accessible. The sections below explain how to do that in Angular.
 
 ## Making an Icon Accessible
 
-To expose an icon to assistive technologies, provide an accessible name by binding the `title` input of the icon component.
+To expose an icon to assistive technologies, provide an accessible name by binding the `title` input of the icon component, or by setting an `aria-label` attribute on it.
 
-This removes the `aria-hidden` attribute and makes the icon visible to screen readers.
+Setting the `title` input, or any `aria-*` or `role` attribute, stops the icon from being hidden from screen readers.
 
 ```angular-html
 <svg lucideHouse title="This is my house" />
+
+<!-- or -->
+
+<svg lucideHouse aria-label="This is my house" />
 ```
 
 Choose a label that clearly describes the meaning of the icon or the action it represents in the context of your application.

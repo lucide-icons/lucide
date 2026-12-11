@@ -7,9 +7,9 @@
   ],
   "use-cases": [],
   "tags": [
-    "text",
-    "alignment",
-    "right"
+    "$group:position-right",
+    "$group:text",
+    "alignment"
   ],
   "categories": [
     "text"
