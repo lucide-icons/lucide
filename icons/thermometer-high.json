@@ -8,13 +8,18 @@
   ],
   "use-cases": [
     "Showing a high temperature reading relative to a range",
-    "Indicating sensor or room temperature levels on dashboards"
+    "Indicating sensor or room temperature levels on dashboards",
+    "Indicating heating or thermostat levels in smart home controls",
+    "Visualizing temperature bands in weather or climate widgets"
   ],
   "tags": [
     "$extends:thermometer",
     "level",
     "scale",
-    "warm"
+    "warm",
+    "thermostat",
+    "heating",
+    "climate"
   ],
   "categories": [
     "$extends:thermometer"
