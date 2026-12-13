@@ -78,7 +78,7 @@ Thank you to all the people who contributed to Lucide!
 
 <a href="https://github.com/lucide-icons/lucide/graphs/contributors">
 
-<img src="https://opencollective.com/lucide-icons/contributors.svg?width=800" />
+<img alt="View Lucide contributors on GitHub" src="https://opencollective.com/lucide-icons/contributors.svg?width=800" />
 </a>
 
 [//]: <> (Sponsors)
