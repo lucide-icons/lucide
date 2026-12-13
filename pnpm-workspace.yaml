@@ -140,7 +140,7 @@ catalog:
   oslllo-svg-fixer: ^7.0.0
   p-memoize: ^9.0.0
   playwright: 1.64.1
-  preact: ^11.1.0
+  preact: ^11.3.0
   prettier: 3.10.2
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
