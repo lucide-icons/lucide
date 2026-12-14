@@ -1,0 +1,10 @@
+{
+  "$schema": "../group.schema.json",
+  "description": "Subject: a human body, posture or physical activity",
+  "tags": [
+    "people",
+    "human",
+    "body",
+    "stick figure"
+  ]
+}

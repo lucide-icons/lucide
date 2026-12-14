@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "danielbayley",
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Dismissing an invalid or irrelevant bug report",
+    "Removing a reported issue from a bug tracker",
+    "Indicating a failed test case or an unresolved error"
+  ],
+  "tags": [
+    "$extends:bug",
+    "$group:x",
+    "invalid",
+    "unresolved"
+  ],
+  "categories": [
+    "$extends:bug"
+  ]
+}

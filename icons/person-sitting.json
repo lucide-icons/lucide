@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Indicating passenger seating in public transport interfaces",
+    "Tracking sedentary time in health apps",
+    "Representing seated posture in ergonomics guides"
+  ],
+  "tags": [
+    "$group:person",
+    "seated",
+    "seat",
+    "chair",
+    "rest",
+    "sedentary",
+    "posture",
+    "ergonomics",
+    "passenger",
+    "waiting",
+    "sit",
+    "sitter",
+    "occupant"
+  ],
+  "categories": [
+    "people",
+    "transportation",
+    "medical"
+  ]
+}

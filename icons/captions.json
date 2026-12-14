@@ -5,6 +5,7 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "closed captions",
     "subtitles",
     "subhead",
@@ -14,7 +15,8 @@
     "accessibility"
   ],
   "categories": [
-    "multimedia"
+    "multimedia",
+    "accessibility"
   ],
   "aliases": [
     {

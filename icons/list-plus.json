@@ -6,14 +6,14 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
+    "$group:plus",
     "playlist",
-    "add",
     "song",
-    "track",
-    "new"
+    "track"
   ],
   "categories": [
-    "multimedia",
-    "text"
+    "$extends:list",
+    "multimedia"
   ]
 }
