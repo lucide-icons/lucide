@@ -3,27 +3,31 @@
   "contributors": [
     "felipeajzanetti"
   ],
+  "use-cases": [
+    "Indicating blocked balances or unavailable funds in a digital wallet",
+    "Showing that transactions are disabled on a banking or payment account",
+    "Representing a restricted mode in a payment system or checkout",
+    "Alerting users to withdrawal limits or disabled premium features",
+    "Marking a product, plan, or feature as free of charge on a pricing page"
+  ],
   "tags": [
-    "circle",
-    "dollar",
-    "sign",
+    "$extends:circle-dollar-sign",
+    "$group:off",
     "remove",
     "exit",
     "symbol",
-    "off",
     "zero",
     "record",
     "shape",
-    "monetization",
-    "marketing",
-    "currency",
-    "money",
-    "payment"
+    "wallet",
+    "frozen",
+    "withdrawal",
+    "limit",
+    "premium",
+    "free",
+    "no cost"
   ],
   "categories": [
-    "money",
-    "coin",
-    "currency",
-    "finance"
+    "$extends:circle-dollar-sign"
   ]
 }
