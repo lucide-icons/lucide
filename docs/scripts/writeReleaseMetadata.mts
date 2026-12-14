@@ -82,6 +82,12 @@ const resolveRenames = async (tag: string, iconFiles: IconFile[]) => {
   iconFiles.forEach((iconFile) => {
     const { status, file, renamedFile } = iconFile;
 
+    // Git may report a rename as a separate deletion and addition, so collect deleted
+    // names as well to let alias matching pair them regardless of similarity detection
+    if (file.endsWith('.svg') && status === 'D') {
+      removedIconNames.add(path.basename(file, '.svg'));
+    }
+
     if (!file.endsWith('.svg') || status === 'R100' || !['A', 'R'].includes(status[0])) {
       resolvedFiles.push(iconFile);
       return;
