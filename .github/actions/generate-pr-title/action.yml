@@ -1,0 +1,55 @@
+name: Generate PR title
+description: >-
+  Generates a conventional-commit title from the files a pull request changes and updates the
+  pull request with it. Only needs Node, no installed dependencies.
+
+inputs:
+  pr-number:
+    description: Number of the pull request to update.
+    required: true
+  current-title:
+    description: The current title of the pull request.
+    required: true
+  added-files:
+    description: Space-separated list of added files, relative to the repository root.
+    required: true
+  changed-files:
+    description: >-
+      Space-separated list of added, modified, renamed and deleted files, relative to the
+      repository root.
+    required: true
+  github-token:
+    description: 'GitHub token with `pull-requests: write` permission to edit the title.'
+    required: true
+
+outputs:
+  title:
+    description: The new title, or an empty string when the title was left unchanged.
+    value: ${{ steps.generate.outputs.title }}
+
+runs:
+  using: composite
+  steps:
+    - name: Generate PR title
+      id: generate
+      shell: bash
+      run: |
+        NEW_TITLE="$(node "$GITHUB_ACTION_PATH/generatePullRequestTitle.mts")"
+        {
+          echo "title<<PR_TITLE_EOF"
+          echo "$NEW_TITLE"
+          echo "PR_TITLE_EOF"
+        } >> "$GITHUB_OUTPUT"
+      env:
+        ADDED_FILES: ${{ inputs.added-files }}
+        CHANGED_FILES: ${{ inputs.changed-files }}
+        CURRENT_TITLE: ${{ inputs.current-title }}
+
+    - name: Update PR title
+      if: steps.generate.outputs.title != ''
+      shell: bash
+      run: gh pr edit "$PR_NUMBER" --title "$NEW_TITLE"
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        NEW_TITLE: ${{ steps.generate.outputs.title }}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "colebemis"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:navigation"
+  ],
+  "categories": [
+    "$extends:navigation"
+  ],
+  "aliases": [
+    {
+      "name": "navigation-2",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

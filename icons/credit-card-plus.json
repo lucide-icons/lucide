@@ -13,29 +13,15 @@
     "Requesting an additional card in banking apps"
   ],
   "tags": [
-    "debit",
-    "payment",
-    "banking",
-    "finance",
-    "transaction",
-    "wallet",
-    "purchase",
-    "checkout",
-    "billing",
-    "account",
-    "cardholder",
-    "add",
-    "new",
+    "$extends:credit-card",
+    "$group:plus",
     "link",
     "save",
     "method",
-    "plastic",
-    "bank",
-    "cc"
+    "plastic"
   ],
   "categories": [
-    "account",
-    "finance",
+    "$extends:credit-card",
     "shopping"
   ]
 }

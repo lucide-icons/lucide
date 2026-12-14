@@ -7,12 +7,12 @@
   ],
   "use-cases": [],
   "tags": [
-    "number",
+    "$group:text",
+    "$group:digit",
     "order",
     "queue"
   ],
   "categories": [
-    "letters-digits",
-    "text"
+    "$extends:list"
   ]
 }

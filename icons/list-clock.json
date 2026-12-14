@@ -13,21 +13,18 @@
     "Marking last-updated or timestamped list rows"
   ],
   "tags": [
-    "history",
+    "$group:text",
+    "$group:clock",
     "log",
-    "clock",
-    "time",
     "recent",
     "updated",
     "revision",
     "activity",
-    "timestamp",
     "audit",
     "list"
   ],
   "categories": [
-    "text",
-    "time",
-    "notifications"
+    "$extends:list",
+    "time"
   ]
 }
