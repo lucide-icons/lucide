@@ -5,19 +5,18 @@
     "rrod497"
   ],
   "use-cases": [
-    "indicating a disabled or inactive state for any element represented by a small circle",
-    "turn off notifications or their pip indicators",
-    "muting or deactivating breakpoints in debugging interfaces",
-    "diameter symbol in mathematical, scientific or engineering notation"
+    "Indicating an inactive or offline status dot in a user list or presence indicator",
+    "Turning off notification badges or unread pips in app settings",
+    "Disabling or muting breakpoints in a code editor or debugger",
+    "Labeling diameter measurements in CAD, engineering or math notation"
   ],
   "tags": [
-    "shape",
-    "bullet",
+    "$extends:circle-small",
+    "$group:off",
     "dot",
     "point",
     "node",
     "breakpoint",
-    "disable",
     "toggle",
     "mute",
     "diameter"
