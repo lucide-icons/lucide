@@ -7,7 +7,9 @@
     "Representing checkout and payment counters in retail apps",
     "Opening the register or sales screen in POS software",
     "Marking stores or checkout locations on maps",
-    "Showing in-person sales and transactions in finance dashboards"
+    "Showing in-person sales and transactions in finance dashboards",
+    "Opening inventory and order management screens in POS software",
+    "Marking billing counters and order stations in restaurant apps"
   ],
   "tags": [
     "cash register",
@@ -21,7 +23,12 @@
     "shop",
     "payment",
     "transaction",
-    "receipt"
+    "receipt",
+    "keypad",
+    "sales",
+    "inventory",
+    "order management",
+    "restaurant"
   ],
   "categories": [
     "shopping",
