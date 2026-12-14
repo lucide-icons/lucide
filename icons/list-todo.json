@@ -6,6 +6,7 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "todo",
     "done",
     "check",
@@ -13,7 +14,8 @@
     "complete",
     "tasks",
     "items",
-    "pending"
+    "pending",
+    "checklist"
   ],
   "categories": [
     "$extends:list"

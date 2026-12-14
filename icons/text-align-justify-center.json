@@ -11,12 +11,10 @@
     "Formatting paragraphs with center-justified layout in document editors"
   ],
   "tags": [
-    "paragraph",
+    "$group:text",
     "alignment",
     "justified",
-    "center",
-    "middle",
-    "typography",
+    "$group:position-center",
     "editor",
     "document"
   ],
