@@ -13,16 +13,19 @@ head:
 
 <script setup>
 import { computed } from 'vue'
+import { useRoute } from 'vitepress'
 import { data } from './icons.data.ts'
 import IconsOverview from '~/.vitepress/theme/components/icons/IconsOverview.vue'
 import PageContainer from '~/.vitepress/theme/components/PageContainer.vue'
 import useIconsWithExternalLibs from '~/.vitepress/theme/composables/useIconsWithExternalLibs'
 
 const icons = useIconsWithExternalLibs(data.icons)
+const route = useRoute()
 </script>
 
 <div class="VPDoc content">
   <PageContainer>
-    <IconsOverview :icons="icons" />
+    <!-- remount on router navigation to a new ?search=, e.g. from a keyword link -->
+    <IconsOverview :key="route.query" :icons="icons" />
   </PageContainer>
 </div>
