@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Representing checkout and payment counters in retail apps",
+    "Opening the register or sales screen in POS software",
+    "Marking stores or checkout locations on maps",
+    "Showing in-person sales and transactions in finance dashboards"
+  ],
+  "tags": [
+    "cash register",
+    "register",
+    "till",
+    "checkout",
+    "cashier",
+    "pos",
+    "terminal",
+    "retail",
+    "shop",
+    "payment",
+    "transaction",
+    "receipt"
+  ],
+  "categories": [
+    "shopping",
+    "finance",
+    "devices"
+  ]
+}
