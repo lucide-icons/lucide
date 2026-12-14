@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "shifatmasud"
+  ],
+  "use-cases": [
+    "Mark a product or category as made of leather in a shop that also sells fabric",
+    "Represent leather as a material in product filters and specifications"
+  ],
+  "tags": [
+    "hide",
+    "skin",
+    "pelt",
+    "material",
+    "fabric",
+    "textile",
+    "tanned",
+    "animal"
+  ],
+  "categories": [
+    "shopping",
+    "animals"
+  ]
+}
