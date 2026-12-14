@@ -111,6 +111,17 @@ describe('createIcons', () => {
     expect(element).toHaveAttribute('aria-label', 'Volume');
   });
 
+  it('should not add aria-hidden when an aria-label is passed through attrs', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2"></i>`;
+
+    createIcons({ icons, attrs: { 'aria-label': 'Volume' } });
+
+    const element = document.querySelector('svg');
+
+    expect(element).not.toHaveAttribute('aria-hidden');
+    expect(element).toHaveAttribute('aria-label', 'Volume');
+  });
+
   it('should not add aria-hidden attribute when a title attribute is present', () => {
     document.body.innerHTML = `<i data-lucide="volume-2" class="lucide" title="Volume"></i>`;
 
