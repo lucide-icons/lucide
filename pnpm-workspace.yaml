@@ -33,16 +33,16 @@ catalog:
   '@actions/github': ^9.1.1
   '@angular-eslint/builder': ~22.8.0
   '@angular-eslint/schematics': ~22.8.0
-  '@angular/build': ^22.2.5
-  '@angular/cli': ^22.2.5
-  '@angular/common': ^22.2.4
-  '@angular/compiler': ^22.2.4
-  '@angular/compiler-cli': ^22.2.4
-  '@angular/core': ^22.2.4
-  '@angular/forms': ^22.2.4
-  '@angular/platform-browser': ^22.2.4
-  '@angular/platform-server': ^22.2.4
-  '@angular/router': ^22.2.4
+  '@angular/build': ^22.3.1
+  '@angular/cli': ^22.3.1
+  '@angular/common': ^22.3.3
+  '@angular/compiler': ^22.3.3
+  '@angular/compiler-cli': ^22.3.3
+  '@angular/core': ^22.3.3
+  '@angular/forms': ^22.3.3
+  '@angular/platform-browser': ^22.3.3
+  '@angular/platform-server': ^22.3.3
+  '@angular/router': ^22.3.3
   '@astrojs/check': ^0.9.12
   '@astrojs/ts-plugin': ^1.11.0
   '@babel/core': ^8.1.2
@@ -65,8 +65,8 @@ catalog:
   '@rollup/plugin-replace': ^6.0.3
   '@sentry/vue': ^11.16.0
   '@solidjs/start': 2.0.5
-  '@sveltejs/adapter-auto': ^9.0.0
-  '@sveltejs/kit': ^3.4.1
+  '@sveltejs/adapter-auto': ^10.0.0
+  '@sveltejs/kit': ^3.5.2
   '@sveltejs/package': ^3.0.3
   '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@tanstack/react-router': 1.170.41
@@ -140,12 +140,12 @@ catalog:
   oslllo-svg-fixer: ^7.0.0
   p-memoize: ^9.0.0
   playwright: 1.64.1
-  preact: ^11.1.0
+  preact: ^11.3.0
   prettier: 3.10.2
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
   react-dom: 19.3.1
-  react-native: ^0.88.1
+  react-native: ^0.89.0
   react-native-svg: ^15.16.1
   react-router: 8.5.1
   resend: ^6.34.1
@@ -164,7 +164,7 @@ catalog:
   shiki: ^4.5.0
   simple-git: ^4.1.0
   sitemap: ^10.0.0
-  svelte: 5.60.0
+  svelte: 5.60.2
   svelte-check: ^4.7.8
   svelte-preprocess: ^6.0.6
   svg-path-commander: ^2.3.3
