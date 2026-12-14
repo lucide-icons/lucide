@@ -1,7 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "$extends:clock"
+    "$extends:clock",
+    "lafata-basso"
   ],
   "use-cases": [
     "Indicating that a session, access token, or invitation has expired",
