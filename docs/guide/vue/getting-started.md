@@ -34,6 +34,10 @@ npm install @lucide/vue
 bun add @lucide/vue
 ```
 
+```sh [vlt]
+vlt install @lucide/vue
+```
+
 :::
 
 ## Importing your first icon

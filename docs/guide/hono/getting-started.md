@@ -34,6 +34,10 @@ npm install @lucide/hono
 bun add @lucide/hono
 ```
 
+```sh [vlt]
+vlt install @lucide/hono
+```
+
 :::
 
 ## Importing your first icon

@@ -33,6 +33,10 @@ npm install lucide-react
 bun add lucide-react
 ```
 
+```sh [vlt]
+vlt install lucide-react
+```
+
 :::
 
 ## Importing your first icon

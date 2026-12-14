@@ -34,6 +34,10 @@ npm install lucide-solid
 bun add lucide-solid
 ```
 
+```sh [vlt]
+vlt install lucide-solid
+```
+
 :::
 
 :::: info Using Solid 2?
@@ -56,6 +60,10 @@ npm install @lucide/solid
 
 ```sh [bun]
 bun add @lucide/solid
+```
+
+```sh [vlt]
+vlt install @lucide/solid
 ```
 
 :::

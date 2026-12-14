@@ -34,6 +34,10 @@ npm install lucide-preact
 bun add lucide-preact
 ```
 
+```sh [vlt]
+vlt install lucide-preact
+```
+
 :::
 
 ## Importing your first icon

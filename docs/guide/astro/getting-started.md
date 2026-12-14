@@ -34,6 +34,10 @@ npm install @lucide/astro
 bun add @lucide/astro
 ```
 
+```sh [vlt]
+vlt install @lucide/astro
+```
+
 :::
 
 ## Importing your first icon

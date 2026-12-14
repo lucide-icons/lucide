@@ -36,6 +36,10 @@ npm install lucide-react-native
 bun add lucide-react-native
 ```
 
+```sh [vlt]
+vlt install lucide-react-native
+```
+
 :::
 
 ## Importing your first icon

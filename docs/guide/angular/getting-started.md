@@ -38,6 +38,10 @@ npm install @lucide/angular
 bun add @lucide/angular
 ```
 
+```sh [vlt]
+vlt install @lucide/angular
+```
+
 :::
 
 ## Importing your first icon

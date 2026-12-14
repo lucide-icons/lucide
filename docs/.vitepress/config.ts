@@ -81,7 +81,14 @@ export default defineConfig({
       ],
     },
     plugins: [
-      groupIconVitePlugin(),
+      groupIconVitePlugin({
+        customIcon: {
+          vlt: {
+            dark: 'vscode-icons:file-type-vlt',
+            light: 'vscode-icons:file-type-light-vlt',
+          },
+        },
+      }),
       llmstxt({
         ignoreFiles: [
           'code-of-conduct.md',

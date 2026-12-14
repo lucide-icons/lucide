@@ -31,6 +31,10 @@ bun add lucide
 deno add lucide
 ```
 
+```sh [vlt]
+vlt install lucide
+```
+
 :::
 
 For more details, see the [documentation](./lucide/index.md).
@@ -59,6 +63,10 @@ bun add lucide-react
 
 ```sh [deno]
 deno add lucide-react
+```
+
+```sh [vlt]
+vlt install lucide-react
 ```
 
 :::
@@ -92,6 +100,10 @@ bun add @lucide/vue
 deno add @lucide/vue
 ```
 
+```sh [vlt]
+vlt install @lucide/vue
+```
+
 :::
 
 For more details, see the [documentation](./vue/index.md).
@@ -121,6 +133,10 @@ bun add @lucide/svelte
 ```sh [deno]
 deno add @lucide/svelte
 ```
+```sh [vlt]
+vlt install @lucide/svelte
+```
+
 :::
 > `@lucide/svelte` is only for Svelte 5, for Svelte 4 use the `lucide-svelte` package.
 
@@ -150,6 +166,10 @@ bun add lucide-solid
 
 ```sh [deno]
 deno add lucide-solid
+```
+
+```sh [vlt]
+vlt install lucide-solid
 ```
 
 :::
@@ -183,6 +203,10 @@ bun add @lucide/angular
 deno add @lucide/angular
 ```
 
+```sh [vlt]
+vlt install @lucide/angular
+```
+
 :::
 
 For more details, see the [documentation](./angular/index.md).
@@ -214,6 +238,10 @@ deno add lucide-preact
 ```
 
 
+```sh [vlt]
+vlt install lucide-preact
+```
+
 :::
 
 For more details, see the [documentation](./preact/index.md).
@@ -242,6 +270,10 @@ bun add @lucide/astro
 
 ```sh [deno]
 deno add @lucide/astro
+```
+
+```sh [vlt]
+vlt install @lucide/astro
 ```
 
 :::
@@ -274,6 +306,10 @@ bun add @lucide/hono
 deno add @lucide/hono
 ```
 
+```sh [vlt]
+vlt install @lucide/hono
+```
+
 :::
 
 For more details, see the [documentation](./hono/index.md).
@@ -302,6 +338,10 @@ bun add lucide-static
 
 ```sh [deno]
 deno add lucide-static
+```
+
+```sh [vlt]
+vlt install lucide-static
 ```
 
 :::

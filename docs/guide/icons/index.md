@@ -24,6 +24,10 @@ npm install @lucide/icons
 bun add @lucide/icons
 ```
 
+```sh [vlt]
+vlt install @lucide/icons
+```
+
 :::
 
 ## Icon data format

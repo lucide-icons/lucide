@@ -35,6 +35,10 @@ npm install lucide
 bun add lucide
 ```
 
+```sh [vlt]
+vlt install lucide
+```
+
 :::
 
 ### CDN

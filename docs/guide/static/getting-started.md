@@ -45,4 +45,8 @@ npm install lucide-static
 bun add lucide-static
 ```
 
+```sh [vlt]
+vlt install lucide-static
+```
+
 :::

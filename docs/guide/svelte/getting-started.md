@@ -34,6 +34,10 @@ npm install @lucide/svelte
 bun add @lucide/svelte
 ```
 
+```sh [vlt]
+vlt install @lucide/svelte
+```
+
 :::
 
 ## Importing your first icon
