@@ -20,6 +20,36 @@ const App = () => (
 );
 ```
 
+## Fallback
+
+Use the `fallback` prop to render a placeholder while the icon is loading. The fallback is also rendered when the icon cannot be loaded, for example when the name is unknown.
+
+```jsx
+const Placeholder = () => <span>Loading...</span>;
+
+const App = () => (
+  <DynamicIcon name="camera" fallback={Placeholder} />
+);
+```
+
+## Handling load errors
+
+When an icon cannot be loaded, the error is logged with `console.error`, whether or not a `fallback` is provided. This covers both an unknown icon name and a failed import of a valid name.
+
+Pass `onLoadError` to handle the error yourself instead of logging it. A no-op function silences the message.
+
+```jsx
+const App = () => (
+  <DynamicIcon
+    name="camera"
+    fallback={Placeholder}
+    onLoadError={(error) => {
+      // Report the error, or leave this empty to silence it.
+    }}
+  />
+);
+```
+
 <hr>
 
 ::: info Caveats
