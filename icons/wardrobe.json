@@ -5,7 +5,11 @@
     "danielbayley",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Browsing bedroom furniture in home furnishing stores",
+    "Showing bedroom amenities in property or hotel listings",
+    "Organizing clothing storage in home inventory apps"
+  ],
   "tags": [
     "armoire",
     "bedroom",
@@ -22,6 +26,7 @@
     "storage"
   ],
   "categories": [
-    "home"
+    "home",
+    "shopping"
   ]
 }
