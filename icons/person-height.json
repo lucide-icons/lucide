@@ -1,0 +1,36 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:person"
+  ],
+  "use-cases": [
+    "Recording height measurements in patient health records",
+    "Tracking children's growth in pediatric health apps",
+    "Entering body measurements in clothing size guides",
+    "Providing height inputs for BMI calculators"
+  ],
+  "tags": [
+    "$group:person",
+    "measurement",
+    "stature",
+    "tall",
+    "short",
+    "growth",
+    "ruler",
+    "scale",
+    "sizing",
+    "centimeters",
+    "cm",
+    "feet",
+    "inches",
+    "bmi",
+    "anthropometry",
+    "body measurements",
+    "body mass index"
+  ],
+  "categories": [
+    "people",
+    "medical",
+    "shopping"
+  ]
+}

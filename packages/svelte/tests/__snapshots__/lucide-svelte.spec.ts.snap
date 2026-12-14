@@ -23,7 +23,7 @@ exports[`Using lucide icon components > should add a class to the element 1`] = 
   
   <!---->
   <path
-    d="M16.472 15a6 6 0 01-8.943 0"
+    d="M16.472 15a6 6 0 0 1-8.943 0"
   >
     
   </path>
@@ -73,7 +73,7 @@ exports[`Using lucide icon components > should adjust the size, stroke color and
     
     <!---->
     <path
-      d="M16.472 15a6 6 0 01-8.943 0"
+      d="M16.472 15a6 6 0 0 1-8.943 0"
     >
       
     </path>
@@ -119,7 +119,7 @@ exports[`Using lucide icon components > should apply vector-effect when nonScali
   >
   </path>
   <path vector-effect="non-scaling-stroke"
-        d="M16.472 15a6 6 0 01-8.943 0"
+        d="M16.472 15a6 6 0 0 1-8.943 0"
   >
   </path>
   <path vector-effect="non-scaling-stroke"
@@ -159,7 +159,7 @@ exports[`Using lucide icon components > should render an component 1`] = `
     
     <!---->
     <path
-      d="M16.472 15a6 6 0 01-8.943 0"
+      d="M16.472 15a6 6 0 0 1-8.943 0"
     >
       
     </path>
@@ -190,6 +190,7 @@ exports[`Using lucide icon components > should render an component 1`] = `
 exports[`Using lucide icon components > should render an icon slot 1`] = `
 <div>
   <svg
+    aria-hidden="true"
     class="lucide lucide-face-slightly-smiling lucide-smile lucide-icon"
     fill="none"
     height="24"
@@ -210,7 +211,7 @@ exports[`Using lucide icon components > should render an icon slot 1`] = `
     
     <!---->
     <path
-      d="M16.472 15a6 6 0 01-8.943 0"
+      d="M16.472 15a6 6 0 0 1-8.943 0"
     >
       
     </path>
@@ -256,7 +257,7 @@ exports[`Using lucide icon components > should scale the strokeWidth when absolu
 >
   <path d="M15 10V9">
   </path>
-  <path d="M16.472 15a6 6 0 01-8.943 0">
+  <path d="M16.472 15a6 6 0 0 1-8.943 0">
   </path>
   <path d="M9 10V9">
   </path>

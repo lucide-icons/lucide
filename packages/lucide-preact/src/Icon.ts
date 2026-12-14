@@ -70,7 +70,7 @@ const Icon = ({
     absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
     nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
     className: mergeClasses(contextClass, resolveClassName(classes), resolveClassName(className)),
-    hasA11yProp: Boolean(children) || hasA11yProp(rest),
+    hasA11yProp: hasA11yProp(rest),
     attributes: rest,
   });
 
