@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "alexrefshauge",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Representing golf rounds and tournaments in sports apps",
+    "Categorizing golf balls and equipment in sports stores",
+    "Indicating golf course bookings in recreation apps"
+  ],
+  "tags": [
+    "score",
+    "club",
+    "course",
+    "tee",
+    "fairway",
+    "green",
+    "putting",
+    "putt",
+    "golfer",
+    "hole",
+    "tournament",
+    "recreation",
+    "leisure",
+    "outdoor"
+  ],
+  "categories": [
+    "sports"
+  ]
+}

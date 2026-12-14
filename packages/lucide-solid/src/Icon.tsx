@@ -49,25 +49,25 @@ const Icon = (props: LucideProps & IconProps) => {
       absoluteStrokeWidth: localProps.absoluteStrokeWidth ?? globalProps.absoluteStrokeWidth,
       nonScalingStroke: localProps.nonScalingStroke ?? globalProps.nonScalingStroke,
       className: mergeClasses('lucide-icon', globalProps.class, localProps.class),
-      hasA11yProp: Boolean(localProps.children) || hasA11yProp(rest),
+      hasA11yProp: hasA11yProp(rest),
       attributes: rest,
     }),
   );
 
-  return (
-    <svg {...builtIcon()[1]}>
-      <For each={builtIcon()[2] ?? []}>
-        {([elementName, attrs]) => {
-          return (
-            <Dynamic
-              component={elementName}
-              {...attrs}
-            />
-          );
-        }}
-      </For>
-    </svg>
+  const paths = (
+    <For each={builtIcon()[2] ?? []}>
+      {([elementName, attrs]) => {
+        return (
+          <Dynamic
+            component={elementName}
+            {...attrs}
+          />
+        );
+      }}
+    </For>
   );
+
+  return <svg {...builtIcon()[1]}>{[paths, localProps.children]}</svg>;
 };
 
 export default Icon;
