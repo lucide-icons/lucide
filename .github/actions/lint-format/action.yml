@@ -1,0 +1,11 @@
+name: Lint format
+description: >-
+  Checks formatting with Prettier and reports every unformatted range as an inline annotation in
+  the pull request. Expects the workspace dependencies to be installed.
+
+runs:
+  using: composite
+  steps:
+    - name: Check formatting
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/lintFormat.mts"

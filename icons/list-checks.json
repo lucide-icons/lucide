@@ -6,9 +6,11 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "$group:check",
     "items",
-    "pending"
+    "pending",
+    "checklist"
   ],
   "categories": [
     "$extends:list"

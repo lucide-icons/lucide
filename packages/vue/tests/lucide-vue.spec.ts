@@ -110,6 +110,40 @@ describe('Using lucide icon components', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('should keep aria-hidden prop when there is only slot content', () => {
+    const { container } = render(Smile, {
+      slots: {
+        default: { name: 'Stub', template: '<title>Some title</title>' },
+      },
+    });
+
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('should render a labelled title slot and not have aria-hidden prop', () => {
+    const { container } = render(Smile, {
+      attrs: {
+        role: 'img',
+        'aria-labelledby': 'warn-title',
+      },
+      slots: {
+        default: {
+          name: 'Stub',
+          template: '<title id="warn-title">Warning: Action cannot be undone</title>',
+        },
+      },
+    });
+
+    const icon = container.firstElementChild;
+
+    expect(icon).not.toHaveAttribute('aria-hidden');
+    expect(icon).toHaveAttribute('role', 'img');
+    expect(icon).toHaveAttribute('aria-labelledby', 'warn-title');
+    expect(container.querySelector('title#warn-title')).toHaveTextContent(
+      'Warning: Action cannot be undone',
+    );
+  });
+
   it('should handle non-extensible slots objects', () => {
     const Icon = createLucideIcon('test-icon', [['path', { d: 'M0 0h1', key: 'test-key' }]]);
     const slots = Object.freeze({
