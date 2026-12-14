@@ -1,0 +1,37 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "jamiemlaw",
+    "karsa-mistmere",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Welcoming users on onboarding screens",
+    "Thanking users after form submissions",
+    "Making a polite request for user action",
+    "Representing meditation or mindfulness practices"
+  ],
+  "tags": [
+    "prayer",
+    "namaste",
+    "anjali mudra",
+    "blessing",
+    "worship",
+    "spiritual",
+    "religious",
+    "please",
+    "thanks",
+    "thank you",
+    "gratitude",
+    "greeting",
+    "respect",
+    "begging",
+    "faith",
+    "meditation",
+    "mindfulness"
+  ],
+  "categories": [
+    "social",
+    "emoji"
+  ]
+}

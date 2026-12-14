@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:rows-3",
+    "anindosarker"
+  ],
+  "use-cases": [
+    "Toggling row borders in a table",
+    "Showing dividers between table rows",
+    "Representing a table border style with row lines only"
+  ],
+  "tags": [
+    "$extends:rows-3",
+    "table",
+    "rows",
+    "borders",
+    "dividers",
+    "separators",
+    "spreadsheet",
+    "stripes",
+    "ruled"
+  ],
+  "categories": [
+    "layout",
+    "design",
+    "text"
+  ]
+}

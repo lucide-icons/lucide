@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, fireEvent, cleanup } from '@testing-library/vue';
+import { createTextVNode } from 'vue';
 import { Smile, Edit2, Pen } from '../src/lucide-vue';
 import createLucideIcon from '../src/createLucideIcon';
 import defaultAttributes from '../src/defaultAttributes';
@@ -59,7 +60,7 @@ describe('Using lucide icon components', () => {
 
     expect(icon).toHaveClass('my-icon');
     expect(icon).toHaveClass('lucide');
-    expect(icon).toHaveClass('lucide-face-slightly-smiling-icon');
+    expect(icon).toHaveClass('lucide-face-slightly-smiling');
   });
 
   it('should add a style attribute to the element', () => {
@@ -109,10 +110,44 @@ describe('Using lucide icon components', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('should keep aria-hidden prop when there is only slot content', () => {
+    const { container } = render(Smile, {
+      slots: {
+        default: { name: 'Stub', template: '<title>Some title</title>' },
+      },
+    });
+
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('should render a labelled title slot and not have aria-hidden prop', () => {
+    const { container } = render(Smile, {
+      attrs: {
+        role: 'img',
+        'aria-labelledby': 'warn-title',
+      },
+      slots: {
+        default: {
+          name: 'Stub',
+          template: '<title id="warn-title">Warning: Action cannot be undone</title>',
+        },
+      },
+    });
+
+    const icon = container.firstElementChild;
+
+    expect(icon).not.toHaveAttribute('aria-hidden');
+    expect(icon).toHaveAttribute('role', 'img');
+    expect(icon).toHaveAttribute('aria-labelledby', 'warn-title');
+    expect(container.querySelector('title#warn-title')).toHaveTextContent(
+      'Warning: Action cannot be undone',
+    );
+  });
+
   it('should handle non-extensible slots objects', () => {
     const Icon = createLucideIcon('test-icon', [['path', { d: 'M0 0h1', key: 'test-key' }]]);
     const slots = Object.freeze({
-      default: () => 'Hello World',
+      default: () => [createTextVNode('Hello World')],
     });
 
     expect(() =>
@@ -121,7 +156,6 @@ describe('Using lucide icon components', () => {
         {
           attrs: {},
           emit: vi.fn(),
-          expose: vi.fn(),
           slots,
         },
       ),
@@ -152,7 +186,7 @@ describe('Using lucide icon components', () => {
     expect(PenIconRenderedHTML).toBe(Edit2Container.innerHTML);
   });
 
-  it('should not scale the strokeWidth when absoluteStrokeWidth is set', () => {
+  it('should scale the strokeWidth when absoluteStrokeWidth is set', () => {
     const { container } = render(Pen, {
       props: {
         size: 48,
@@ -168,7 +202,7 @@ describe('Using lucide icon components', () => {
     expect(icon).toHaveAttribute('stroke-width', '1');
   });
 
-  it('should not scale the strokeWidth when absoluteStrokeWidth is as empty value attribute', () => {
+  it('should scale the strokeWidth when absoluteStrokeWidth is as empty value attribute', () => {
     const { container } = render(Pen, {
       props: {
         size: 48,
@@ -184,7 +218,7 @@ describe('Using lucide icon components', () => {
     expect(icon).toHaveAttribute('stroke-width', '1');
   });
 
-  it('should not scale the strokeWidth when absoluteStrokeWidth is written in kebabCase', () => {
+  it('should scale the strokeWidth when absoluteStrokeWidth is written in kebabCase', () => {
     const { container } = render(Pen, {
       props: {
         size: 48,
@@ -199,5 +233,57 @@ describe('Using lucide icon components', () => {
     expect(icon).toHaveAttribute('width', '48');
     expect(icon).toHaveAttribute('stroke', 'red');
     expect(icon).toHaveAttribute('stroke-width', '1');
+  });
+
+  it('should apply vector-effect when nonScalingStroke is set', () => {
+    const { container } = render(Pen, {
+      props: {
+        size: 48,
+        color: 'red',
+        nonScalingStroke: true,
+      },
+    });
+
+    const icon = container.firstElementChild;
+
+    expect(icon).toHaveAttribute('width', '48');
+    expect(icon).toHaveAttribute('stroke', 'red');
+    expect(icon).toHaveAttribute('stroke-width', '2');
+    expect(icon?.firstElementChild).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+  });
+
+  it('should apply vector-effect when nonScalingStroke is as empty value attribute', () => {
+    const { container } = render(Pen, {
+      props: {
+        size: 48,
+        color: 'red',
+        nonScalingStroke: '' as unknown as boolean, // Vue treats empty string as true for boolean props
+      },
+    });
+
+    const icon = container.firstElementChild;
+
+    expect(icon).toHaveAttribute('width', '48');
+    expect(icon).toHaveAttribute('stroke', 'red');
+    expect(icon).toHaveAttribute('stroke-width', '2');
+    expect(icon?.firstElementChild).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+  });
+
+  it('should apply vector-effect when nonScalingStroke is written in kebabCase', () => {
+    const { container } = render(Pen, {
+      props: {
+        size: 48,
+        color: 'red',
+        'stroke-width': '2',
+        'non-scaling-stroke': '' as unknown as boolean, // Vue treats empty string as true for boolean props
+      },
+    });
+
+    const icon = container.firstElementChild;
+
+    expect(icon).toHaveAttribute('width', '48');
+    expect(icon).toHaveAttribute('stroke', 'red');
+    expect(icon).toHaveAttribute('stroke-width', '2');
+    expect(icon?.firstElementChild).toHaveAttribute('vector-effect', 'non-scaling-stroke');
   });
 });

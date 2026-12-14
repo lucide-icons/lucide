@@ -10,12 +10,12 @@ exports[`Using dynamicImports > should render icons dynamically by using the dyn
      stroke-width="1"
      stroke-linecap="round"
      stroke-linejoin="round"
-     class="lucide lucide-face-slightly-smiling"
+     class="lucide lucide-face-slightly-smiling lucide-smile"
      aria-label="smile"
 >
   <path d="M15 10V9">
   </path>
-  <path d="M16.472 15a6 6 0 01-8.943 0">
+  <path d="M16.472 15a6 6 0 0 1-8.943 0">
   </path>
   <path d="M9 10V9">
   </path>

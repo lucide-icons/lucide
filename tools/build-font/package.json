@@ -7,22 +7,23 @@
   "type": "module",
   "scripts": {
     "start": "node ./src/main.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@vercel/blob": "^2.6.1",
-    "fs-extra": "^11.3.6",
-    "minimist": "^1.2.8",
-    "oslllo-svg-fixer": "^5.0.0",
-    "svgtofont": "^6.5.3"
+    "@vercel/blob": "catalog:",
+    "fs-extra": "catalog:",
+    "minimist": "catalog:",
+    "oslllo-svg-fixer": "catalog:",
+    "svgtofont": "catalog:"
   },
   "devDependencies": {
     "@lucide/helpers": "workspace:*",
-    "@types/fs-extra": "^11.0.4",
-    "@types/minimist": "^1.2.5",
-    "@types/node": "^22.20.1"
+    "@types/fs-extra": "catalog:",
+    "@types/minimist": "catalog:",
+    "@types/node": "catalog:"
   }
 }

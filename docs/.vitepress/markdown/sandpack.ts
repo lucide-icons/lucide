@@ -1,8 +1,6 @@
-import type MarkdownIt from 'markdown-it';
-import type { RenderRule } from 'markdown-it/lib/renderer.mjs';
-import type Token from 'markdown-it/lib/token.mjs';
+import type { MarkdownIt, RenderRule, Token } from './types.ts';
 import container from 'markdown-it-container';
-import sandpackTheme from '../theme/sandpackTheme.json';
+import sandpackTheme from '../theme/sandpackTheme.json' with { type: 'json' };
 
 type SnackParams = {
   defaultFiles?: Record<

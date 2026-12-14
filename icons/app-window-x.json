@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:app-window-plus",
+    "AeonSake"
+  ],
+  "use-cases": [
+    "Closing a window or instance of a desktop application",
+    "Indicating an application that failed to launch or crashed",
+    "Marking an app or integration as unavailable in a workspace",
+    "Uninstalling software from an app store or package manager"
+  ],
+  "tags": [
+    "$extends:app-window",
+    "$group:x",
+    "uninstall",
+    "crash",
+    "terminate"
+  ],
+  "categories": [
+    "layout",
+    "design",
+    "development",
+    "files"
+  ]
+}
