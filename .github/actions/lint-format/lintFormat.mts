@@ -117,7 +117,7 @@ fs.rmSync(tmpDir, { recursive: true, force: true });
 
 if (files.length > 0) {
   console.log(
-    `\n${files.length} file(s) not formatted with Prettier. Run \`pnpm lint:format-fix\` and \`pnpm lint:icons-fix\` to fix.`,
+    `\n${files.length} file(s) not formatted with Prettier. Run \`pnpm format:fix\` and \`pnpm format:icons:fix\` to fix.`,
   );
 }
 process.exit(1);

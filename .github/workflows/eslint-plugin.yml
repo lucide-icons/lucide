@@ -27,7 +27,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Execute unit tests for eslint-plugin
-        run: pnpm test:eslint-plugin
+        run: pnpm --filter @lucide/eslint-plugin test
 
   typecheck:
     runs-on: ubuntu-latest
