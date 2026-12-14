@@ -3,9 +3,10 @@ import { act, render, waitFor, type RenderResult } from '@testing-library/react'
 
 import DynamicIcon from '../src/DynamicIcon';
 
-const { delayedImports, pendingImports } = vi.hoisted(() => ({
+const { delayedImports, pendingImports, rejectedImports } = vi.hoisted(() => ({
   delayedImports: new Map<string, Promise<void>>(),
   pendingImports: new Map<string, Promise<unknown>>(),
+  rejectedImports: new Map<string, Error>(),
 }));
 
 vi.mock('../src/dynamicIconImports', async (importOriginal) => {
@@ -17,6 +18,15 @@ vi.mock('../src/dynamicIconImports', async (importOriginal) => {
       Object.entries(dynamicIconImports).map(([name, importIcon]) => [
         name,
         () => {
+          const rejectedImport = rejectedImports.get(name);
+
+          if (rejectedImport != null) {
+            const pendingImport = Promise.reject(rejectedImport);
+            pendingImports.set(name, pendingImport);
+
+            return pendingImport;
+          }
+
           const pendingImport = (delayedImports.get(name) ?? Promise.resolve()).then(importIcon);
           pendingImports.set(name, pendingImport);
 
@@ -132,7 +142,7 @@ describe('Using DynamicIcon Component', () => {
     expect(container.firstChild).not.toHaveClass('lucide-camera');
   });
 
-  it('should render fallback without logging an error for an unknown name', async () => {
+  it('should log an error for an unknown name even when a fallback is provided', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
 
@@ -144,12 +154,15 @@ describe('Using DynamicIcon Component', () => {
         />,
       );
 
-      await act(async () => {
-        await new Promise((resolve) => setTimeout(resolve));
+      await waitFor(() => {
+        expect(consoleError).toHaveBeenCalledWith(
+          expect.objectContaining({
+            message: '[lucide-react]: Name in Lucide DynamicIcon not found',
+          }),
+        );
       });
 
       expect(getByTestId('fallback')).not.toBeNull();
-      expect(consoleError).not.toHaveBeenCalled();
     } finally {
       consoleError.mockRestore();
     }
@@ -169,36 +182,120 @@ describe('Using DynamicIcon Component', () => {
     }
   });
 
-  it('should render fallback when the name changes from a valid icon to an unknown name', async () => {
+  it('should call onLoadError instead of logging for an unknown name', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onLoadError = vi.fn();
     const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
 
     try {
-      const { container, getByTestId, rerender } = render(
-        <DynamicIcon
-          name="smile"
-          fallback={FallbackComponent}
-        />,
-      );
-
-      await waitFor(() => {
-        expect(container.firstChild).toHaveClass('lucide-smile');
-      });
-
-      rerender(
+      const { getByTestId } = render(
         <DynamicIcon
           name={'not-a-real-icon' as never}
           fallback={FallbackComponent}
+          onLoadError={onLoadError}
         />,
       );
 
       await waitFor(() => {
-        expect(getByTestId('fallback')).not.toBeNull();
+        expect(onLoadError).toHaveBeenCalledWith(
+          expect.objectContaining({
+            message: '[lucide-react]: Name in Lucide DynamicIcon not found',
+          }),
+        );
       });
 
+      expect(getByTestId('fallback')).not.toBeNull();
       expect(consoleError).not.toHaveBeenCalled();
     } finally {
       consoleError.mockRestore();
     }
+  });
+
+  it('should report a rejected icon import through onLoadError', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onLoadError = vi.fn();
+    const importError = new Error('Failed to load icon');
+    const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
+    rejectedImports.set('activity', importError);
+
+    try {
+      const { getByTestId } = render(
+        <DynamicIcon
+          name="activity"
+          fallback={FallbackComponent}
+          onLoadError={onLoadError}
+        />,
+      );
+
+      await waitFor(() => {
+        expect(onLoadError).toHaveBeenCalledWith(importError);
+      });
+
+      expect(getByTestId('fallback')).not.toBeNull();
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      rejectedImports.delete('activity');
+      consoleError.mockRestore();
+    }
+  });
+
+  it('should not reload when an inline onLoadError callback changes', async () => {
+    const firstOnLoadError = vi.fn();
+    const secondOnLoadError = vi.fn();
+
+    const { rerender } = render(
+      <DynamicIcon
+        name={'not-a-real-icon' as never}
+        onLoadError={(error) => firstOnLoadError(error)}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(firstOnLoadError).toHaveBeenCalledTimes(1);
+    });
+
+    rerender(
+      <DynamicIcon
+        name={'not-a-real-icon' as never}
+        onLoadError={(error) => secondOnLoadError(error)}
+      />,
+    );
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve));
+    });
+
+    expect(firstOnLoadError).toHaveBeenCalledTimes(1);
+    expect(secondOnLoadError).not.toHaveBeenCalled();
+  });
+
+  it('should render fallback when the name changes from a valid icon to an unknown name', async () => {
+    const onLoadError = vi.fn();
+    const FallbackComponent = () => <span data-testid="fallback">Fallback</span>;
+
+    const { container, getByTestId, rerender } = render(
+      <DynamicIcon
+        name="smile"
+        fallback={FallbackComponent}
+        onLoadError={onLoadError}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(container.firstChild).toHaveClass('lucide-smile');
+    });
+
+    rerender(
+      <DynamicIcon
+        name={'not-a-real-icon' as never}
+        fallback={FallbackComponent}
+        onLoadError={onLoadError}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(getByTestId('fallback')).not.toBeNull();
+      expect(onLoadError).toHaveBeenCalled();
+    });
   });
 });
