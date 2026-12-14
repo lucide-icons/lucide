@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "danielbayley",
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Stopping an active debugging session",
+    "Terminating code execution while investigating a bug",
+    "Canceling an automated test or live code inspection"
+  ],
+  "tags": [
+    "$extends:bug",
+    "$group:stop"
+  ],
+  "categories": [
+    "$extends:bug"
+  ]
+}

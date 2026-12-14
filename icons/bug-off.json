@@ -5,7 +5,11 @@
     "jamiemlaw",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Indicating that a software bug has been fixed or resolved",
+    "Disabling bug reporting or automated error tracking",
+    "Representing pest control or insect prevention"
+  ],
   "tags": [
     "$extends:bug",
     "$group:off",

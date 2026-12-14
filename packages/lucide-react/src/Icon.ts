@@ -64,7 +64,7 @@ const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
       className: contextClass = '',
     } = useLucideContext() ?? {};
 
-    const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
+    const hasAccessibleProp = hasA11yProp(rest);
 
     const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
       color: color ?? contextColor,
