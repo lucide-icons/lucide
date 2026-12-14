@@ -28,7 +28,10 @@
     "sales",
     "inventory",
     "order management",
-    "restaurant"
+    "restaurant",
+    "point of sale",
+    "cash drawer",
+    "checkout counter"
   ],
   "categories": [
     "shopping",
