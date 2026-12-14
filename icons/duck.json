@@ -1,7 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "CameronFoxly"
+    "rrod497",
+    "kemie"
   ],
   "tags": [
     "waterfowl",
@@ -20,7 +21,6 @@
     "avian"
   ],
   "categories": [
-    "animals",
-    "development"
+    "animals"
   ]
 }
