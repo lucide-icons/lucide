@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, forwardRef, useEffect, useState, type JSX } from 'react';
+import { createElement, forwardRef, useEffect, useRef, useState, type JSX } from 'react';
 import { LucideIcon, LucideIconData, LucideProps } from './types';
 import dynamicIconImports from './dynamicIconImports';
 import Icon from './Icon';
@@ -17,6 +17,7 @@ export const iconNames = Object.keys(dynamicIconImports) as Array<IconName>;
 interface DynamicIconComponentProps extends LucideProps {
   name: IconName;
   fallback?: () => JSX.Element | null;
+  onLoadError?: (error: unknown) => void;
 }
 
 async function getIconData(name: IconName) {
@@ -51,9 +52,13 @@ async function getIconData(name: IconName) {
  * @returns {ForwardRefExoticComponent} LucideIcon
  */
 const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
-  ({ name, fallback: Fallback, ...props }, ref) => {
+  ({ name, fallback: Fallback, onLoadError, ...props }, ref) => {
     const [iconData, setIconData] = useState<LucideIconData>();
-    const hasFallback = Fallback != null;
+    const onLoadErrorRef = useRef(onLoadError);
+
+    useEffect(() => {
+      onLoadErrorRef.current = onLoadError;
+    }, [onLoadError]);
 
     useEffect(() => {
       let ignore = false;
@@ -68,7 +73,9 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
           if (!ignore) {
             setIconData(undefined);
 
-            if (!hasFallback) {
+            if (onLoadErrorRef.current != null) {
+              onLoadErrorRef.current(error);
+            } else {
               console.error(error);
             }
           }
@@ -77,7 +84,7 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
       return () => {
         ignore = true;
       };
-    }, [name, hasFallback]);
+    }, [name]);
 
     if (iconData == null) {
       if (Fallback == null) {
