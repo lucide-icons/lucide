@@ -59,6 +59,7 @@
   },
   "dependencies": {
     "@floating-ui/vue": "catalog:",
+    "@grid-window/vue": "catalog:",
     "@headlessui/vue": "catalog:",
     "@lucide/vue": "workspace:*",
     "@openpanel/web": "catalog:",

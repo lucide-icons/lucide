@@ -51,6 +51,7 @@ catalog:
   '@eslint/compat': ^2.1.1
   '@eslint/js': ^10.0.1
   '@floating-ui/vue': ^2.0.1
+  '@grid-window/vue': 0.2.0
   '@headlessui/vue': ^1.7.23
   '@lucide/helpers': '*'
   '@octokit/rest': ^22.0.1

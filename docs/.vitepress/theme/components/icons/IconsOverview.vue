@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
-import { VirtualGrid, type VirtualGridExposed } from '../../lib/grid-window/vue.js';
+import { VirtualGrid, type VirtualGridExposed } from '@grid-window/vue';
 import type { IconEntity } from '../../types';
 import { useElementSize, useEventListener, useVirtualList } from '@vueuse/core';
 import { useRoute } from 'vitepress';
@@ -309,6 +309,7 @@ function handleArrowKeys(event: KeyboardEvent) {
       class="icons icons-gw"
       :count="searchResults.length"
       :overscan="10"
+      :initialItemCount="initialGridItems"
     >
       <template #default="{ index }">
         <div class="icon">
