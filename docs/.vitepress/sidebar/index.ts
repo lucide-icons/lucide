@@ -7,6 +7,7 @@ import { solidSidebar } from './solid.ts';
 import { preactSidebar } from './preact.ts';
 import { reactNativeSidebar } from './react-native.ts';
 import { astroSidebar } from './astro.ts';
+import { honoSidebar } from './hono.ts';
 import { resourcesSidebar } from './resources.ts';
 import { angularSidebar } from './angular.ts';
 import { lucideStaticSidebar } from './static.ts';
@@ -32,6 +33,7 @@ const sidebar: Sidebar = {
   '/guide/svelte/': svelteSidebar,
   '/guide/solid/': solidSidebar,
   '/guide/astro/': astroSidebar,
+  '/guide/hono/': honoSidebar,
   '/guide/preact/': preactSidebar,
   '/guide/react-native/': reactNativeSidebar,
   '/guide/angular/': angularSidebar,
