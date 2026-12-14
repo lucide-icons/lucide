@@ -161,6 +161,9 @@ importers:
       '@floating-ui/vue':
         specifier: ^2.0.1
         version: 2.0.1(vue@3.5.44(typescript@6.0.3))
+      '@grid-window/vue':
+        specifier: 0.2.0
+        version: 0.2.0(vue@3.5.44(typescript@6.0.3))
       '@headlessui/vue':
         specifier: ^1.7.23
         version: 1.7.23(vue@3.5.44(typescript@6.0.3))
@@ -3320,6 +3323,14 @@ packages:
     resolution: {integrity: sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==}
     peerDependencies:
       vue: '>=3.3.0'
+
+  '@grid-window/core@0.2.0':
+    resolution: {integrity: sha512-tIvrtIjhwHaMru9c0IvgleUBoDC6iSdyTqX710IX/69Xxsg/Xum+BMADtp/+aZs7xTu3tto5bX47gpBDL2zFpg==}
+
+  '@grid-window/vue@0.2.0':
+    resolution: {integrity: sha512-TNNJJylpTVyQxzSRZS3EqhjQcoMV4fjMxs0c4SybwoNhj56GZ0P3kwpPWTGbxJH6eSRY0bCQ0r5MyVH5kxFwrw==}
+    peerDependencies:
+      vue: '>=3.3'
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -15796,6 +15807,13 @@ snapshots:
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/utils': 0.2.12
+      vue: 3.5.44(typescript@6.0.3)
+
+  '@grid-window/core@0.2.0': {}
+
+  '@grid-window/vue@0.2.0(vue@3.5.44(typescript@6.0.3))':
+    dependencies:
+      '@grid-window/core': 0.2.0
       vue: 3.5.44(typescript@6.0.3)
 
   '@harperfast/extended-iterable@1.0.5':

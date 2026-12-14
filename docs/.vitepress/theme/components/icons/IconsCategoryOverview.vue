@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, defineAsyncComponent, onMounted, nextTick } from 'vue';
-import { VirtualGrid, type VirtualGridExposed } from '../../lib/grid-window/vue.js';
+import { VirtualGrid, sectionLayout, type VirtualGridExposed } from '@grid-window/vue';
 import type { IconEntity, Category } from '../../types';
 import useSearch from '../../composables/useSearch';
 import InputSearch from '../base/InputSearch.vue';
@@ -20,6 +20,8 @@ import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 
 const ICON_SIZE = 56;
 const ICON_GRID_GAP = 8;
+// Icons the grid renders before it has measured itself, so its first frame isn't empty.
+const INITIAL_GRID_ITEMS = 120;
 
 const props = defineProps<{
   icons: IconEntity[];
@@ -164,11 +166,14 @@ async function scrollGridToSection(section: number) {
   requestAnimationFrame(() => {
     const name = gridSections.value[section]?.name;
     const title = overviewEl.value?.querySelector<HTMLElement>(`[data-category="${name}"]`);
-    const bar = overviewEl.value?.querySelector<HTMLElement>('.search-bar');
-    if (!title || !bar) return;
-    window.scrollBy({
-      top: title.getBoundingClientRect().top - bar.getBoundingClientRect().bottom,
-    });
+    if (!title) return;
+    // On narrow screens the search bar stops sticking and can be far above the viewport, so land
+    // below whichever of it and VitePress' local nav still covers the top of the page.
+    const covers = [
+      overviewEl.value?.querySelector<HTMLElement>('.search-bar'),
+      document.querySelector<HTMLElement>('.VPLocalNav'),
+    ].map((el) => el?.getBoundingClientRect().bottom ?? 0);
+    window.scrollBy({ top: title.getBoundingClientRect().top - Math.max(0, ...covers) });
   });
 }
 
@@ -250,7 +255,9 @@ function handleCloseDrawer() {
       class="icons icons-gw"
       :count="gridIcons.length"
       :sections="gridSections"
+      :layout="sectionLayout"
       :overscan="10"
+      :initialItemCount="INITIAL_GRID_ITEMS"
     >
       <template #default="{ index }">
         <div class="icon">
