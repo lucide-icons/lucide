@@ -25,28 +25,29 @@ export type Groups = Record<string, string[]>;
 interface ResolveOptions {
   validateReferences?: boolean;
   groups?: Groups;
+  /** Extendable icons left out of the result, e.g. core icons when resolving lab. */
+  baseMetadata?: Record<string, IconMetadata>;
 }
 
 /**
- * Resolves metadata extends for all icons
- * Recursively resolves extends chains and merges inherited properties
- * Inline `$extends:<icon-name>` markers inside the tags/categories/contributors
- * arrays are expanded in place with the referenced icon's resolved values.
- * Inline `$group:<group-name>` markers inside the tags array are expanded in
- * place with the tags of the matching `groups/<group-name>.json`.
+ * Resolves `$extends:<icon-name>` (tags/categories/contributors) and
+ * `$group:<group-name>` (tags) markers in place, recursively.
  */
 export const resolveMetadataExtends = async (
   allMetadata: Record<string, IconMetadata>,
   options: ResolveOptions = {},
 ): Promise<Record<string, IconMetadata>> => {
-  const { validateReferences = true, groups = {} } = options;
+  const { validateReferences = true, groups = {}, baseMetadata = {} } = options;
   const visited = new Set<string>();
   const resolved: Record<string, IconMetadata> = {};
+
+  // Icons a marker may point to.
+  const lookupMetadata: Record<string, IconMetadata> = { ...baseMetadata, ...allMetadata };
 
   // Validate all extends and group references first if requested
   if (validateReferences) {
     for (const [iconName, metadata] of Object.entries(allMetadata)) {
-      validateExtendsReferences(iconName, metadata, allMetadata);
+      validateExtendsReferences(iconName, metadata, lookupMetadata);
       validateGroupReferences(iconName, metadata, groups);
     }
   }
@@ -55,7 +56,7 @@ export const resolveMetadataExtends = async (
   // are returned from the cache by resolveIconExtends, so every icon still ends
   // up in the resulting map.
   for (const iconName of Object.keys(allMetadata)) {
-    resolved[iconName] = resolveIconExtends(iconName, allMetadata, visited, new Set(), groups);
+    resolved[iconName] = resolveIconExtends(iconName, lookupMetadata, visited, new Set(), groups);
   }
 
   return resolved;
