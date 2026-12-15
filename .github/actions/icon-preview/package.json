@@ -1,0 +1,11 @@
+{
+  "name": "@lucide/icon-preview-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub action that writes a preview of the added or changed icons into the pull request description",
+  "scripts": {
+    "start": "node ./updatePullRequestDescriptionPreview.mts",
+    "debug": "node --env-file .env ./updatePullRequestDescriptionPreview.mts",
+    "test": "node --test ./*.test.mts"
+  }
+}

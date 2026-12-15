@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:columns-3",
+    "anindosarker"
+  ],
+  "use-cases": [
+    "Toggling column borders in a table",
+    "Showing dividers between table columns",
+    "Representing a table border style with column lines only"
+  ],
+  "tags": [
+    "$extends:columns-3",
+    "table",
+    "columns",
+    "borders",
+    "dividers",
+    "separators",
+    "spreadsheet"
+  ],
+  "categories": [
+    "layout",
+    "design",
+    "text"
+  ]
+}

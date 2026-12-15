@@ -7,11 +7,11 @@
   ],
   "use-cases": [],
   "tags": [
-    "text",
+    "$group:text",
     "tab"
   ],
   "categories": [
-    "text",
+    "$extends:list",
     "development"
   ],
   "aliases": [
