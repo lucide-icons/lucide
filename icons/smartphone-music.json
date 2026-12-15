@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "Praveenkanth2805"
+  ],
+  "use-cases": [
+    "Representing music playback on a smartphone",
+    "Indicating mobile music player controls",
+    "Showing music progress and playback navigation on mobile devices"
+  ],
+  "tags": [
+    "smartphone",
+    "phone",
+    "mobile",
+    "music",
+    "audio",
+    "player",
+    "playback",
+    "song",
+    "track",
+    "progress",
+    "media"
+  ],
+  "categories": [
+    "devices",
+    "multimedia"
+  ]
+}
