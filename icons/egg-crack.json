@@ -1,0 +1,41 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "mittalyashu",
+    "Andreto",
+    "ericfennis",
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "farming or poultry app for managing eggs and categorization based on egg quality.",
+    "cooking step – used in recipes or food apps to show when to crack an egg.",
+    "fragile warning – symbol for fragility, often used on packaging.",
+    "hatching or new life – symbolic in biology, baby animals, or games (e.g., creature hatching).",
+    "surprise or reveal element – common in mobile games or UI to show something “cracked open.”"
+  ],
+  "tags": [
+    "bird",
+    "chicken",
+    "nest",
+    "hatch",
+    "shell",
+    "incubate",
+    "soft boiled",
+    "hard",
+    "breakfast",
+    "brunch",
+    "morning",
+    "easter",
+    "life",
+    "chick",
+    "poultry",
+    "oval",
+    "break",
+    "fragile"
+  ],
+  "categories": [
+    "food-beverage",
+    "animals"
+  ]
+}
