@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "Praveenkanth2805"
+  ],
+  "use-cases": [
+    "Representing liked songs in a music player.",
+    "Identifying favorite music playlists and collections."
+  ],
+  "tags": [
+    "heart",
+    "music",
+    "audio",
+    "favorite",
+    "favourite",
+    "liked",
+    "playlist",
+    "song"
+  ],
+  "categories": [
+    "multimedia",
+    "social"
+  ]
+}
