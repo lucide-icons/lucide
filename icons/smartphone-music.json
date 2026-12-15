@@ -19,7 +19,10 @@
     "song",
     "track",
     "progress",
-    "media"
+    "media",
+    "listen",
+    "listening",
+    "playlist"
   ],
   "categories": [
     "devices",
