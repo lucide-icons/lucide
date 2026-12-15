@@ -9,9 +9,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="18" height="20" x="3" y="2" rx="2" />
-  <path d="M8 10h.01" />
-  <path d="M12 2v15" />
-  <path d="M16 10h.01" />
-  <path d="M3 17h18" />
+  <path d="M11 2c1.5 1.5 1 4 1 6 0-1-2-3-4-3" />
+  <path d="M12 8c0-1 2-3 4-3" />
+  <path d="M15.923 12 5 22 9 9h6l4 13L8.077 12" />
+  <path d="M4 22h16" />
 </svg>
