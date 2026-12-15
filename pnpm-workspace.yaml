@@ -44,7 +44,9 @@ catalog:
   '@angular/platform-server': ^22.3.3
   '@angular/router': ^22.3.3
   '@astrojs/check': ^0.9.12
+  '@astrojs/runtime': ^0.1.4
   '@astrojs/ts-plugin': ^1.11.0
+  '@astrojs/vite-plugin-astro': ^0.1.6
   '@babel/core': ^8.1.2
   '@babel/preset-env': ^8.0.7
   '@babel/preset-typescript': ^8.0.7

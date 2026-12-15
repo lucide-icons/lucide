@@ -2,7 +2,7 @@
   "name": "@lucide/astro",
   "version": "0.470.0",
   "author": "Moustapha Kebe",
-  "description": "A Lucide icon library package for Astro applications.",
+  "description": "A Lucide icon library package for Astro components, including Vite projects that use the Astro plugin.",
   "license": "ISC",
   "homepage": "https://lucide.dev",
   "bugs": "https://github.com/lucide-icons/lucide/issues",
@@ -46,15 +46,15 @@
     "copy:utils": "cpy ../../packages/shared/src/build/{buildLucideIconNode.ts,defaultAttributes.ts,types.ts} ../../packages/shared/src/utils/{hasA11yProp.ts,toKebabCase.ts,mergeClasses.ts} ./src/utils/",
     "test": "pnpm copy:utils && pnpm build:icons && vitest run",
     "test:watch": "pnpm build:icons && vitest run --watch",
-    "typecheck": "pnpm copy:utils && pnpm build:icons && astro check"
+    "typecheck": "pnpm copy:utils && pnpm build:icons && tsc --noEmit"
   },
   "devDependencies": {
-    "@astrojs/check": "catalog:",
+    "@astrojs/runtime": "catalog:",
     "@astrojs/ts-plugin": "catalog:",
+    "@astrojs/vite-plugin-astro": "catalog:",
     "@lucide/build-icons": "workspace:*",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",
-    "astro": "catalog:",
     "jest-serializer-html": "catalog:",
     "linkedom": "catalog:",
     "prettier": "catalog:",
@@ -63,6 +63,12 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "astro": "^4 || ^5 || ^6 || ^7"
+    "@astrojs/runtime": "^0.1.4",
+    "astro": ">=7.4.9"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    }
   }
 }

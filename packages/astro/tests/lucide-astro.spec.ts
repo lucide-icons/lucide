@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Pen, Edit2, Grid, Droplet, Smile, Rocket, type LucideIconData } from '../src/lucide-astro';
 import defaultAttributes from '../src/utils/defaultAttributes';
-import { createAstroHTMLString, render } from './utils';
+import { render } from './utils';
 import createLucideIcon from '../src/createLucideIcon.ts';
 
 describe('Using lucide icon components', () => {
@@ -119,7 +119,7 @@ describe('Using lucide icon components', () => {
   it('should pass children to the icon slot', async () => {
     const { getByText, container } = await render(Smile, {
       slots: {
-        default: createAstroHTMLString('<p>Hello World</p>'),
+        default: '<p>Hello World</p>',
       },
     });
 
