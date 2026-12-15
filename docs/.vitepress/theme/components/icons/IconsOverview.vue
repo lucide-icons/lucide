@@ -140,10 +140,21 @@ const searchResults = useSearch(searchQueryDebounced, mappedIcons, [
   { name: 'categories', weight: 1 },
 ]);
 
+const matchingIconNodes = computed(() => new Set(searchResults.value.map((icon) => icon.iconNode)));
+const filteredSketchMatches = computed(() => {
+  if (!searchQueryDebounced.value) return sketchMatches.value;
+
+  return sketchMatches.value.filter((icon) => matchingIconNodes.value.has(icon.iconNode));
+});
+
+const inputPlaceholder = computed(() => {
+  if (hasSketch.value) return isNarrowScreen.value ? 'Filter matches…' : 'Filter sketch matches…';
+
+  return isNarrowScreen.value ? 'Search icons…' : `Search ${props.icons.length} icons…`;
+});
+
 const searchPlaceholder = useSearchPlaceholder(searchQuery, searchResults);
-const isSearchMetadataLoading = computed(
-  () => searchQuery.value.length > 0 && !isFetchingTags && !isFetchingCategories,
-);
+const isSearchMetadataLoading = computed(() => isFetchingTags.value || isFetchingCategories.value);
 
 const chunkedIcons = computed(() => {
   return chunkArray(searchResults.value, columnSize.value);
@@ -171,6 +182,11 @@ onUnmounted(() => {
 
 function setActiveIconName(name: string) {
   activeIconName.value = name;
+}
+
+function clearTextSearch() {
+  searchQuery.value = '';
+  searchInput.value?.focus();
 }
 
 function closeSketchSearch() {
@@ -209,14 +225,12 @@ function loadSearchMetadata() {
 
 watch(hasSketch, (active) => {
   if (active) {
-    searchQuery.value = '';
     scrollTo(0);
   }
 });
 
 watch(searchQuery, (searchString) => {
   if (searchString !== '') {
-    closeSketchSearch();
     loadSearchMetadata();
   }
 });
@@ -326,7 +340,7 @@ function handleArrowKeys(event: KeyboardEvent) {
     <StickyBar>
       <div class="overview-search-input">
         <InputSearch
-          :placeholder="isNarrowScreen ? 'Search icons…' : `Search ${icons.length} icons…`"
+          :placeholder="inputPlaceholder"
           v-model="searchQuery"
           ref="searchInput"
           :shortcut="kbdSearchShortcut"
@@ -423,19 +437,33 @@ function handleArrowKeys(event: KeyboardEvent) {
         aria-label="Sketch matches"
       >
         <IconGrid
-          :icons="sketchMatches"
+          v-if="filteredSketchMatches.length"
+          :icons="filteredSketchMatches"
           :activeIcon="activeIconName"
           overlayMode
           @setActiveIcon="setActiveIconName"
         />
+        <p
+          v-else-if="!isSearchMetadataLoading"
+          class="no-sketch-matches"
+          role="status"
+        >
+          No sketch matches for “{{ searchQueryDebounced }}”.
+          <button
+            type="button"
+            @click="clearTextSearch"
+          >
+            Clear text
+          </button>
+        </p>
       </div>
     </div>
-    <template v-if="!showInlineSketch && !sketchMatches.length">
+    <template v-if="!sketchMatches.length && (!showInlineSketch || searchQueryDebounced)">
       <NoResults
         v-if="searchPlaceholder.isNoResults && !isSearchMetadataLoading"
         :searchQuery="searchPlaceholder.query"
         :isBrandSearch="searchPlaceholder.isBrand"
-        @clear="searchQuery = ''"
+        @clear="clearTextSearch"
       />
       <IconGrid
         v-else-if="list.length === 0"
@@ -515,6 +543,18 @@ function handleArrowKeys(event: KeyboardEvent) {
   display: grid;
   align-items: start;
   gap: 16px;
+  margin-bottom: 16px;
+}
+
+.no-sketch-matches {
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--vp-c-text-2);
+}
+
+.no-sketch-matches button {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
 }
 
 @media (hover: none) {
