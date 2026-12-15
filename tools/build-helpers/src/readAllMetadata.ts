@@ -32,12 +32,12 @@ export const readRawMetadata = async (directory: string): Promise<Record<string,
  *
  * @param {string} directory
  * @param {object} [options]
- * @returns {object} A map of icon or category metadata
+ * @returns {object} A map of icon or category metadata, typed as `T` (icon metadata by default)
  */
-export const readAllMetadata = async (
+export const readAllMetadata = async <T = IconMetadata>(
   directory: string,
   { baseDirectory }: ReadAllMetadataOptions = {},
-): Promise<Record<string, IconMetadata>> => {
+): Promise<Record<string, T>> => {
   const metadataMap = await readRawMetadata(directory);
   const baseMetadata = baseDirectory ? await readRawMetadata(baseDirectory) : {};
 
@@ -45,7 +45,10 @@ export const readAllMetadata = async (
   const groups = await readGroups();
 
   try {
-    return await resolveMetadataExtends(metadataMap, { groups, baseMetadata });
+    return (await resolveMetadataExtends(metadataMap, { groups, baseMetadata })) as Record<
+      string,
+      T
+    >;
   } catch (error) {
     throw new Error(
       `Failed to resolve metadata extends: ${error instanceof Error ? error.message : String(error)}`,
