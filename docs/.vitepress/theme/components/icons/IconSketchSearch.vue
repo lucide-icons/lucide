@@ -3,12 +3,14 @@ import { useThrottleFn } from '@vueuse/core';
 import Icon from '@lucide/vue/src/Icon';
 import { computed, onMounted, onUnmounted, ref, shallowRef, toRaw, triggerRef, watch } from 'vue';
 import { trash, undo2 } from '../../../data/iconNodes';
+import { useSketchSearch } from '../../composables/useSketchSearch';
 import type { IconEntity, SketchPoint, SketchSearchRequest, SketchSearchResult } from '../../types';
 import Button from '../base/Button.vue';
 
 const props = defineProps<{ icons: IconEntity[] }>();
 const emit = defineEmits<{ matches: [IconEntity[]] }>();
 
+const { isDesktop } = useSketchSearch();
 const canvas = ref<SVGSVGElement>();
 const strokes = shallowRef<SketchPoint[][]>([]);
 const failed = ref(false);
@@ -64,7 +66,10 @@ onMounted(() => {
   };
 
   indexIcons();
-  canvas.value?.focus();
+
+  if (!isDesktop.value) {
+    canvas.value?.focus();
+  }
 });
 
 onUnmounted(() => {
@@ -123,6 +128,8 @@ function clearSketch() {
   strokes.value = [];
   search();
 }
+
+defineExpose({ paths, clearSketch });
 </script>
 
 <template>
@@ -211,6 +218,12 @@ function clearSketch() {
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   background-color: var(--vp-c-bg-alt);
+}
+
+@media (min-width: 60rem) {
+  .sketch-search {
+    background-color: var(--vp-c-bg);
+  }
 }
 
 .sketch-toolbar,

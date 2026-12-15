@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { ref, shallowRef, computed, defineAsyncComponent, onMounted, watch } from 'vue';
+import {
+  ref,
+  shallowRef,
+  computed,
+  defineAsyncComponent,
+  onMounted,
+  onUnmounted,
+  watch,
+} from 'vue';
 import type { IconEntity } from '../../types';
 import { useElementSize, useEventListener, useMediaQuery, useVirtualList } from '@vueuse/core';
 import { useRoute } from 'vitepress';
@@ -7,6 +15,7 @@ import IconGrid from './IconGrid.vue';
 import Select from '../base/Select.vue';
 import InputSearch from '../base/InputSearch.vue';
 import useSearch from '../../composables/useSearch';
+import { useSketchSearch } from '../../composables/useSketchSearch';
 import useSearchInput from '../../composables/useSearchInput';
 import useSearchShortcut from '../../utils/useSearchShortcut';
 import StickyBar from './StickyBar.vue';
@@ -16,7 +25,7 @@ import chunkArray from '../../utils/chunkArray';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 import Icon from '@lucide/vue/src/Icon';
-import { listSortDescending, pencilLine } from '~/.vitepress/data/iconNodes';
+import { listSortDescending, pencilLine, x } from '~/.vitepress/data/iconNodes';
 import { track, trackDebounced } from '../../utils/openpanel';
 import { setLibraryParams } from '../../composables/useExternalLibs';
 
@@ -54,9 +63,13 @@ const activeIconName = ref(null);
 const selectedSort = ref(SORTING[0]);
 const isNarrowScreen = useMediaQuery('(max-width: 26rem)');
 const sketchButton = ref<HTMLButtonElement>();
-const isSketchSearchOpen = ref(false);
+const { isDesktop, isDrawing } = useSketchSearch();
 const sketchMatches = shallowRef<IconEntity[]>([]);
 const IconSketchSearch = defineAsyncComponent(() => import('./IconSketchSearch.vue'));
+
+const sketch = ref<InstanceType<typeof IconSketchSearch>>();
+const hasSketch = computed(() => !!sketch.value?.paths.length);
+const showInlineSketch = computed(() => !isDesktop.value && (isDrawing.value || hasSketch.value));
 
 const { execute: fetchTags, data: tags, isFetching: isFetchingTags } = useFetchTags();
 const {
@@ -152,28 +165,37 @@ onMounted(() => {
   }
 });
 
+onUnmounted(() => {
+  isDrawing.value = false;
+});
+
 function setActiveIconName(name: string) {
   activeIconName.value = name;
 }
 
 function closeSketchSearch() {
-  isSketchSearchOpen.value = false;
-  sketchMatches.value = [];
+  isDrawing.value = false;
+  sketch.value?.clearSketch();
 }
 
 function toggleSketchSearch() {
-  if (isSketchSearchOpen.value) {
+  if (showInlineSketch.value) {
     closeSketchSearch();
     return;
   }
 
-  isSketchSearchOpen.value = true;
+  isDrawing.value = true;
   scrollTo(0);
 }
 
 function dismissSketchSearch() {
   closeSketchSearch();
-  sketchButton.value?.focus();
+
+  if (isDesktop.value) {
+    searchInput.value?.focus();
+  } else {
+    sketchButton.value?.focus();
+  }
 }
 
 function loadSearchMetadata() {
@@ -185,10 +207,16 @@ function loadSearchMetadata() {
   }
 }
 
-watch(searchQuery, (searchString) => {
-  closeSketchSearch();
+watch(hasSketch, (active) => {
+  if (active) {
+    searchQuery.value = '';
+    scrollTo(0);
+  }
+});
 
+watch(searchQuery, (searchString) => {
   if (searchString !== '') {
+    closeSketchSearch();
     loadSearchMetadata();
   }
 });
@@ -242,7 +270,7 @@ function handleCloseDrawer() {
 }
 
 const navigationColumns = computed(() =>
-  isSketchSearchOpen.value
+  sketchMatches.value.length
     ? Math.max(
         1,
         Math.floor((sketchResultsWidth.value + ICON_GRID_GAP) / (ICON_SIZE + ICON_GRID_GAP)),
@@ -304,14 +332,46 @@ function handleArrowKeys(event: KeyboardEvent) {
           :shortcut="kbdSearchShortcut"
           @focus="loadSearchMetadata"
         />
+        <button
+          v-if="isDesktop && hasSketch"
+          type="button"
+          class="sketch-preview"
+          aria-label="Clear sketch search"
+          title="Clear sketch search"
+          @click="dismissSketchSearch"
+        >
+          <svg
+            viewBox="0 0 240 240"
+            width="24"
+            height="24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              v-for="(path, index) in sketch?.paths"
+              :key="index"
+              :d="path"
+            />
+          </svg>
+          <Icon
+            :iconNode="x"
+            name="x"
+            :size="14"
+            aria-hidden="true"
+          />
+        </button>
       </div>
 
       <button
         ref="sketchButton"
         type="button"
         class="sketch-button"
-        :aria-expanded="isSketchSearchOpen"
-        :aria-controls="isSketchSearchOpen ? 'icon-sketch-search' : undefined"
+        :aria-expanded="showInlineSketch"
+        :aria-controls="showInlineSketch ? 'icon-sketch-search' : undefined"
         aria-label="Draw to search"
         title="Draw to search"
         @click="toggleSketchSearch"
@@ -325,7 +385,7 @@ function handleArrowKeys(event: KeyboardEvent) {
       </button>
 
       <Select
-        v-if="!isSketchSearchOpen"
+        v-if="!showInlineSketch && !hasSketch"
         id="sort-select"
         :items="SORTING"
         v-model="selectedSort"
@@ -341,15 +401,21 @@ function handleArrowKeys(event: KeyboardEvent) {
       </Select>
     </StickyBar>
     <div
-      v-if="isSketchSearchOpen"
-      class="sketch-layout"
-      id="icon-sketch-search"
+      v-if="isDrawing || hasSketch"
+      :class="{ 'sketch-layout': showInlineSketch }"
     >
-      <IconSketchSearch
-        :icons="icons"
-        @matches="sketchMatches = $event"
-        @keydown.esc.stop="dismissSketchSearch"
-      />
+      <Teleport
+        to="#sidebar-sketch"
+        :disabled="!isDesktop"
+      >
+        <IconSketchSearch
+          id="icon-sketch-search"
+          ref="sketch"
+          :icons="icons"
+          @matches="sketchMatches = $event"
+          @keydown.esc.stop="dismissSketchSearch"
+        />
+      </Teleport>
       <div
         v-if="sketchMatches.length"
         ref="sketchResultsEl"
@@ -364,33 +430,35 @@ function handleArrowKeys(event: KeyboardEvent) {
         />
       </div>
     </div>
-    <NoResults
-      v-else-if="searchPlaceholder.isNoResults && !isSearchMetadataLoading"
-      :searchQuery="searchPlaceholder.query"
-      :isBrandSearch="searchPlaceholder.isBrand"
-      @clear="searchQuery = ''"
-    />
-    <IconGrid
-      v-else-if="list.length === 0"
-      overlayMode
-      :icons="searchResults.slice(0, initialGridItems)"
-      :activeIcon="activeIconName"
-      @setActiveIcon="setActiveIconName"
-    />
-    <div
-      v-bind="wrapperProps"
-      class="icon"
-      v-else
-    >
+    <template v-if="!showInlineSketch && !sketchMatches.length">
+      <NoResults
+        v-if="searchPlaceholder.isNoResults && !isSearchMetadataLoading"
+        :searchQuery="searchPlaceholder.query"
+        :isBrandSearch="searchPlaceholder.isBrand"
+        @clear="searchQuery = ''"
+      />
       <IconGrid
-        v-for="{ index, data: icons } in list"
-        :key="index"
+        v-else-if="list.length === 0"
         overlayMode
-        :icons="icons"
+        :icons="searchResults.slice(0, initialGridItems)"
         :activeIcon="activeIconName"
         @setActiveIcon="setActiveIconName"
       />
-    </div>
+      <div
+        v-bind="wrapperProps"
+        class="icon"
+        v-else
+      >
+        <IconGrid
+          v-for="{ index, data: icons } in list"
+          :key="index"
+          overlayMode
+          :icons="icons"
+          :activeIcon="activeIconName"
+          @setActiveIcon="setActiveIconName"
+        />
+      </div>
+    </template>
   </div>
 
   <IconDetailOverlay
@@ -416,8 +484,31 @@ function handleArrowKeys(event: KeyboardEvent) {
 }
 
 .overview-search-input {
+  position: relative;
   flex: 1;
   min-width: 0;
+}
+
+.sketch-preview {
+  position: absolute;
+  top: 8px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+}
+
+.sketch-preview:hover,
+.sketch-preview:focus-visible {
+  border-color: var(--vp-c-brand);
+}
+
+.overview-search-input:has(.sketch-preview) .input {
+  padding-left: 118px;
 }
 
 .sketch-layout {

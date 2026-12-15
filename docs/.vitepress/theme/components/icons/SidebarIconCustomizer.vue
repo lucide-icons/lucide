@@ -35,7 +35,7 @@ function onReset() {
     :class="{ customized: showCustomized }"
   >
     <div class="card-header">
-      <h2 class="card-title">Customizer</h2>
+      <h2 class="card-title"><slot>Customizer</slot></h2>
       <ResetButton
         :disabled="!showCustomized"
         @click="onReset"

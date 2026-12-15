@@ -86,6 +86,10 @@
 }
 
 @media (min-width: 60rem) {
+  .search-bar :deep(.sketch-button) {
+    display: none;
+  }
+
   .search-bar {
     padding-top: 32px;
     margin-top: calc((var(--vp-layout-top-height, 0px) + 33px) * -1);
