@@ -5,7 +5,8 @@
   ],
   "use-cases": [
     "Representing liked songs in a music player.",
-    "Identifying favorite music playlists and collections."
+    "Identifying favorite music playlists and collections.",
+    "Expressing an emotional connection to music in listening apps"
   ],
   "tags": [
     "heart",
@@ -15,7 +16,10 @@
     "favourite",
     "liked",
     "playlist",
-    "song"
+    "song",
+    "emotion",
+    "affection",
+    "passion"
   ],
   "categories": [
     "multimedia",
