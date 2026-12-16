@@ -1,0 +1,25 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ithril-dev"
+  ],
+  "use-cases": [
+    "Representing an ironing service in a laundry or dry-cleaning app",
+    "Marking garments that are waiting to be ironed or being ironed",
+    "Showing the ironing step of a laundry order"
+  ],
+  "tags": [
+    "ironing",
+    "flat iron",
+    "vintage",
+    "antique",
+    "laundry",
+    "clothes",
+    "press",
+    "wrinkles"
+  ],
+  "categories": [
+    "home",
+    "tools"
+  ]
+}
