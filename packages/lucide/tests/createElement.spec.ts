@@ -28,7 +28,8 @@ describe('createElement', () => {
   });
 
   it('should skip undefined and null attributes', () => {
-    const HomeSVG = createElement(House, { class: undefined, 'aria-label': null });
+    // JavaScript callers can pass null even though SVGProps excludes it.
+    const HomeSVG = createElement(House, { class: undefined, 'aria-label': null as never });
 
     expect(HomeSVG.hasAttribute('class')).toBe(false);
     expect(HomeSVG.hasAttribute('aria-label')).toBe(false);
