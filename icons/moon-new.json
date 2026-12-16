@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing the new moon phase in weather, astronomy or calendar apps",
+    "Indicating a moonless night in stargazing or fishing forecasts",
+    "Marking the start of a lunar month in calendars"
+  ],
+  "tags": [
+    "$extends:moon",
+    "lunar",
+    "phase",
+    "lunar cycle",
+    "astronomy",
+    "celestial",
+    "calendar",
+    "dark moon",
+    "moonless",
+    "month"
+  ],
+  "categories": [
+    "weather",
+    "science",
+    "time"
+  ]
+}

@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.835 10.283a9 9 0 0 1 0 3.434" />
+  <path d="M19.461 17.033a9 9 0 0 1-2.428 2.428" />
+  <path d="M13.717 20.835a9 9 0 0 1-3.434 0" />
+  <path d="M6.967 19.461a9 9 0 0 1-2.428-2.428" />
+  <path d="M3.165 13.717a9 9 0 0 1 0-3.434" />
+  <path d="M4.539 6.967a9 9 0 0 1 2.428-2.428" />
+  <path d="M10.283 3.165a9 9 0 0 1 3.434 0" />
+  <path d="M17.033 4.539a9 9 0 0 1 2.428 2.428" />
+  <circle cx="9.5" cy="10.5" r="2" />
+  <path d="M15 15h.01" />
+</svg>

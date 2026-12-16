@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing the full moon phase in weather, astronomy or calendar apps",
+    "Marking full moon dates in calendars",
+    "Indicating a bright night in stargazing or fishing forecasts"
+  ],
+  "tags": [
+    "$extends:moon",
+    "lunar",
+    "phase",
+    "lunar cycle",
+    "astronomy",
+    "celestial",
+    "calendar",
+    "craters",
+    "moonlight",
+    "bright"
+  ],
+  "categories": [
+    "weather",
+    "science",
+    "time"
+  ]
+}
