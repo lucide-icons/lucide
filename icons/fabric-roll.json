@@ -1,7 +1,8 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "ScarletBytesDev"
+    "ScarletBytesDev",
+    "karsa-mistmere"
   ],
   "use-cases": [
     "Representing bolts of cloth or textile material in shopping catalogs",

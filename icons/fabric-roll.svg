@@ -9,6 +9,7 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M3 5v14c0 1.1 2.07 2 4 2s4-.9 4-2 1.96-2 5-2 5 .9 5 2V5c0-1.1-1.96-2-5-2s-5 .9-5 2v9" />
-  <ellipse cx="7" cy="5" rx="4" ry="2" />
+  <path d="M20 12c-2.2 0-4 2.2-4 5v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2c0-2.8 1.8-5 4-5z" />
+  <path d="M20 4H6a2 4 0 0 0 0 8" />
+  <ellipse cx="20" cy="8" rx="2" ry="4" />
 </svg>
