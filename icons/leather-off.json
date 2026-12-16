@@ -12,7 +12,14 @@
   ],
   "tags": [
     "$extends:leather",
-    "$group:off"
+    "$group:off",
+    "animal-free",
+    "cruelty-free",
+    "vegan",
+    "vegan leather",
+    "faux leather",
+    "synthetic leather",
+    "imitation leather"
   ],
   "categories": [
     "$extends:leather"
