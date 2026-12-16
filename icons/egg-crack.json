@@ -8,25 +8,14 @@
     "rrod497"
   ],
   "use-cases": [
-    "farming or poultry app for managing eggs and categorization based on egg quality.",
-    "cooking step – used in recipes or food apps to show when to crack an egg.",
-    "fragile warning – symbol for fragility, often used on packaging.",
-    "hatching or new life – symbolic in biology, baby animals, or games (e.g., creature hatching).",
-    "surprise or reveal element – common in mobile games or UI to show something “cracked open.”"
+    "Grading or sorting damaged eggs in poultry farm management apps",
+    "Showing the egg-cracking step in recipe and cooking apps",
+    "Marking a shipment as fragile in packaging or logistics tools",
+    "Indicating a creature or pet hatching in games",
+    "Revealing a surprise or mystery reward in mobile games"
   ],
   "tags": [
-    "bird",
-    "chicken",
-    "nest",
-    "hatch",
-    "shell",
-    "incubate",
-    "soft boiled",
-    "hard",
-    "breakfast",
-    "brunch",
-    "morning",
-    "easter",
+    "$extends:egg",
     "life",
     "chick",
     "poultry",
@@ -34,7 +23,14 @@
     "break",
     "fragile",
     "damaged",
-    "broken"
+    "broken",
+    "cooking",
+    "recipe",
+    "baking",
+    "farm",
+    "surprise",
+    "reveal",
+    "reward"
   ],
   "categories": [
     "food-beverage",
