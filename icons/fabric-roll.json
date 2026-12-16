@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ScarletBytesDev"
+  ],
+  "use-cases": [
+    "Representing bolts of cloth or textile material in shopping catalogs",
+    "Selecting textile material for upholstery in furniture design tools",
+    "Indicating yardage available for sewing and tailoring projects"
+  ],
+  "tags": [
+    "textile",
+    "textiles",
+    "cloth",
+    "bolt",
+    "yardage",
+    "material",
+    "sewing",
+    "tailoring",
+    "upholstery",
+    "drapery"
+  ],
+  "categories": [
+    "design",
+    "shopping"
+  ]
+}
