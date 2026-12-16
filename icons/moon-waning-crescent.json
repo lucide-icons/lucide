@@ -2,6 +2,8 @@
   "$schema": "../icon.schema.json",
   "contributors": [
     "$extends:moon",
+    "danielbayley",
+    "jguddas",
     "ryck"
   ],
   "use-cases": [

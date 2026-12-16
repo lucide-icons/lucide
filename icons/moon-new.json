@@ -1,6 +1,9 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:moon",
+    "danielbayley",
+    "jguddas",
     "ryck"
   ],
   "use-cases": [
@@ -18,7 +21,8 @@
     "calendar",
     "dark moon",
     "moonless",
-    "month"
+    "month",
+    "dark sky"
   ],
   "categories": [
     "weather",

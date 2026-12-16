@@ -1,6 +1,9 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:moon",
+    "danielbayley",
+    "jguddas",
     "ryck"
   ],
   "use-cases": [
@@ -16,7 +19,8 @@
     "calendar",
     "half moon",
     "growing",
-    "increasing"
+    "increasing",
+    "waxing"
   ],
   "categories": [
     "weather",

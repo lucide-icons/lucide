@@ -1,6 +1,9 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:moon",
+    "danielbayley",
+    "jguddas",
     "ryck"
   ],
   "use-cases": [
@@ -17,7 +20,8 @@
     "third quarter",
     "half moon",
     "shrinking",
-    "decreasing"
+    "decreasing",
+    "waning"
   ],
   "categories": [
     "weather",
