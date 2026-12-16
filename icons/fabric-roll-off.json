@@ -10,7 +10,9 @@
   ],
   "tags": [
     "$extends:fabric-roll",
-    "$group:off"
+    "$group:off",
+    "non-textile",
+    "fiber-free"
   ],
   "categories": [
     "$extends:fabric-roll"

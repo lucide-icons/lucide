@@ -6,7 +6,8 @@
   "use-cases": [
     "Representing bolts of cloth or textile material in shopping catalogs",
     "Selecting textile material for upholstery in furniture design tools",
-    "Indicating yardage available for sewing and tailoring projects"
+    "Indicating yardage available for sewing and tailoring projects",
+    "Tracking textile stock in inventory management tools"
   ],
   "tags": [
     "textile",
@@ -18,7 +19,10 @@
     "sewing",
     "tailoring",
     "upholstery",
-    "drapery"
+    "drapery",
+    "inventory",
+    "stock",
+    "supply"
   ],
   "categories": [
     "design",
