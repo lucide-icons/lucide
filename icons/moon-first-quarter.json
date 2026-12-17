@@ -1,0 +1,30 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:moon",
+    "danielbayley",
+    "jguddas",
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing the first quarter moon phase in weather, astronomy or calendar apps"
+  ],
+  "tags": [
+    "$extends:moon",
+    "lunar",
+    "phase",
+    "lunar cycle",
+    "astronomy",
+    "celestial",
+    "calendar",
+    "half moon",
+    "growing",
+    "increasing",
+    "waxing"
+  ],
+  "categories": [
+    "weather",
+    "science",
+    "time"
+  ]
+}
