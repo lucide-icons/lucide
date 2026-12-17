@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere",
+    "jguddas",
+    "ryck"
+  ],
+  "use-cases": [
+    "Showing a temperature reading at the top of a range",
+    "Indicating sensor or room temperature levels on dashboards",
+    "Indicating heating or thermostat levels in smart home controls",
+    "Visualizing temperature bands in weather or climate widgets"
+  ],
+  "tags": [
+    "$extends:thermometer",
+    "level",
+    "scale",
+    "hot",
+    "maximum",
+    "thermostat",
+    "heating",
+    "climate"
+  ],
+  "categories": [
+    "$extends:thermometer"
+  ]
+}
