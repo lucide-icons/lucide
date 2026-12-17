@@ -1,8 +1,30 @@
-import type { HTMLAttributes } from 'astro/types';
 import type {
   LucideIconData as SharedLucideIconData,
   LucideIconNode as SharedLucideIconNode,
 } from './utils/types';
+
+/**
+ * SVG attributes Lucide writes onto the root `<svg>`, plus any other attribute a caller passes
+ * through. `@astrojs/runtime` does not ship Astro's JSX attribute map.
+ */
+export interface SVGAttributes {
+  [key: string]: unknown;
+  xmlns?: string;
+  width?: number | string;
+  height?: number | string;
+  viewBox?: string;
+  fill?: string;
+  stroke?: string;
+  'stroke-width'?: number | string;
+  'stroke-linecap'?: string;
+  'stroke-linejoin'?: string;
+  class?: string;
+  role?: string;
+  style?: string;
+  'aria-hidden'?: boolean | 'true' | 'false';
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+}
 
 // Type that the Astro language server needs to infer component props in Astro files
 export type AstroComponent = (_props: LucideProps) => unknown;
@@ -31,8 +53,6 @@ export type IconProps = LucideProps &
         iconNode: LucideIconNode[];
       }
   );
-
-export type SVGAttributes = HTMLAttributes<'svg'>;
 
 export type LucideIconNode = SharedLucideIconNode<SVGElements, SVGAttributes>;
 
