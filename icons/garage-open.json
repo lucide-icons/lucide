@@ -1,0 +1,15 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "guibi-dev"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:garage",
+    "$group:direction-up",
+    "open"
+  ],
+  "categories": [
+    "$extends:garage"
+  ]
+}
