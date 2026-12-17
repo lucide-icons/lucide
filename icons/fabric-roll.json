@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ScarletBytesDev",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Representing bolts of cloth or textile material in shopping catalogs",
+    "Selecting textile material for upholstery in furniture design tools",
+    "Indicating yardage available for sewing and tailoring projects",
+    "Tracking textile stock in inventory management tools"
+  ],
+  "tags": [
+    "textile",
+    "textiles",
+    "cloth",
+    "bolt",
+    "yardage",
+    "material",
+    "sewing",
+    "tailoring",
+    "upholstery",
+    "drapery",
+    "inventory",
+    "stock",
+    "supply"
+  ],
+  "categories": [
+    "design",
+    "shopping"
+  ]
+}
