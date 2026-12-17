@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Indicating an inactive or offline status dot in a user list or presence indicator",
+    "Turning off notification badges or unread pips in app settings",
+    "Disabling or muting breakpoints in a code editor or debugger",
+    "Labeling diameter measurements in CAD, engineering or math notation"
+  ],
+  "tags": [
+    "$extends:circle-small",
+    "$group:off",
+    "dot",
+    "point",
+    "node",
+    "breakpoint",
+    "toggle",
+    "mute",
+    "diameter"
+  ],
+  "categories": [
+    "shapes",
+    "development"
+  ]
+}

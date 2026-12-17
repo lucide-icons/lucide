@@ -1,8 +1,9 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "AnnaSasDev"
+    "ScarletBytesDev"
   ],
+  "use-cases": [],
   "tags": [
     "electricity",
     "energy",
