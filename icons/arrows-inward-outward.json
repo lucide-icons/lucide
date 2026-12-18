@@ -5,9 +5,9 @@
     "Carl-Lambert"
   ],
   "use-cases": [
-    "Representing a network router in infrastructure diagrams",
+    "Representing a network router or gateway in infrastructure diagrams and cloud consoles",
     "Showing incoming traffic redirected to other destinations",
-    "Indicating a routing or switching component in a cloud console"
+    "Indicating a routing or switching component in a network topology"
   ],
   "tags": [
     "router",
@@ -17,9 +17,11 @@
     "gateway",
     "inbound",
     "outbound",
-    "arrows",
     "redirect",
-    "forwarding"
+    "forwarding",
+    "junction",
+    "fold",
+    "unfold"
   ],
   "categories": [
     "arrows",
