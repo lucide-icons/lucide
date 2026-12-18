@@ -78,7 +78,7 @@ export default App;
     {
       language: 'tsx',
       title: 'Solid',
-      code: `import { $PascalCase } from 'lucide-solid';
+      code: `import $PascalCase from 'lucide-solid/icons/$Name';
 
 const App = () => {
   return (
