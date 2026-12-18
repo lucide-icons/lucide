@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "mrgwd"
+  ],
+  "use-cases": [
+    "Setting how many grid rows an element occupies",
+    "Adjusting vertical cell spanning in a layout inspector"
+  ],
+  "tags": [
+    "grid",
+    "extend",
+    "merge",
+    "cells",
+    "tracks",
+    "height",
+    "vertical",
+    "css",
+    "layout",
+    "table"
+  ],
+  "categories": [
+    "layout",
+    "design"
+  ]
+}
