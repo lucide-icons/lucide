@@ -1,0 +1,42 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "smncd",
+    "karsa-mistmere",
+    "jguddas"
+  ],
+  "use-cases": [
+    "Indicating a connected USB flash drive or removable storage device",
+    "Exporting or saving files to external storage",
+    "Creating a bootable installer or recovery drive",
+    "Representing portable data transfer between computers"
+  ],
+  "tags": [
+    "$extends:usb",
+    "drive",
+    "port",
+    "device",
+    "technology",
+    "data",
+    "transfer",
+    "connectivity",
+    "hardware",
+    "usb drive",
+    "flash drive",
+    "storage",
+    "memory",
+    "thumb drive",
+    "pen drive",
+    "removable",
+    "external",
+    "portable",
+    "backup",
+    "export",
+    "bootable"
+  ],
+  "categories": [
+    "multimedia",
+    "devices",
+    "connectivity"
+  ]
+}
