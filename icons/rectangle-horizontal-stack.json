@@ -1,0 +1,33 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HACENE-IHAB",
+    "colebemis",
+    "Reund0",
+    "danielbayley",
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Stacking cards or panels in dashboard layouts",
+    "Showing a carousel or slide deck in presentations",
+    "Representing multiple stacked windows in a desktop interface",
+    "Indicating layered content or overlapping sections",
+    "Showing a stack of banners or widgets in a layout editor"
+  ],
+  "tags": [
+    "$extends:rectangle-horizontal",
+    "stack",
+    "stacked",
+    "layers",
+    "pile",
+    "multiple",
+    "cards",
+    "panels",
+    "carousel",
+    "deck"
+  ],
+  "categories": [
+    "$extends:rectangle-horizontal"
+  ]
+}
