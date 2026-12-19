@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HACENE-IHAB",
+    "colebemis",
+    "csandman",
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Creating or extracting archives in file managers",
+    "Marking folders that are compressed for storage or sharing",
+    "Backing up directories into a compressed archive",
+    "Indicating downloadable zipped folders in cloud storage"
+  ],
+  "tags": [
+    "$extends:folder",
+    "zipper",
+    "archive",
+    "compress",
+    "compressed",
+    "package"
+  ],
+  "categories": [
+    "$extends:folder"
+  ]
+}
