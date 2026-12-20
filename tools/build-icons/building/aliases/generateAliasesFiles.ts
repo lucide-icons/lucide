@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import { toPascalCase, resetFile, appendFile } from '@lucide/helpers';
+import { toPascalCase, writeFile } from '@lucide/helpers';
 import deprecationReasonTemplate from '../../utils/deprecationReasonTemplate.ts';
 import getExportString from './getExportString.ts';
 import type { IconMetadata } from '../../types.ts';
@@ -46,16 +46,8 @@ export default async function generateAliasesFiles({
     fs.mkdirSync(destinationDirectory);
   }
 
-  // Reset files
-  await resetFile(aliasFileName, destinationDirectory);
-
-  if (!aliasNamesOnly) {
-    await resetFile(aliasPrefixesFileName, destinationDirectory);
-    await resetFile(aliasSuffixFileName, destinationDirectory);
-  }
-
   // Generate Import for Icon VNodes
-  await Promise.all(
+  const iconAliasContents = await Promise.all(
     icons.map(async (iconName, index) => {
       const componentName = toPascalCase(iconName);
 
@@ -102,7 +94,7 @@ export default async function generateAliasesFiles({
       }
 
       if (iconAliases != null && Array.isArray(iconAliases)) {
-        await Promise.all(
+        const aliasContents = await Promise.all(
           iconAliases.map(async (alias) => {
             const componentNameAlias = toPascalCase(alias.name);
             const deprecationReason = alias.deprecated
@@ -133,17 +125,20 @@ export default async function generateAliasesFiles({
 
             // Don't import the same icon twice
             if (componentName === componentNameAlias) {
-              return;
+              return null;
             }
 
             const exportFileIcon = createSeparateAliasesFile ? alias.name : iconName;
+            let aliasContent = '';
+            let aliasPrefixContent = '';
+            let aliasSuffixContent = '';
 
             if (index > 0) {
-              aliasFileContent += '\n';
+              aliasContent += '\n';
             }
 
-            aliasFileContent += `// ${componentName} aliases\n`;
-            aliasFileContent += getExportString(
+            aliasContent += `// ${componentName} aliases\n`;
+            aliasContent += getExportString(
               componentNameAlias,
               exportFileIcon,
               aliasImportFileExtension,
@@ -152,7 +147,7 @@ export default async function generateAliasesFiles({
             );
 
             if (!aliasNamesOnly) {
-              aliasSuffixFileContent += getExportString(
+              aliasSuffixContent += getExportString(
                 `${componentNameAlias}Icon`,
                 exportFileIcon,
                 aliasImportFileExtension,
@@ -160,7 +155,7 @@ export default async function generateAliasesFiles({
                 deprecationReason,
               );
 
-              aliasPrefixesFileContent += getExportString(
+              aliasPrefixContent += getExportString(
                 `Lucide${componentNameAlias}`,
                 exportFileIcon,
                 aliasImportFileExtension,
@@ -168,24 +163,40 @@ export default async function generateAliasesFiles({
                 deprecationReason,
               );
             }
+
+            return { aliasContent, aliasPrefixContent, aliasSuffixContent };
           }),
         );
+
+        for (const content of aliasContents) {
+          if (!content) continue;
+          aliasFileContent += content.aliasContent;
+          aliasPrefixesFileContent += content.aliasPrefixContent;
+          aliasSuffixFileContent += content.aliasSuffixContent;
+        }
       }
 
-      await appendFile(aliasFileContent, aliasFileName, destinationDirectory);
-
-      if (!aliasNamesOnly) {
-        await appendFile(aliasPrefixesFileContent, aliasPrefixesFileName, destinationDirectory);
-        await appendFile(aliasSuffixFileContent, aliasSuffixFileName, destinationDirectory);
-      }
+      return { aliasFileContent, aliasPrefixesFileContent, aliasSuffixFileContent };
     }),
   );
 
-  await appendFile('\n', aliasFileName, destinationDirectory);
+  await writeFile(
+    `${iconAliasContents.map((entry) => entry.aliasFileContent).join('')}\n`,
+    aliasFileName,
+    destinationDirectory,
+  );
 
   if (!aliasNamesOnly) {
-    await appendFile('\n', aliasPrefixesFileName, destinationDirectory);
-    await appendFile('\n', aliasSuffixFileName, destinationDirectory);
+    await writeFile(
+      `${iconAliasContents.map((entry) => entry.aliasPrefixesFileContent).join('')}\n`,
+      aliasPrefixesFileName,
+      destinationDirectory,
+    );
+    await writeFile(
+      `${iconAliasContents.map((entry) => entry.aliasSuffixFileContent).join('')}\n`,
+      aliasSuffixFileName,
+      destinationDirectory,
+    );
   }
 
   if (showLog) {
