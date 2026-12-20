@@ -3,7 +3,10 @@
   "contributors": [
     "ericfennis"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Indicating a clickable target in desktop interfaces",
+    "Showing a tap target in mobile interfaces"
+  ],
   "tags": [
     "mouse",
     "hand",
@@ -11,7 +14,10 @@
     "tap",
     "touch",
     "click",
-    "link"
+    "link",
+    "index finger",
+    "select",
+    "selection"
   ],
   "categories": [
     "cursors"
