@@ -5,7 +5,13 @@
   ],
   "use-cases": [],
   "tags": [
-    "mouse"
+    "mouse",
+    "hand",
+    "finger",
+    "tap",
+    "touch",
+    "click",
+    "link"
   ],
   "categories": [
     "cursors"
