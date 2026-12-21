@@ -1,8 +1,7 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "$extends:user",
-    "ericfennis"
+    "$extends:user"
   ],
   "use-cases": [
     "$extends:user-round-clock"
