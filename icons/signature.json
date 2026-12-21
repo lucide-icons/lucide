@@ -1,9 +1,10 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "AnnaSasDev",
+    "ScarletBytesDev",
     "jguddas"
   ],
+  "use-cases": [],
   "tags": [
     "text",
     "format",

@@ -1,0 +1,39 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Managing multiple breakpoints in a code editor or debugger",
+    "Merging or grouping duplicate records, contacts or entities into one",
+    "Illustrating overlapping sets in a Venn diagram or clustered points in a scatter plot",
+    "Representing connected nodes or points in a diagram or graph editor",
+    "Showing token balances in games or AI apps without implying monetary value"
+  ],
+  "tags": [
+    "shape",
+    "coins",
+    "cash",
+    "money",
+    "bullet",
+    "dot",
+    "point",
+    "node",
+    "breakpoint",
+    "collection",
+    "composition",
+    "tokens",
+    "merge",
+    "group",
+    "overlap",
+    "intersection",
+    "venn",
+    "diagram",
+    "multiple"
+  ],
+  "categories": [
+    "shapes",
+    "development"
+  ]
+}

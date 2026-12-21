@@ -1,0 +1,35 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "mittalyashu",
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Opening accessibility settings in applications and websites",
+    "Representing stretching exercises in fitness guides",
+    "Indicating body measurements in clothing sizing tools"
+  ],
+  "tags": [
+    "$group:person",
+    "accessibility",
+    "inclusion",
+    "universal",
+    "stretching",
+    "posture",
+    "balance",
+    "anatomy",
+    "measurements"
+  ],
+  "categories": [
+    "accessibility",
+    "people"
+  ],
+  "aliases": [
+    {
+      "name": "person-standing",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

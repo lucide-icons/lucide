@@ -11,17 +11,14 @@
     "jordan808",
     "LienMaas",
     "jguddas",
-    "AnnaSasDev"
+    "ScarletBytesDev"
   ],
+  "use-cases": [],
   "tags": [
-    "delivery",
-    "van",
-    "shipping",
-    "haulage",
-    "lorry",
+    "$extends:truck",
     "electric"
   ],
   "categories": [
-    "transportation"
+    "$extends:truck"
   ]
 }

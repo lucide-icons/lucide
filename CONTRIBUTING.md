@@ -1,5 +1,4 @@
-
-# Contribution Guidelines
+# Contribution Guide
 
 :+1::tada: First off, thanks for taking the time to contribute! :tada::+1:
 
@@ -19,31 +18,33 @@ Guidelines for pull requests:
 - __Make sure the target of your pull request is the relevant branch__. Most of bug fixes or new feature should go to the `main` branch.
 - __Include only related work__. If your pull request has unrelated commits, it won't be accepted.
 
-### Icon Pull Requests
+### Contributing Icons
+
+We love contributions of new icons from the community! If you want to contribute new icons, please follow the guidelines below.
 
 #### Guidelines
 
 Please make sure you follow the icon guidelines, that should be followed to keep quality and consistency when making icons for Lucide.
 
-Read it here: [ICON_GUIDELINES](https://lucide.dev/docs/icon-design-guide).
+Read it here: [ICON_GUIDELINES](https://lucide.dev/contribute/icon-design-guide).
 
 #### Lucide Studio
 
-For formatting and adjusting SVG icons, [@jguddas](https://github.com/jguddas) made a great tool called [Lucide Studio](https://studio.lucide.dev/). It is a web-based SVG editor that allows you to edit and adjust icons in the Lucide style. You can use it to create new icons or modify existing ones.
+For formatting and adjusting SVG icons, [@jguddas](https://github.com/jguddas) made a great tool called [Lucide Studio](https://studio.lucide.dev/?utm_source=lucide.dev&utm_medium=contributing-guide). It is a web-based SVG editor that allows you to edit and adjust icons in the Lucide style. You can use it to create new icons or modify existing ones.
 
 #### Editor guides
 
 Here you can find instructions on how to implement the guidelines with different vector graphics editors:
 
-##### [Adobe Illustrator Guide](https://lucide.dev/docs/illustrator-guide)
+##### [Adobe Illustrator Guide](https://lucide.dev/contribute/illustrator-guide)
 
-You can also [download an Adobe Illustrator template](https://github.com/lucide-icons/lucide/blob/main/docs/public/templates/illustrator_template.ai).
+You can also [download an Adobe Illustrator template](https://lucide.dev/templates/illustrator_template.ai).
 
-##### [Inkscape Guide](https://lucide.dev/docs/inkscape-guide)
+##### [Inkscape Guide](https://lucide.dev/contribute/inkscape-guide)
 
-##### [Figma Guide](https://lucide.dev/docs/figma-guide)
+##### [Figma Guide](https://lucide.dev/contribute/figma-guide)
 
-##### [Affinity Designer Guide](https://lucide.dev/guide/design/affinity-designer-guide)
+##### [Affinity Designer Guide](https://lucide.dev/contribute/affinity-designer-guide)
 
 #### Submitting Multiple Icons
 
@@ -96,11 +97,11 @@ The commands for generating this code you will read in the next chapter.
 The build script includes multiple subcommands to: clean the dist directory, generate icon files, generate types files, and build/transpile code for each build format.
 
 ```sh
-pnpm [package-name] build
+pnpm --filter [package-name] build
 
 #example:
 
-pnpm lucide-react build
+pnpm --filter lucide-react build
 ```
 
 #### Testing
@@ -108,21 +109,21 @@ pnpm lucide-react build
 Run unit tests with jest for each package to make sure all the package apis still works as expected.
 
 ```sh
-pnpm [package-name] test
+pnpm --filter [package-name] test
 
 #example:
 
-pnpm lucide-vue test
+pnpm --filter @lucide/vue test
 ```
 
 Recommended to run the test watcher when making changes.
 
 ```sh
-pnpm [package-name] test:watch
+pnpm --filter [package-name] test:watch
 
 #example:
 
-pnpm lucide-preact test:watch
+pnpm --filter lucide-preact test:watch
 ```
 
 ### Unit Testing
@@ -191,7 +192,7 @@ Detailed documentation about: installation, guides, packages, design guides etc.
 
 ### Icons
 
-All the icons of lucide in SVG format. These will be used as source for all the packages and other distributions for the lucide icons.
+All the icons of Lucide in SVG format. These will be used as source for all the packages and other distributions for the Lucide icons.
 
 ### Packages
 

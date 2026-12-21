@@ -1,10 +1,12 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "AnnaSasDev",
+    "ScarletBytesDev",
     "karsa-mistmere"
   ],
+  "use-cases": [],
   "tags": [
+    "$group:text",
     "options",
     "list",
     "menu",
@@ -14,6 +16,7 @@
     "logs"
   ],
   "categories": [
-    "text"
+    "text",
+    "development"
   ]
 }
