@@ -14,8 +14,22 @@ describe('toKebabCase', () => {
     expect(toKebabCase('test123String')).toBe('test-123-string');
   });
 
-  it('should handle already kebab-case strings', () => {
-    expect(toKebabCase('already-kebab-case')).toBe('already-kebab-case');
+  it.each([
+    'already-kebab-case',
+    'rotate-3d',
+    'grid-3x3',
+    'arrow-down-a-z',
+    'grid-2x2-plus',
+    'axis-3d',
+    'arrow-down-01',
+  ])('should preserve already kebab-case input %s', (value) => {
+    expect(toKebabCase(value)).toBe(value);
+  });
+
+  it('should still convert mixed-case inputs containing hyphens', () => {
+    expect(toKebabCase('camelCase-input')).toBe('camel-case-input');
+    expect(toKebabCase('Grid-3x3')).toBe('grid-3x3');
+    expect(toKebabCase('Grid-3X3')).toBe('grid-3x3');
   });
 
   it('should handle single lowercase word', () => {
