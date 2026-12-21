@@ -6,6 +6,7 @@ export { default as buildLucideSvg } from './build/buildLucideSvg';
 export { default as defaultAttributes } from './build/defaultAttributes';
 export { default as defaultReactAttributes } from './build/defaultReactAttributes';
 export type { LucideBuildParams, LucideIconData, LucideIconNode, SVGProps } from './build/types';
+export * from './utils/getIconClassNames';
 export * from './utils/hasA11yProp';
 export * from './utils/isEmptyString';
 export * from './utils/mergeClasses';

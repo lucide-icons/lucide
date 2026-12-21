@@ -70,6 +70,34 @@ describe('Using lucide icon components', () => {
     expect(container.firstChild).toHaveClass('lucide-droplet');
   });
 
+  it('should accept object and array class values', () => {
+    const [isOpen, setIsOpen] = createSignal(false);
+    const { container } = render(() => (
+      <Droplet class={['base', { 'rotate-180': isOpen(), hidden: false }, ['nested']]} />
+    ));
+    const svg = container.firstElementChild as SVGSVGElement;
+
+    expect([...svg.classList]).toEqual([
+      'lucide',
+      'lucide-droplet',
+      'lucide-icon',
+      'base',
+      'nested',
+    ]);
+
+    setIsOpen(true);
+    flush();
+
+    expect(svg.classList.contains('rotate-180')).toBe(true);
+    expect(svg.classList.contains('hidden')).toBe(false);
+
+    setIsOpen(false);
+    flush();
+
+    expect(svg.classList.contains('rotate-180')).toBe(false);
+    expect(svg.classList.contains('lucide-droplet')).toBe(true);
+  });
+
   it('should render child elements inside icon components', () => {
     const { container } = render(() => (
       <Droplet

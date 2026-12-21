@@ -21,7 +21,7 @@ export interface PropCase {
     color?: string;
     strokeWidth?: number;
     nonScalingStroke?: boolean;
-    class?: string;
+    class?: LucideProps['class'];
   };
 }
 
@@ -32,6 +32,12 @@ export const propCases: Record<string, PropCase> = {
   'color and stroke width': { props: { color: 'red', strokeWidth: 1.5 } },
   'non-scaling stroke': { props: { nonScalingStroke: true } },
   class: { props: { class: 'my-icon  lucide extra' } },
+  'class object': { props: { class: { 'rotate-180': true, hidden: false } } },
+  'class array': { props: { class: ['base', { active: true, off: false }, ['nested']] } },
+  'class object with provider': {
+    props: { class: { own: true } },
+    provider: { class: ['from-provider', { skipped: false }] },
+  },
   'aria-label': { props: { 'aria-label': 'Home' } },
   role: { props: { role: 'img' } },
   'null aria prop': { props: { 'aria-label': undefined } },

@@ -17,7 +17,7 @@ export type IconNode = LucideIconNode[];
 
 export interface LucideProps extends SVGAttributes {
   key?: string | number;
-  class?: string;
+  class?: JSX.ClassValue;
   size?: string | number;
   width?: string | number;
   height?: string | number;

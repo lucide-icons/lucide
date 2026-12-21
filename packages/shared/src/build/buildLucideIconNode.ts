@@ -1,6 +1,7 @@
 import type { LucideBuildParams, LucideIconData, LucideIconNode, SVGProps } from './types';
 import defaultAttributes from './defaultAttributes';
 import { mergeClasses } from '../utils/mergeClasses';
+import { getIconClassNames } from '../utils/getIconClassNames';
 
 function isDefined<T>(value: T | null | undefined): value is T {
   return value !== null && value !== undefined;
@@ -19,16 +20,11 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
 
   const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes['width'];
   const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes['height'];
-  const aliasClassNames =
-    icon.aliases
-      ?.filter((alias: string): alias is string => typeof alias === 'string' && alias.trim() !== '')
-      .map((alias: string) => `lucide-${alias}`) ?? [];
-  const iconClassNames = [...(icon.name ? [`lucide-${icon.name}`] : []), ...aliasClassNames];
   const classNamesFromClassName = params.className?.split(' ').filter(Boolean) ?? [];
   const className =
     params.includeDefaultClasses === false
       ? mergeClasses(...classNamesFromClassName)
-      : mergeClasses('lucide', ...iconClassNames, ...classNamesFromClassName);
+      : mergeClasses(...getIconClassNames(icon), ...classNamesFromClassName);
 
   const attributes = {
     ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {

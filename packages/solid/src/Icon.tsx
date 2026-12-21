@@ -3,7 +3,7 @@ import { Dynamic } from '@solidjs/web';
 import { buildLucideIconNode } from '@lucide/shared';
 import { LucideIconData, LucideIconNode, LucideProps } from './types';
 import { LucideContext } from './context';
-import { getIconBuildParams, omitLocalProps } from './iconProps';
+import { getIconBuildParams, getIconClass, omitLocalProps } from './iconProps';
 
 type IconProps =
   | {
@@ -36,6 +36,14 @@ const Icon = (props: LucideProps & IconProps) => {
     buildLucideIconNode(icon(), getIconBuildParams(props, globalProps, omitLocalProps(props))),
   );
 
+  // The builder writes the icon's own class names; the `class` props are added here so object
+  // and array values reach Solid as they are. A `class` key keeps its place in the attributes.
+  const attributes = createMemo(() => {
+    const built = builtIcon()[1];
+
+    return { ...built, class: getIconClass(String(built.class ?? ''), props, globalProps) };
+  });
+
   const paths = (
     <For each={builtIcon()[2] ?? []}>
       {([elementName, attrs]) => {
@@ -49,7 +57,7 @@ const Icon = (props: LucideProps & IconProps) => {
     </For>
   );
 
-  return <svg {...builtIcon()[1]}>{[paths, props.children]}</svg>;
+  return <svg {...attributes()}>{[paths, props.children]}</svg>;
 };
 
 export default Icon;
