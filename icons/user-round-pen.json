@@ -6,12 +6,13 @@
     "csandman",
     "ericfennis"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-pen"
+  ],
   "tags": [
-    "$extends:user-round",
-    "$group:pen"
+    "$extends:user-pen"
   ],
   "categories": [
-    "$extends:user-round"
+    "$extends:user-pen"
   ]
 }

@@ -5,27 +5,12 @@
     "karsa-mistmere"
   ],
   "use-cases": [
-    "Representing collaborative workspaces in multi-user apps",
-    "Sharing ownership of documents or content",
-    "Indicating peer-to-peer system architecture",
-    "Scheduling team meetings and gatherings"
+    "$extends:users-collaboration"
   ],
   "tags": [
-    "$extends:users-round",
-    "collaboration",
-    "team",
-    "communication",
-    "cooperative",
-    "workspace",
-    "peer-to-peer",
-    "p2p",
-    "shared",
-    "delegation",
-    "handoff",
-    "coauthor"
+    "$extends:users-collaboration"
   ],
   "categories": [
-    "$extends:users-round",
-    "social"
+    "$extends:users-collaboration"
   ]
 }
