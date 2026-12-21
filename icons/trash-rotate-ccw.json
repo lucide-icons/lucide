@@ -1,10 +1,7 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "colebemis",
-    "csandman",
-    "ericfennis",
-    "karsa-mistmere",
+    "$extends:trash",
     "michaelsogos"
   ],
   "use-cases": [
