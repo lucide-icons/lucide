@@ -9,8 +9,8 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 5h6" />
-  <path d="M18.938 12a8 8 0 1 1-6.476-8.865" />
-  <path d="M19 2v6" />
+  <path d="M15 6h6" />
+  <path d="M18 3v6" />
+  <path d="M18.766 12.926a8 8 0 11-6.519-9.828" />
   <path d="m21 21-4.34-4.34" />
 </svg>
