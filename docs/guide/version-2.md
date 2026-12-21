@@ -22,7 +22,7 @@ Lucide Version 2 is still in development. The changes listed here are planned an
 - Sprite mode for the `lucide` package.
 - New `setLucideProps` replaces the context providers in `lucide-react`.
 - `createLucideIcon` is removed from `lucide-react` and `@lucide/vue`.
-- `absoluteStrokeWidth` is removed from `lucide-react`.
+- The deprecated `absoluteStrokeWidth` prop is removed from all framework packages.
 - Animations in `lucide-react`.
 - Many bug fixes and improvements.
 
@@ -33,6 +33,10 @@ Lucide Version 2 is still in development. The changes listed here are planned an
 Migration guides per framework will be added here before the release.
 
 ## Changes per package
+
+### All framework packages
+
+- The deprecated `absoluteStrokeWidth` prop is removed ([#5193](https://github.com/lucide-icons/lucide/pull/5193)). This affects `lucide-react`, `lucide-react-native`, `lucide-preact`, `@lucide/vue`, `@lucide/svelte`, `lucide-solid`, `@lucide/solid`, `@lucide/angular`, `@lucide/astro` and `@lucide/icons`.
 
 ### `lucide`
 
@@ -45,7 +49,6 @@ Migration guides per framework will be added here before the release.
 
 - Context providers are dropped in favor of `setLucideProps`. Dynamic styling through a provider is no longer needed.
 - `createLucideIcon` is removed, which reduces the number of function calls per icon.
-- `absoluteStrokeWidth` is removed.
 - Support for animations.
 
 ### `@lucide/vue`
