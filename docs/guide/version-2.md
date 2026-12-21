@@ -83,8 +83,7 @@ No changes listed yet.
 
 ### `@lucide/solid`
 
-<!-- TODO: changes -->
-No changes listed yet.
+- The `class` prop on icons, `Icon` and `LucideProvider` now accepts Solid 2 class values, such as objects (`{ 'rotate-180': isOpen() }`) and arrays, not only strings ([#5374](https://github.com/lucide-icons/lucide/issues/5374)).
 
 ### `@lucide/astro`
 
