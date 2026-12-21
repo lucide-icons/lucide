@@ -44,7 +44,7 @@ catalog:
   '@angular/platform-server': ^22.3.4
   '@angular/router': ^22.3.4
   '@astrojs/check': ^0.9.12
-  '@astrojs/ts-plugin': ^1.11.0
+  '@astrojs/ts-plugin': ^1.11.1
   '@babel/core': ^8.1.8
   '@babel/preset-env': ^8.0.7
   '@babel/preset-typescript': ^8.1.8
@@ -103,7 +103,7 @@ catalog:
   '@vueuse/integrations': ^15.1.0
   ajv: ^8.20.0
   angular-eslint: 22.8.0
-  astro: ^7.4.11
+  astro: ^7.5.2
   botid: ^1.5.11
   cpy-cli: ^7.0.0
   cspell: ^10.7.0
