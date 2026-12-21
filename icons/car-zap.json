@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Representing electric vehicles in mobility and fleet apps",
+    "Indicating an electric car is currently charging",
+    "Filtering electric or hybrid cars in vehicle listings",
+    "Marking parking spots with charging for electric cars on maps"
+  ],
+  "tags": [
+    "$extends:car",
+    "electric",
+    "ev",
+    "hybrid",
+    "charging",
+    "charge",
+    "battery",
+    "power",
+    "electricity",
+    "energy"
+  ],
+  "categories": [
+    "$extends:car"
+  ]
+}
