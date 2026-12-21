@@ -1,0 +1,35 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Representing couples and relationships in social apps",
+    "Indicating companionship and mutual support in community platforms",
+    "Showing family connections in genealogy interfaces"
+  ],
+  "tags": [
+    "$group:person",
+    "together",
+    "pair",
+    "couple",
+    "relationship",
+    "friendship",
+    "companionship",
+    "partnership",
+    "family",
+    "community",
+    "support",
+    "unity",
+    "connection",
+    "solidarity",
+    "togetherness",
+    "bond",
+    "cooperation"
+  ],
+  "categories": [
+    "people",
+    "social"
+  ]
+}

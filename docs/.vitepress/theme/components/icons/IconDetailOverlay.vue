@@ -135,13 +135,13 @@ const Expand = createLucideIcon('Expand', expand);
   width: auto;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 60rem) {
   .overlay-container {
     --left: var(--vp-sidebar-width);
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .overlay-container {
     --left: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     --right: calc(((100% - (var(--vp-layout-max-width) - var(--vp-sidebar-width))) - 272px) / 2);
@@ -157,6 +157,8 @@ const Expand = createLucideIcon('Expand', expand);
   margin: 0 auto;
   padding: 1rem;
   background-color: var(--vp-c-bg-elv);
+  border-top: 1px solid var(--vp-c-divider);
+  border-right: 1px solid var(--vp-c-divider);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   will-change: transform;
   pointer-events: all;

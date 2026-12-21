@@ -23,16 +23,16 @@ export const getAttrs = (element: Element): Record<string, string> =>
  */
 export const getClassNames = (
   attrs: Record<string, number | string | string[] | undefined> | string,
-): string | string[] => {
-  if (typeof attrs === 'string') return attrs;
-  if (!attrs || !attrs.class) return '';
+): string[] => {
+  if (typeof attrs === 'string') return attrs.split(' ').filter(Boolean);
+  if (!attrs || !attrs.class) return [];
   if (attrs.class && typeof attrs.class === 'string') {
-    return attrs.class.split(' ');
+    return attrs.class.split(' ').filter(Boolean);
   }
   if (attrs.class && Array.isArray(attrs.class)) {
-    return attrs.class;
+    return attrs.class.filter(Boolean);
   }
-  return '';
+  return [];
 };
 
 interface ReplaceElementOptions {
@@ -64,7 +64,8 @@ const replaceElement = (element: Element, { nameAttr, icons, attrs }: ReplaceEle
 
   const elementAttrs = getAttrs(element);
 
-  const ariaProps = hasA11yProp(elementAttrs) ? {} : { 'aria-hidden': 'true' };
+  const ariaProps =
+    hasA11yProp(elementAttrs) || hasA11yProp(attrs) ? {} : { 'aria-hidden': 'true' };
 
   const iconAttrs = {
     ...defaultAttributes,

@@ -18,11 +18,8 @@
     "Indicating written feedback, reviews, or remarks"
   ],
   "tags": [
-    "comment",
-    "chat",
-    "conversation",
-    "dialog",
-    "feedback",
+    "$extends:message-circle",
+    "$group:text",
     "speech",
     "bubble",
     "sms",
@@ -33,12 +30,10 @@
     "thread",
     "transcript",
     "written",
-    "writing",
-    "lines",
     "support",
     "chatbot"
   ],
   "categories": [
-    "social"
+    "$extends:message-circle"
   ]
 }

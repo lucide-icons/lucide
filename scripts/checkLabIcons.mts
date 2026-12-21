@@ -36,7 +36,8 @@ const labSvgFiles = await readSvgDirectory(LAB_DIR);
 const labIconNames = labSvgFiles.map((file) => file.split('.')[0]);
 
 const labAliasesByIcon = new Map<string, string[]>();
-const labAliases = await getAllIconAliases(LAB_DIR);
+// Lab icons may extend core icons.
+const labAliases = await getAllIconAliases(LAB_DIR, { baseDirectory: ICONS_DIR });
 labAliases.forEach(([iconName, aliases]) => {
   labAliasesByIcon.set(iconName, aliases);
 });

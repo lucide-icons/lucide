@@ -3,8 +3,8 @@ export type IconNodeWithKeys = [elementName: string, attrs: Record<string, strin
 
 export interface Alias {
   name: string;
-  deprecationReason: string;
-  deprecated: boolean;
+  deprecationReason?: string;
+  deprecated?: boolean;
 }
 
 export interface IconMetaData {
@@ -48,7 +48,7 @@ export interface PackageItem {
   name: string;
   // set when the package's directory
   // name under the `packages/` directory
-  // is diffrent from the package name
+  // is different from the package name
   packageDirname?: string;
   description: string;
   icon: string;
@@ -58,7 +58,7 @@ export interface PackageItem {
   source: string;
   documentation: string;
   // set when the docs page name is
-  // diffrent from the package name
+  // different from the package name
   docsAlias?: string;
   order?: number;
   private?: boolean;
