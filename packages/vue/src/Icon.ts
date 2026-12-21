@@ -1,23 +1,57 @@
-import { computed, type FunctionalComponent, h } from 'vue';
-import { isEmptyString, mergeClasses, toKebabCase, toPascalCase } from '@lucide/shared';
-import defaultAttributes from './defaultAttributes';
-import { IconNode, LucideProps } from './types';
+import { type FunctionalComponent, h } from 'vue';
+import { buildLucideIconNode, hasA11yProp, isEmptyString, toKebabCase } from '@lucide/shared';
+import { LucideIconNode, LucideIconData, LucideProps } from './types';
 import { useLucideProps } from './context';
 
-interface IconProps {
-  iconNode: IconNode;
-  name: string;
-}
+type IconProps =
+  | {
+      icon: LucideIconData;
+      iconNode?: never;
+      'icon-node'?: never;
+    }
+  | {
+      icon?: never;
+      iconNode: LucideIconNode[];
+      'icon-node'?: never;
+      name: string;
+    }
+  | {
+      icon?: never;
+      iconNode?: never;
+      'icon-node': LucideIconNode[];
+      name: string;
+    };
+
+/**
+ * Uses the first value that is set, so an explicit `false` overrides the provider.
+ * An empty string (a valueless attribute) counts as `true`.
+ */
+const resolveBooleanProp = (...values: unknown[]) => {
+  const value = values.find((candidate) => candidate != null);
+
+  return isEmptyString(value) || value === true;
+};
 
 const Icon: FunctionalComponent<LucideProps & IconProps> = (
   {
     name,
     iconNode,
+    'icon-node': iconNodeKebabCase,
+    icon = {
+      name: name && toKebabCase(name),
+      node: iconNode ?? iconNodeKebabCase ?? [],
+      size: 24,
+      aliases: [],
+    },
     absoluteStrokeWidth,
     'absolute-stroke-width': absoluteStrokeWidthKebabCase,
+    nonScalingStroke,
+    'non-scaling-stroke': nonScalingStrokeKebabCase,
     strokeWidth,
     'stroke-width': strokeWidthKebabCase,
     size,
+    width = size,
+    height = size,
     color,
     ...props
   },
@@ -28,51 +62,42 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     color: contextColor,
     strokeWidth: contextStrokeWidth = 2,
     absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
+    nonScalingStroke: contextNonScalingStroke = false,
     class: contextClass = '',
   } = useLucideProps();
 
-  const calculatedStrokeWidth = computed(() => {
-    const isAbsoluteStrokeWidth =
-      isEmptyString(absoluteStrokeWidth) ||
-      isEmptyString(absoluteStrokeWidthKebabCase) ||
-      absoluteStrokeWidth === true ||
-      absoluteStrokeWidthKebabCase === true ||
-      contextAbsoluteStrokeWidth === true;
+  const isAbsoluteStrokeWidth = resolveBooleanProp(
+    absoluteStrokeWidth,
+    absoluteStrokeWidthKebabCase,
+    contextAbsoluteStrokeWidth,
+  );
 
-    const strokeWidthValue =
-      strokeWidth ||
-      strokeWidthKebabCase ||
-      contextStrokeWidth ||
-      defaultAttributes['stroke-width'];
+  const isNonScalingStroke = resolveBooleanProp(
+    nonScalingStroke,
+    nonScalingStrokeKebabCase,
+    contextNonScalingStroke,
+  );
 
-    if (isAbsoluteStrokeWidth) {
-      return (
-        (Number(strokeWidthValue) * 24) / Number(size ?? contextSize ?? defaultAttributes.width)
-      );
-    }
+  delete props.class;
 
-    return strokeWidthValue;
+  const defaultSlot = slots.default?.();
+
+  const [, svgAttributes, builtIconNode = []] = buildLucideIconNode(icon, {
+    color: color ?? contextColor,
+    width: width ?? size ?? contextSize,
+    height: height ?? size ?? contextSize,
+    strokeWidth: strokeWidth ?? strokeWidthKebabCase ?? contextStrokeWidth,
+    absoluteStrokeWidth: isAbsoluteStrokeWidth,
+    nonScalingStroke: isNonScalingStroke,
+    className: contextClass,
+    hasA11yProp: hasA11yProp(props),
+    attributes: props,
   });
 
-  return h(
-    'svg',
-    {
-      ...defaultAttributes,
-      ...props,
-      width: size ?? contextSize ?? defaultAttributes.width,
-      height: size ?? contextSize ?? defaultAttributes.height,
-      stroke: color ?? contextColor ?? defaultAttributes.stroke,
-      'stroke-width': calculatedStrokeWidth.value,
-      class: mergeClasses(
-        'lucide',
-        contextClass,
-        ...(name
-          ? [`lucide-${toKebabCase(toPascalCase(name))}-icon`, `lucide-${toKebabCase(name)}`]
-          : ['lucide-icon']),
-      ),
-    },
-    [...iconNode.map((child) => h(...child)), ...(slots.default ? [slots.default()] : [])],
-  );
+  return h('svg', svgAttributes, [
+    ...builtIconNode.map(([tag, attrs]) => h(tag, attrs)),
+    ...(defaultSlot ?? []),
+  ]);
 };
 
 export default Icon;
