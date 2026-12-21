@@ -12,10 +12,11 @@ From the repository root, install Chromium once and run the complete suite:
 
 ```sh
 pnpm --filter @lucide/integration-solid-vite exec playwright install chromium
-pnpm test:integrations:solid
+pnpm --filter lucide-solid build
+pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-solid/**' check
 ```
 
-The fixtures depend on `lucide-solid` through `workspace:*`, but import only its public package entry points. The root command builds `lucide-solid` before running any consumer checks.
+The fixtures depend on `lucide-solid` through `workspace:*`, but import only its public package entry points. The first command builds `lucide-solid` before running any consumer checks.
 
 ## Two TypeScript projects per fixture
 

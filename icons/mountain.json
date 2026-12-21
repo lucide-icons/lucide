@@ -6,13 +6,33 @@
     "danielbayley",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Marking peaks and mountainous terrain on maps",
+    "Categorizing hiking and climbing routes in outdoor apps",
+    "Representing mountain destinations in travel guides"
+  ],
   "tags": [
     "climb",
     "hike",
-    "rock"
+    "rock",
+    "peak",
+    "summit",
+    "terrain",
+    "elevation",
+    "altitude",
+    "landscape",
+    "outdoors",
+    "wilderness",
+    "hiking",
+    "trekking",
+    "mountaineering",
+    "alpine",
+    "ridge",
+    "cliff"
   ],
   "categories": [
-    "nature"
+    "nature",
+    "travel",
+    "sports"
   ]
 }

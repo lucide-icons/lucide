@@ -1,9 +1,12 @@
-import { readAllMetadata } from './readAllMetadata.ts';
+import { readAllMetadata, type ReadAllMetadataOptions } from './readAllMetadata.ts';
 
 export type IconAliases = [iconName: string, aliases: string[]][];
 
-export const getAllIconAliases = async (iconsDir: string): Promise<IconAliases> => {
-  const metaDataFiles = await readAllMetadata(iconsDir);
+export const getAllIconAliases = async (
+  iconsDir: string,
+  options?: ReadAllMetadataOptions,
+): Promise<IconAliases> => {
+  const metaDataFiles = await readAllMetadata(iconsDir, options);
 
   return Object.entries(metaDataFiles).map(([iconName, metadata]) => {
     const { aliases } = metadata;

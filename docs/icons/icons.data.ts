@@ -1,4 +1,5 @@
 import * as iconDetails from '../.vitepress/data/iconDetails/index.ts';
+import { isVisibleIcon } from '../.vitepress/lib/releasedIcons.ts';
 
 export default {
   async load() {
@@ -19,12 +20,8 @@ export default {
             awaitingRelease,
             fromFork,
           }),
-          // We hide icons that are not released yet, we make exceptions for preview environments
         )
-        .filter(
-          ({ awaitingRelease }) =>
-            !awaitingRelease || process.env.VITE_SHOW_AWAITING_RELEASE === 'true',
-        ),
+        .filter(isVisibleIcon),
     };
   },
 };
