@@ -121,7 +121,7 @@ catalog:
   husky: ^9.1.7
   isbot: 5.2.2
   jest-serializer-html: ^7.1.0
-  jsdom: ^31.0.1
+  jsdom: ^31.3.0
   jsonc-eslint-parser: ^3.3.2
   jszip: ^3.10.1
   linkedom: ^0.18.14
