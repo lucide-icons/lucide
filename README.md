@@ -26,7 +26,7 @@
 
 # Lucide
 
-Lucide is an open-source icon library that provides 1600+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. The library aims to make it easier for designers and developers to incorporate icons into their projects by providing several official [packages](https://lucide.dev/packages) to make it easier to use these icons in your project.
+Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. The library aims to make it easier for designers and developers to incorporate icons into their projects by providing several official [packages](https://lucide.dev/packages) to make it easier to use these icons in your project.
 
 ## Packages
 
@@ -78,7 +78,7 @@ Thank you to all the people who contributed to Lucide!
 
 <a href="https://github.com/lucide-icons/lucide/graphs/contributors">
 
-<img src="https://opencollective.com/lucide-icons/contributors.svg?width=800" />
+<img alt="View Lucide contributors on GitHub" src="https://opencollective.com/lucide-icons/contributors.svg?width=800" />
 </a>
 
 [//]: <> (Sponsors)
