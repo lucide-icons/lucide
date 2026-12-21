@@ -14,7 +14,8 @@ From the repository root, install Chromium once and run the complete suite:
 
 ```sh
 pnpm --filter @lucide/integration-react-vite exec playwright install chromium
-pnpm test:integrations:react
+pnpm --filter lucide-react build
+pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-react/**' check
 ```
 
-The fixtures depend on `lucide-react` through `workspace:*`, but import only its public package entry points. The root command builds `lucide-react` before running any consumer checks.
+The fixtures depend on `lucide-react` through `workspace:*`, but import only its public package entry points. The first command builds `lucide-react` before running any consumer checks.
