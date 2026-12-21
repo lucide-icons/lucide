@@ -45,9 +45,9 @@ catalog:
   '@angular/router': ^22.3.3
   '@astrojs/check': ^0.9.12
   '@astrojs/ts-plugin': ^1.11.0
-  '@babel/core': ^8.1.2
+  '@babel/core': ^8.1.8
   '@babel/preset-env': ^8.0.7
-  '@babel/preset-typescript': ^8.0.7
+  '@babel/preset-typescript': ^8.1.8
   '@eslint/compat': ^2.1.1
   '@eslint/js': ^10.0.1
   '@floating-ui/vue': ^2.0.1
