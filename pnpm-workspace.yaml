@@ -61,8 +61,8 @@ catalog:
   '@react-router/node': 8.3.1
   '@react-router/serve': 8.3.1
   '@rollup/plugin-babel': ^7.2.1
-  '@rollup/plugin-node-resolve': ^16.0.3
-  '@rollup/plugin-replace': ^6.0.3
+  '@rollup/plugin-node-resolve': ^16.1.0
+  '@rollup/plugin-replace': ^6.1.0
   '@sentry/vue': ^11.16.0
   '@solidjs/start': 2.0.5
   '@sveltejs/adapter-auto': ^10.0.0
@@ -149,7 +149,7 @@ catalog:
   react-native-svg: ^15.16.1
   react-router: 8.5.1
   resend: ^6.34.1
-  rollup: ^4.65.1
+  rollup: ^5.0.2
   rollup-plugin-copy: ^3.5.0
   rollup-plugin-dts: ^6.5.1
   rollup-plugin-esbuild: ^6.2.1
@@ -177,7 +177,7 @@ catalog:
   typescript-eslint: ^8.74.0
   vike: 0.4.266
   vike-vue: 0.9.13
-  vite: ^8.3.5
+  vite: ^8.4.4
   vite-plugin-solid: ^2.11.17
   vitepress: 2.0.0-alpha.21
   vitepress-plugin-group-icons: ^1.7.6
