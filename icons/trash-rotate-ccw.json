@@ -13,7 +13,8 @@
     "restore",
     "undelete",
     "recover",
-    "retrieve"
+    "retrieve",
+    "undo"
   ],
   "categories": [
     "$extends:trash"
