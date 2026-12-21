@@ -30,19 +30,6 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
       ? mergeClasses(...classNamesFromClassName)
       : mergeClasses('lucide', ...iconClassNames, ...classNamesFromClassName);
 
-  let calculatedStrokeWidth = params.strokeWidth ?? defaultAttributes['stroke-width'];
-
-  if (params.absoluteStrokeWidth) {
-    const scaled =
-      (Number(calculatedStrokeWidth) *
-        Number(icon.size ?? icon.width ?? defaultAttributes['width'])) /
-      Number(params.size ?? params.width ?? defaultAttributes['width']);
-
-    // Only numeric lengths can be scaled; a CSS unit such as `1em`, or a size of `0`, makes the
-    // conversion non-finite, so the unscaled width stands rather than emitting `NaN`.
-    if (Number.isFinite(scaled)) calculatedStrokeWidth = scaled;
-  }
-
   const attributes = {
     ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
       attrs[getAttributeName(attrName)] = value;
@@ -65,7 +52,7 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
       isDefined(params.height) && {
         [getAttributeName('height')]: params.height,
       }),
-    [getAttributeName('stroke-width')]: calculatedStrokeWidth,
+    [getAttributeName('stroke-width')]: params.strokeWidth ?? defaultAttributes['stroke-width'],
     ...(className && {
       [getAttributeName('class')]: className,
     }),

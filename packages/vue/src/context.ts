@@ -6,10 +6,6 @@ interface LucideIconsContext {
   size?: number | string;
   color?: string;
   strokeWidth?: number | string;
-  /**
-   * @deprecated Use `nonScalingStroke` instead.
-   */
-  absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string;
 }

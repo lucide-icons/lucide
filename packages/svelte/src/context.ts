@@ -6,10 +6,6 @@ export interface LucideGlobalContext {
   color?: string;
   size?: number | string;
   strokeWidth?: number | string;
-  /**
-   * @deprecated Use `nonScalingStroke` instead.
-   */
-  absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
   class?: string;
 }
