@@ -35,14 +35,14 @@ catalog:
   '@angular-eslint/schematics': ~22.8.0
   '@angular/build': ^22.3.2
   '@angular/cli': ^22.3.2
-  '@angular/common': ^22.3.3
-  '@angular/compiler': ^22.3.3
-  '@angular/compiler-cli': ^22.3.3
-  '@angular/core': ^22.3.3
-  '@angular/forms': ^22.3.3
-  '@angular/platform-browser': ^22.3.3
-  '@angular/platform-server': ^22.3.3
-  '@angular/router': ^22.3.3
+  '@angular/common': ^22.3.4
+  '@angular/compiler': ^22.3.4
+  '@angular/compiler-cli': ^22.3.4
+  '@angular/core': ^22.3.4
+  '@angular/forms': ^22.3.4
+  '@angular/platform-browser': ^22.3.4
+  '@angular/platform-server': ^22.3.4
+  '@angular/router': ^22.3.4
   '@astrojs/check': ^0.9.12
   '@astrojs/ts-plugin': ^1.11.0
   '@babel/core': ^8.1.8
