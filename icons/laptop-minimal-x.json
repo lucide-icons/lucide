@@ -1,19 +1,24 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "ericfennis",
+    "$extends:laptop-minimal",
     "AntoninKadrmas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Ending a remote desktop or screen sharing session",
+    "Removing a laptop from a list of registered or trusted devices in account settings",
+    "Indicating a device failed to connect or sync in a device management dashboard",
+    "Showing that an app or feature is not supported on desktop devices",
+    "Reporting a failed installation or system error on a computer"
+  ],
   "tags": [
-    "computer",
-    "screen",
-    "remote",
-    "close",
-    "cancel",
+    "$extends:laptop-minimal",
+    "$group:x",
     "stop",
-    "delete",
-    "remove"
+    "disconnected",
+    "unsupported",
+    "end session",
+    "crash"
   ],
   "categories": [
     "devices"
