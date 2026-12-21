@@ -1,0 +1,16 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:user",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "$extends:user-round-clock"
+  ],
+  "tags": [
+    "$extends:user-round-clock"
+  ],
+  "categories": [
+    "$extends:user-round-clock"
+  ]
+}
