@@ -20,6 +20,7 @@ export const guideSidebarTop: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'What is Lucide?', link: '/guide/' },
       { text: 'Version 1', link: '/guide/version-1' },
+      { text: 'Version 2', link: '/guide/version-2' },
       { text: 'Installation', link: '/guide/installation' },
     ],
   },

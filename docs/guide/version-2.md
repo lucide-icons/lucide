@@ -1,0 +1,109 @@
+---
+title: Version 2 🚧
+description: Lucide Version 2 is in development. This page tracks what is changing in each package and how to upgrade from Version 1.
+---
+<script setup>
+import OverviewLink from '../.vitepress/theme/components/base/OverviewLink.vue'
+import OverviewLinkGrid from '../.vitepress/theme/components/base/OverviewLinkGrid.vue'
+</script>
+
+<!-- TODO: add a header image, like docs/images/version-1.svg on the Version 1 page -->
+
+# Lucide Version 2
+
+::: warning Work in progress
+Lucide Version 2 is still in development. The changes listed here are planned and can still change before the release.
+:::
+
+<!-- TODO: intro text for the release -->
+
+## What's New in Version 2? TLDR;
+
+- Sprite mode for the `lucide` package.
+- New `setLucideProps` replaces the context providers in `lucide-react`.
+- `createLucideIcon` is removed from `lucide-react` and `@lucide/vue`.
+- `absoluteStrokeWidth` is removed from `lucide-react`.
+- Animations in `lucide-react`.
+- Many bug fixes and improvements.
+
+## Upgrading to Version 2
+
+<!-- TODO: link the migration guides per framework once they exist, like the Version 1 page does -->
+
+Migration guides per framework will be added here before the release.
+
+## Changes per package
+
+### `lucide`
+
+- Fix the export name of the `infinity` icon so it follows the same naming as the other icons, with its suffix.
+- Uses the new `IconData` structure.
+- Props set on an icon now override global props.
+- New sprite mode.
+
+### `lucide-react`
+
+- Context providers are dropped in favor of `setLucideProps`. Dynamic styling through a provider is no longer needed.
+- `createLucideIcon` is removed, which reduces the number of function calls per icon.
+- `absoluteStrokeWidth` is removed.
+- Support for animations.
+
+### `@lucide/vue`
+
+- `createLucideIcon` is removed.
+- Investigating support for Vue Vapor mode.
+
+### `lucide-preact`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `lucide-react-native`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/angular`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/svelte`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `lucide-solid`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/solid`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/astro`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/hono`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `lucide-static`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/icons`
+
+<!-- TODO: changes -->
+No changes listed yet.
+
+### `@lucide/lab`
+
+<!-- TODO: changes -->
+No changes listed yet.
