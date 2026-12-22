@@ -19,7 +19,12 @@
     "saturday",
     "sunday",
     "deadline",
-    "schedule"
+    "schedule",
+    "range",
+    "period",
+    "last day",
+    "month end",
+    "billing cycle"
   ],
   "categories": [
     "$extends:calendar"

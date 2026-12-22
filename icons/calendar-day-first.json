@@ -18,7 +18,9 @@
     "weekday",
     "monday",
     "sunday",
-    "schedule"
+    "schedule",
+    "range",
+    "period"
   ],
   "categories": [
     "$extends:calendar"
