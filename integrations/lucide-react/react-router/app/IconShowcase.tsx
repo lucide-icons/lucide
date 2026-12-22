@@ -1,6 +1,13 @@
-import { Camera, Edit2, House, LucideProvider, Pen } from 'lucide-react';
+import { Camera, Edit2, House, Pen, setLucideProps } from 'lucide-react';
 import Droplet from 'lucide-react/icons/droplet';
 import { DynamicIcon } from 'lucide-react/dynamic';
+
+// Default props for every icon. They are read when an icon renders, so set them before that.
+setLucideProps({
+  color: 'purple',
+  size: 32,
+  strokeWidth: 3,
+});
 
 export default function IconShowcase() {
   return (
@@ -14,13 +21,7 @@ export default function IconShowcase() {
         strokeWidth={4}
         nonScalingStroke
       />
-      <LucideProvider
-        color="purple"
-        size={32}
-        strokeWidth={3}
-      >
-        <House data-testid="provider-icon" />
-      </LucideProvider>
+      <House data-testid="global-icon" />
       <Pen data-testid="alias-icon" />
       <Edit2 data-testid="canonical-icon" />
       <DynamicIcon

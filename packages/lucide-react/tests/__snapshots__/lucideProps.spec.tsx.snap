@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Using LucideProvider > should render the icon with LucideProvider 1`] = `
+exports[`Using setLucideProps > should render the icon with setLucideProps 1`] = `
 <svg
   aria-hidden="true"
   class="lucide lucide-house lucide-home"
@@ -23,7 +23,7 @@ exports[`Using LucideProvider > should render the icon with LucideProvider 1`] =
 </svg>
 `;
 
-exports[`Using LucideProvider > should render the icon with LucideProvider and custom nonScalingStroke 1`] = `
+exports[`Using setLucideProps > should render the icon with setLucideProps and custom nonScalingStroke 1`] = `
 <svg
   aria-hidden="true"
   class="lucide lucide-house lucide-home"

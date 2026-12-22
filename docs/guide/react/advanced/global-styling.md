@@ -1,6 +1,6 @@
 ---
 title: Global Styling - React
-description: Learn how to style all Lucide icons globally in your React application using CSS or the Lucide context provider.
+description: Learn how to style all Lucide icons globally in your React application using CSS or global props.
 ---
 <script setup>
 import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue';
@@ -9,32 +9,49 @@ import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue';
 # Global Styling
 
 Adjusting icons can be done by using [color](../basics/color.md), [size](../basics/sizing.md) and [stroke width](../basics/stroke-width.md).
-To style all icons globally, you can either use CSS, or use a context provider.
+To style all icons globally, you can either use CSS, or set global props.
 
 We recommend using CSS for global styling, as it is the most straightforward way to achieve this.
-But using CSS prevents you from using props like `size`, `color` and `strokeWidth` on individual icons, since CSS specificity will override these props, to be able to use the props on individual ones you need to use the Lucide context provider.
+But using CSS prevents you from using props like `size`, `color` and `strokeWidth` on individual icons, since CSS specificity will override these props, to be able to use the props on individual ones you need to use `setLucideProps`.
 
-## Context Provider
+## Global props
 
-For global styling using a context provider, you can use the `LucideProvider` component that is provided by the `lucide-react` package.
+Lucide React provides a function called `setLucideProps` that sets default props for all Lucide icons in your application.
+This is useful if you want all icons to share the same size, color, or stroke width by default.
 
-<!-- TODO: Add codesandbox example -->
+### Setting global defaults
+
+Call `setLucideProps` once in your main entry file, before your application renders.
+
 ```tsx
-import { LucideProvider, Home } from 'lucide-react';
+import { setLucideProps, Home } from 'lucide-react';
 
-const App = () => (
-  <LucideProvider
-    color="red"
-    size={48}
-    strokeWidth={2}
-  >
-    <Home />
-  </LucideProvider>
-);
+setLucideProps({
+  color: 'red',
+  size: 48,
+  strokeWidth: 2,
+});
+
+const App = () => <Home />;
 ```
 
-This will apply the `color`, `size` and `strokeWidth` props to all icons that are children of the `LucideProvider`.
+This will apply the `color`, `size` and `strokeWidth` props to all icons. You can also set `nonScalingStroke` and `className`.
 
+Props that are passed to an icon override the global props.
+
+```tsx
+<Home size={24} />
+```
+
+::: warning
+The global props are read when an icon renders. Icons that are already on the page do not update when you call `setLucideProps` again, and every call replaces the previous values.
+:::
+
+### React Server Components
+
+Icons don't use React context or state, so they render in Server Components without a `'use client'` directive.
+
+The server and the client load their own copy of `lucide-react`. If you render icons in both, call `setLucideProps` in both, for example in the root layout and in a Client Component that is loaded on every page.
 
 ## Style by using CSS
 Styling icons is easy to accomplish using CSS.

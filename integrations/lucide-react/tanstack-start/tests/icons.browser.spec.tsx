@@ -7,8 +7,8 @@ test('renders Lucide public APIs in a real browser', async () => {
 
   const staticIcon = screen.getByTestId('static-icon');
   await expect.element(staticIcon).toBeVisible();
-  await expect.element(staticIcon).toHaveAttribute('width', '24');
-  await expect.element(staticIcon).toHaveAttribute('height', '24');
+  await expect.element(staticIcon).toHaveAttribute('width', '32');
+  await expect.element(staticIcon).toHaveAttribute('height', '32');
   await expect.element(staticIcon).toHaveAttribute('viewBox', '0 0 24 24');
   await expect.element(staticIcon).toHaveAttribute('aria-hidden', 'true');
 
@@ -26,10 +26,10 @@ test('renders Lucide public APIs in a real browser', async () => {
     expect(child.getAttribute('vector-effect')).toBe('non-scaling-stroke');
   }
 
-  const providerIcon = screen.getByTestId('provider-icon');
-  await expect.element(providerIcon).toHaveAttribute('width', '32');
-  await expect.element(providerIcon).toHaveAttribute('stroke', 'purple');
-  await expect.element(providerIcon).toHaveAttribute('stroke-width', '3');
+  const globalIcon = screen.getByTestId('global-icon');
+  await expect.element(globalIcon).toHaveAttribute('width', '32');
+  await expect.element(globalIcon).toHaveAttribute('stroke', 'purple');
+  await expect.element(globalIcon).toHaveAttribute('stroke-width', '3');
 
   const aliasIcon = screen.getByTestId('alias-icon');
   const canonicalIcon = screen.getByTestId('canonical-icon');

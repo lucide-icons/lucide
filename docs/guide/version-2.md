@@ -47,7 +47,9 @@ Migration guides per framework will be added here before the release.
 
 ### `lucide-react`
 
-- Context providers are dropped in favor of `setLucideProps`. Dynamic styling through a provider is no longer needed.
+- `LucideProvider` is removed in favor of `setLucideProps`, which sets default props for all icons. Dynamic styling through a provider is no longer needed. See [Global Styling](./react/advanced/global-styling.md).
+- Icons are written as their own components with their elements as JSX, instead of passing an icon node through `createLucideIcon` and `Icon`. This renders one component per icon instead of two.
+- Icons no longer use React context, so they render in Server Components without a client boundary.
 - `createLucideIcon` is removed, which reduces the number of function calls per icon.
 - Support for animations.
 

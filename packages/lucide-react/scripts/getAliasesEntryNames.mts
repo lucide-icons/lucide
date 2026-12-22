@@ -12,5 +12,7 @@ export default async function getAliasesEntryNames() {
 
   const aliases = iconWithAliases.flatMap(({ aliases }) => aliases);
 
-  return aliases.filter(alias => !ignoreAliases.includes(alias.name)).map((alias) => path.join('src/icons', `${alias.name}.ts`));
+  return aliases
+    .filter((alias) => !ignoreAliases.includes(alias.name))
+    .map((alias) => path.join('src/icons', `${alias.name}.tsx`));
 }

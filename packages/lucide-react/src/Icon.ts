@@ -1,9 +1,7 @@
-'use client';
-
 import { createElement, forwardRef } from 'react';
-import { buildLucideIconForReact, hasA11yProp, mergeClasses } from '@lucide/shared';
+import { buildLucideIconForReact } from '@lucide/shared';
 import { LucideIconData, LucideIconNode, LucideProps } from './types';
-import { useLucideContext } from './context';
+import { getIconBuildParams } from './resolveLucideIcon';
 
 type IconComponentProps = LucideProps &
   (
@@ -20,6 +18,10 @@ type IconComponentProps = LucideProps &
 /**
  * Lucide icon component
  *
+ * Renders an icon from an icon node at run time. The generated icon components write their
+ * elements as JSX instead (see `resolveLucideIcon`); use this for custom icon nodes such as
+ * `@lucide/lab` icons.
+ *
  * @component Icon
  * @param {object} props
  * @param {string} props.color - The color of the icon
@@ -35,44 +37,22 @@ type IconComponentProps = LucideProps &
 const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
   (
     {
-      color,
-      size,
-      width,
-      height,
-      strokeWidth,
-      nonScalingStroke,
-      className = '',
-      children,
       iconNode = [],
       icon = {
         node: iconNode,
         aliases: [],
         size: 24,
       },
-      ...rest
+      ...props
     },
     ref,
   ) => {
-    const {
-      size: contextSize = 24,
-      strokeWidth: contextStrokeWidth = 2,
-      nonScalingStroke: contextNonScalingStroke = false,
-      color: contextColor = 'currentColor',
-      className: contextClass = '',
-    } = useLucideContext() ?? {};
+    const { children } = props;
 
-    const hasAccessibleProp = hasA11yProp(rest);
-
-    const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
-      color: color ?? contextColor,
-      width: width ?? size ?? contextSize,
-      height: height ?? size ?? contextSize,
-      strokeWidth: strokeWidth ?? contextStrokeWidth,
-      nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
-      className: mergeClasses(contextClass, className),
-      hasA11yProp: hasAccessibleProp,
-      attributes: rest,
-    });
+    const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(
+      icon,
+      getIconBuildParams(props),
+    );
 
     return createElement(
       name,
