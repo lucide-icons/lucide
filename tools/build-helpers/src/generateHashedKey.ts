@@ -5,7 +5,7 @@ import { hash } from './hash.ts';
  *
  * @param {object} seed
  * @param {string} seed.name A name, for example an icon name
- * @param {object} seed.attributes An object of SVGElement Attrbutes
+ * @param {object} seed.attributes An object of SVGElement Attributes
  * @returns {string} A hashed string of 6 characters
  */
 export const generateHashedKey = ({

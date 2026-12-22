@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:laptop-minimal",
+    "AntoninKadrmas"
+  ],
+  "use-cases": [
+    "Stopping screen sharing in a video call or remote meeting",
+    "Indicating a laptop is offline or disconnected in a device management list",
+    "Ending a remote desktop or remote support session",
+    "Marking a feature as unavailable on desktop or laptop devices",
+    "Signing out or revoking a laptop from a list of trusted devices in account settings"
+  ],
+  "tags": [
+    "$extends:laptop-minimal",
+    "$group:off",
+    "share",
+    "offline",
+    "disconnected",
+    "stop sharing",
+    "sign out",
+    "revoke"
+  ],
+  "categories": [
+    "devices",
+    "connectivity"
+  ]
+}

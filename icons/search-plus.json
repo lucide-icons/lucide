@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:search",
+    "akijakya"
+  ],
+  "use-cases": [
+    "Opening a field that finds existing items and adds a new one when none match",
+    "Searching before creating to avoid duplicate entries",
+    "Providing a combined find-or-add control in task, contact, or bookmark managers"
+  ],
+  "tags": [
+    "$extends:search",
+    "$group:plus",
+    "quick add",
+    "duplicate",
+    "upsert"
+  ],
+  "categories": [
+    "$extends:search"
+  ]
+}

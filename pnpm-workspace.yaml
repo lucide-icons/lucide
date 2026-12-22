@@ -33,21 +33,21 @@ catalog:
   '@actions/github': ^9.1.1
   '@angular-eslint/builder': ~22.8.0
   '@angular-eslint/schematics': ~22.8.0
-  '@angular/build': ^22.3.1
-  '@angular/cli': ^22.3.1
-  '@angular/common': ^22.3.3
-  '@angular/compiler': ^22.3.3
-  '@angular/compiler-cli': ^22.3.3
-  '@angular/core': ^22.3.3
-  '@angular/forms': ^22.3.3
-  '@angular/platform-browser': ^22.3.3
-  '@angular/platform-server': ^22.3.3
-  '@angular/router': ^22.3.3
+  '@angular/build': ^22.3.2
+  '@angular/cli': ^22.3.2
+  '@angular/common': ^22.3.4
+  '@angular/compiler': ^22.3.4
+  '@angular/compiler-cli': ^22.3.4
+  '@angular/core': ^22.3.4
+  '@angular/forms': ^22.3.4
+  '@angular/platform-browser': ^22.3.4
+  '@angular/platform-server': ^22.3.4
+  '@angular/router': ^22.3.4
   '@astrojs/check': ^0.9.12
-  '@astrojs/ts-plugin': ^1.11.0
-  '@babel/core': ^8.1.2
+  '@astrojs/ts-plugin': ^1.11.1
+  '@babel/core': ^8.1.8
   '@babel/preset-env': ^8.0.7
-  '@babel/preset-typescript': ^8.0.7
+  '@babel/preset-typescript': ^8.1.8
   '@eslint/compat': ^2.1.1
   '@eslint/js': ^10.0.1
   '@floating-ui/vue': ^2.0.1
@@ -61,12 +61,12 @@ catalog:
   '@react-router/node': 8.3.1
   '@react-router/serve': 8.3.1
   '@rollup/plugin-babel': ^7.2.1
-  '@rollup/plugin-node-resolve': ^16.0.3
-  '@rollup/plugin-replace': ^6.0.3
+  '@rollup/plugin-node-resolve': ^16.1.0
+  '@rollup/plugin-replace': ^6.1.0
   '@sentry/vue': ^11.16.0
   '@solidjs/start': 2.0.5
   '@sveltejs/adapter-auto': ^10.0.0
-  '@sveltejs/kit': ^3.5.2
+  '@sveltejs/kit': ^3.5.3
   '@sveltejs/package': ^3.0.3
   '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@tanstack/react-router': 1.170.41
@@ -84,7 +84,7 @@ catalog:
   '@types/minimist': ^1.2.5
   '@types/node': ^26.4.1
   '@types/prop-types': ^15.7.15
-  '@types/react': 19.3.3
+  '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
   '@types/semver': ^7.8.0
   '@types/yargs': ^17.0.35
@@ -92,7 +92,7 @@ catalog:
   '@typescript-eslint/parser': ^8.74.0
   '@vercel/blob': ^2.8.0
   '@vitejs/plugin-react': ^6.3.0
-  '@vitejs/plugin-vue': ^6.0.11
+  '@vitejs/plugin-vue': ^6.1.2
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-v8': 5.1.2
   '@vitest/ui': 5.1.2
@@ -103,7 +103,7 @@ catalog:
   '@vueuse/integrations': ^15.1.0
   ajv: ^8.20.0
   angular-eslint: 22.8.0
-  astro: ^7.4.11
+  astro: ^7.5.2
   botid: ^1.5.11
   cpy-cli: ^7.0.0
   cspell: ^10.7.0
@@ -121,7 +121,7 @@ catalog:
   husky: ^9.1.7
   isbot: 5.2.2
   jest-serializer-html: ^7.1.0
-  jsdom: ^31.0.1
+  jsdom: ^31.3.0
   jsonc-eslint-parser: ^3.3.2
   jszip: ^3.10.1
   linkedom: ^0.18.14
@@ -145,11 +145,11 @@ catalog:
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
   react-dom: 19.3.1
-  react-native: ^0.89.0
+  react-native: ^0.89.1
   react-native-svg: ^15.16.1
   react-router: 8.5.1
   resend: ^6.34.1
-  rollup: ^4.65.1
+  rollup: ^5.0.2
   rollup-plugin-copy: ^3.5.0
   rollup-plugin-dts: ^6.5.1
   rollup-plugin-esbuild: ^6.2.1
@@ -164,8 +164,8 @@ catalog:
   shiki: ^4.5.0
   simple-git: ^4.1.0
   sitemap: ^10.0.0
-  svelte: 5.60.2
-  svelte-check: ^4.7.8
+  svelte: 5.61.1
+  svelte-check: ^4.8.1
   svelte-preprocess: ^6.0.6
   svg-path-commander: ^2.3.3
   svg-pathdata: ^9.0.0
@@ -177,7 +177,7 @@ catalog:
   typescript-eslint: ^8.74.0
   vike: 0.4.266
   vike-vue: 0.9.13
-  vite: ^8.3.5
+  vite: ^8.4.4
   vite-plugin-solid: ^2.11.17
   vitepress: 2.0.0-alpha.21
   vitepress-plugin-group-icons: ^1.7.6
@@ -187,7 +187,7 @@ catalog:
   vitest-browser-solid: 1.0.1
   vitest-browser-svelte: 3.1.0
   vitest-browser-vue: 3.1.0
-  vue: 3.5.47
+  vue: 3.5.48
   vue-color: ^3.3.3
   vue-router: 5.3.1
   vue-sonner: ^2.0.9
