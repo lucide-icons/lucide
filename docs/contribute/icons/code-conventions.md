@@ -61,19 +61,34 @@ See [metadata conventions](./metadata-conventions/) for details.
 Before submitting SVG changes, format and validate the icon files:
 
 ```sh
-pnpm run lint:icons
+pnpm run format:icons
 ```
 
 You can automatically format SVG files with Prettier:
 
 ```sh
-pnpm run lint:icons-fix
+pnpm run format:icons:fix
+```
+
+To check that the SVG files only contain allowed elements and attributes, and that their paths and numbers are optimized, run:
+
+```sh
+pnpm run lint:svg:icons
+```
+
+Values that are not optimized can be fixed automatically, either for one icon or for all of them:
+
+```sh
+pnpm exec eslint --fix icons/my-icon.svg
+pnpm run optimize
 ```
 
 To check icon names, categories, metadata, and SVG structure together, run:
 
 ```sh
-pnpm run lint:icons:all
+pnpm run format:icons
+pnpm run lint:svg:icons
+pnpm run lint:json:icons
 ```
 
 ## Checklist
@@ -87,5 +102,6 @@ Before opening a pull request, confirm that:
 - The SVG uses only allowed elements and attributes.
 - The SVG does not use transforms, filters, fills, explicit strokes, or `<use>`.
 - The icon has a matching JSON metadata file.
-- `pnpm run lint:icons` passes.
+- `pnpm run format:icons` passes.
+- `pnpm run lint:svg:icons` passes.
 - `pnpm run lint:json:icons` passes.

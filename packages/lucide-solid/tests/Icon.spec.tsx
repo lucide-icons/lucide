@@ -144,6 +144,22 @@ describe('Icon Component Accessibility', () => {
     );
   });
 
+  it('should keep aria-hidden prop when there are only children', async () => {
+    const { container } = render(() => (
+      <Icon
+        iconNode={airVent}
+        size={48}
+        stroke="red"
+        absoluteStrokeWidth
+      >
+        <title>Some title</title>
+      </Icon>
+    ));
+
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('title')).toHaveTextContent('Some title');
+  });
+
   it('should update reactive children', async () => {
     const [showTitle, setShowTitle] = createSignal(false);
     const { container } = render(() => (

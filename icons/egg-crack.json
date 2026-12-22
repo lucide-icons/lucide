@@ -1,0 +1,39 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "mittalyashu",
+    "Andreto",
+    "ericfennis",
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Grading or sorting damaged eggs in poultry farm management apps",
+    "Showing the egg-cracking step in recipe and cooking apps",
+    "Marking a shipment as fragile in packaging or logistics tools",
+    "Indicating a creature or pet hatching in games",
+    "Revealing a surprise or mystery reward in mobile games"
+  ],
+  "tags": [
+    "$extends:egg",
+    "life",
+    "chick",
+    "poultry",
+    "oval",
+    "break",
+    "fragile",
+    "damaged",
+    "broken",
+    "cooking",
+    "recipe",
+    "baking",
+    "farm",
+    "surprise",
+    "reveal",
+    "reward"
+  ],
+  "categories": [
+    "food-beverage",
+    "animals"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "lt25106"
+  ],
+  "use-cases": [
+    "Skewing or shearing a selected layer in a design or image editor",
+    "Inserting a parallelogram from the shape picker of a drawing or whiteboard tool",
+    "Adding an input/output step to a flowchart in a diagramming app",
+    "Illustrating quadrilaterals in a geometry lesson or math learning app"
+  ],
+  "tags": [
+    "shape",
+    "quadrilateral",
+    "math",
+    "skew",
+    "shear",
+    "slant",
+    "oblique",
+    "transform",
+    "geometry",
+    "flowchart",
+    "diagram",
+    "input",
+    "output"
+  ],
+  "categories": [
+    "math",
+    "shapes"
+  ]
+}
