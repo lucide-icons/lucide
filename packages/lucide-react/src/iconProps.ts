@@ -1,6 +1,6 @@
 import { defaultReactAttributes, hasA11yProp, mergeClasses } from '@lucide/shared';
 import { getLucideConfig } from './config';
-import type { LucideConfig, LucideProps, SVGAttributes } from './types';
+import type { LucideProps, SVGAttributes } from './types';
 
 /**
  * Resolves the props of an icon into the attributes of its SVG element and its rendering options.
@@ -8,7 +8,6 @@ import type { LucideConfig, LucideProps, SVGAttributes } from './types';
  * @param props The props passed to the icon.
  * @param classes The default classes of the icon.
  * @param viewBox The view box of the icon.
- * @param config The defaults for props that are not set.
  */
 export function getIconProps(
   {
@@ -25,8 +24,8 @@ export function getIconProps(
   }: Omit<LucideProps, 'ref'>,
   classes: string,
   viewBox: string = defaultReactAttributes.viewBox,
-  config: LucideConfig = getLucideConfig(),
 ) {
+  const config = getLucideConfig();
   const attributes: SVGAttributes = {
     ...defaultReactAttributes,
     width: width ?? size ?? config.size ?? defaultReactAttributes.width,

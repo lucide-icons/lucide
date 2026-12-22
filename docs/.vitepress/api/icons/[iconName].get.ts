@@ -1,6 +1,6 @@
 import { eventHandler, getQuery, setResponseHeader, createError } from 'h3';
 import iconNodes from '../../data/iconNodes';
-import createLucideIcon from 'lucide-react/src/createLucideIcon';
+import Icon from 'lucide-react/src/Icon';
 import { renderToString } from 'react-dom/server';
 import { createElement } from 'react';
 
@@ -25,11 +25,10 @@ export default eventHandler((event) => {
   const strokeWidth = query.strokeWidth || undefined;
   const background = query.background || undefined;
 
-  const LucideIcon = createLucideIcon(params.iconName, iconNode);
-
   const svg = Buffer.from(
     renderToString(
-      createElement(LucideIcon, {
+      createElement(Icon, {
+        icon: { name: params.iconName, node: iconNode },
         width,
         height,
         color: color ? `#${color}` : undefined,

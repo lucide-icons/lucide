@@ -1,7 +1,9 @@
+import type { ReactElement } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { act, render, waitFor, type RenderResult } from '@testing-library/react';
 
 import DynamicIcon from '../src/DynamicIcon';
+import { Smile } from '../src/lucide-react';
 
 const { delayedImports, pendingImports } = vi.hoisted(() => ({
   delayedImports: new Map<string, Promise<void>>(),
@@ -129,5 +131,48 @@ describe('Using DynamicIcon Component', () => {
 
     expect(container.firstChild).toHaveClass('lucide-smile');
     expect(container.firstChild).not.toHaveClass('lucide-camera');
+  });
+
+  it('should render the same markup as the icon component', async () => {
+    const props = {
+      size: 48,
+      color: 'red',
+      nonScalingStroke: true,
+      className: 'my-icon',
+      renderShape: ({ index, element }: { index: number; element: ReactElement }) =>
+        index === 0 ? null : element,
+    };
+    const { container: iconContainer } = render(<Smile {...props} />);
+    const { container } = render(
+      <DynamicIcon
+        name="smile"
+        {...props}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(container.innerHTML).toBe(iconContainer.innerHTML);
+    });
+  });
+
+  it('should log an error and keep the fallback when the name does not exist', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { getByTestId } = render(
+      <DynamicIcon
+        // @ts-expect-error
+        name="does-not-exist"
+        fallback={() => <span data-testid="fallback" />}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(consoleError).toHaveBeenCalledWith(
+        new Error('[lucide-react]: Name in Lucide DynamicIcon not found'),
+      );
+    });
+    expect(getByTestId('fallback')).toBeInTheDocument();
+
+    consoleError.mockRestore();
   });
 });

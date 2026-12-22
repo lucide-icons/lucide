@@ -2,20 +2,21 @@ import base64SVG from '@lucide/build-icons/utils/base64SVG';
 import defineExportTemplate from '@lucide/build-icons/utils/defineExportTemplate';
 
 export default defineExportTemplate(
-  async ({ componentName, iconName, iconData, getSvg, deprecated, deprecationReason }) => {
+  async ({
+    componentName,
+    iconName,
+    children,
+    iconData: { aliases = [] },
+    getSvg,
+    deprecated,
+    deprecationReason,
+  }) => {
     const svgContents = await getSvg();
     const svgBase64 = base64SVG(svgContents);
+    const classes = ['lucide', ...new Set([iconName, ...aliases].map((name) => `lucide-${name}`))];
 
     return `
-import createLucideIcon from '../createLucideIcon';
-import type { LucideIconNode, LucideIconData } from '../types';
-
-export const __iconData: LucideIconData = ${JSON.stringify(iconData)}
-
-/**
- * @deprecated Access \`__iconData\` instead.
- */
-export const __iconNode: LucideIconNode[] = __iconData.node;
+import createIcon from '../createIcon';
 
 /**
  * @component @name ${componentName}
@@ -28,7 +29,7 @@ export const __iconNode: LucideIconNode[] = __iconData.node;
  * @returns {JSX.Element} JSX Element
  * ${deprecated ? `@deprecated ${deprecationReason}` : ''}
  */
-const ${componentName} = createLucideIcon(__iconData);
+const ${componentName} = /*#__PURE__*/ createIcon('${componentName}', '${classes.join(' ')}', ${JSON.stringify(children)});
 
 export default ${componentName};
 `;

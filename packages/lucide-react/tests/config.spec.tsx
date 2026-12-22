@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import { House, Icon, LucideProvider } from '../src/lucide-react';
-import { setLucideProps } from '../src/config';
+import { House, Icon, setLucideProps } from '../src/lucide-react';
 import createIcon from '../src/createIcon';
 import { airVent } from './testIconNodes';
 
@@ -102,22 +101,5 @@ describe('setLucideProps', () => {
     otherBuild.setLucideProps({ size: 48 });
 
     expect(renderSvg(<AirVent />)).toHaveAttribute('width', '48');
-  });
-
-  it('gives precedence to LucideProvider', () => {
-    setLucideProps({ size: 48, color: 'red', className: 'app-icon' });
-
-    const svg = renderSvg(
-      <LucideProvider
-        size={16}
-        className="provider-icon"
-      >
-        <House />
-      </LucideProvider>,
-    );
-
-    expect(svg).toHaveAttribute('width', '16');
-    expect(svg).toHaveAttribute('stroke', 'red');
-    expect(svg).toHaveClass('app-icon', 'provider-icon');
   });
 });

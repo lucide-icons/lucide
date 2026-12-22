@@ -3,7 +3,7 @@ import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import React from 'react';
 import SvgPreview from '../../lib/SvgPreview/index.tsx';
 import iconNodes from '../../data/iconNodes';
-import createLucideIcon from 'lucide-react/src/createLucideIcon';
+import Icon from 'lucide-react/src/Icon';
 import Backdrop from '../../lib/SvgPreview/Backdrop.tsx';
 
 export default eventHandler((event) => {
@@ -31,10 +31,7 @@ export default eventHandler((event) => {
     .reverse()
     .find((groupName) => groupName in iconNodes);
   if (!(name in iconNodes) && backdropName) {
-    const iconNode = iconNodes[backdropName];
-
-    const LucideIcon = createLucideIcon(backdropName, iconNode);
-    const svg = renderToStaticMarkup(<LucideIcon />);
+    const svg = renderToStaticMarkup(<Icon iconNode={iconNodes[backdropName]} />);
     const backdropString = svg.replaceAll('\n', '').replace(/<svg[^>]*>|<\/svg>/g, '');
 
     children.push(

@@ -1,16 +1,13 @@
-// @ts-ignore
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+// @vitest-environment node
 
-const readFirstLine = (fileName: string) =>
-  readFileSync(`./src/${fileName}`, 'utf8').split('\n')[0];
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
 
-describe('client directives', () => {
-  it('uses a valid React client directive in Icon.ts', () => {
-    expect(readFirstLine('Icon.ts')).toBe("'use client';");
-  });
+it('only uses the client directive for DynamicIcon, so icons work in Server Components', () => {
+  const clientModules = readdirSync('./src')
+    .filter((fileName) => fileName.endsWith('.ts'))
+    .filter((fileName) => /^['"]use client['"];$/m.test(readFileSync(`./src/${fileName}`, 'utf8')));
 
-  it('uses a valid React client directive in context.ts', () => {
-    expect(readFirstLine('context.ts')).toBe("'use client';");
-  });
+  expect(clientModules).toEqual(['DynamicIcon.ts']);
+  expect(readFileSync('./src/DynamicIcon.ts', 'utf8')).toMatch(/^'use client';\n/);
 });

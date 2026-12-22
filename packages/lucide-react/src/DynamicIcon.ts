@@ -1,13 +1,11 @@
 'use client';
 
 import { createElement, forwardRef, useEffect, useState, type JSX } from 'react';
-import { LucideIcon, LucideIconData, LucideProps } from './types';
+import { LucideIcon, LucideProps } from './types';
 import dynamicIconImports from './dynamicIconImports';
-import Icon from './Icon';
 
 export type DynamicIconModule = {
   default: LucideIcon;
-  __iconData?: LucideIconData;
 };
 
 export type IconName = keyof typeof dynamicIconImports;
@@ -19,19 +17,14 @@ interface DynamicIconComponentProps extends LucideProps {
   fallback?: () => JSX.Element | null;
 }
 
-async function getIconData(name: IconName) {
+async function loadIcon(name: IconName) {
   if (!(name in dynamicIconImports)) {
     throw new Error('[lucide-react]: Name in Lucide DynamicIcon not found');
   }
 
-  // TODO: Replace this with a generic iconNode package.
-  const icon = (await dynamicIconImports[name]()) as DynamicIconModule;
+  const { default: Icon }: DynamicIconModule = await dynamicIconImports[name]();
 
-  if (icon.__iconData != null) {
-    return icon.__iconData;
-  }
-
-  throw new Error('[lucide-react]: Failed to resolve icon data for DynamicIcon');
+  return Icon;
 }
 
 /**
@@ -51,15 +44,15 @@ async function getIconData(name: IconName) {
  */
 const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
   ({ name, fallback: Fallback, ...props }, ref) => {
-    const [iconData, setIconData] = useState<LucideIconData>();
+    const [Icon, setIcon] = useState<LucideIcon>();
 
     useEffect(() => {
       let ignore = false;
 
-      getIconData(name)
-        .then((data) => {
+      loadIcon(name)
+        .then((component) => {
           if (!ignore) {
-            setIconData(data);
+            setIcon(() => component);
           }
         })
         .catch((error) => {
@@ -71,7 +64,7 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
       };
     }, [name]);
 
-    if (iconData == null) {
+    if (Icon == null) {
       if (Fallback == null) {
         return null;
       }
@@ -79,11 +72,7 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
       return createElement(Fallback);
     }
 
-    return createElement(Icon, {
-      ref,
-      ...props,
-      icon: iconData,
-    });
+    return createElement(Icon, { ref, ...props });
   },
 );
 

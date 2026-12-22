@@ -59,9 +59,9 @@ const bundles = [
   },
 ];
 
-// Only add the license banner to Icon.mjs in ESM builds, so it appears once in a bundle (#3744).
-// Every icon imports Icon. The CJS build is one file and keeps its banner.
-const licenseModuleMatcher = /[/\\]src[/\\]Icon\.ts$/;
+// Only add the license banner to iconProps.mjs in ESM builds, so it appears once in a bundle (#3744).
+// Every icon uses it, and so does Icon. The CJS build is one file and keeps its banner.
+const licenseModuleMatcher = /[/\\]src[/\\]iconProps\.ts$/;
 const isNotLicenseChunk = (chunk) => !licenseModuleMatcher.test(chunk.facadeModuleId ?? '');
 
 const configs = bundles
@@ -88,7 +88,7 @@ const configs = bundles
           }),
           // Make sure we emit "use client" directive to make it compatible with Next.js
           preserveDirectives({
-            include: ['src/lucide-react.ts', 'src/DynamicIcon.ts', 'src/context.ts', 'src/Icon.ts'],
+            include: ['src/DynamicIcon.ts'],
             suppressPreserveModulesWarning: true,
           }),
         ],

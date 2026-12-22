@@ -2,7 +2,7 @@ import { eventHandler, setResponseHeader, defaultContentType } from 'h3';
 import iconNodes from '../../../data/iconNodes';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import createLucideIcon from 'lucide-react/src/createLucideIcon';
+import Icon from 'lucide-react/src/Icon';
 import sharp from 'sharp';
 
 export default eventHandler(async (event) => {
@@ -15,7 +15,7 @@ export default eventHandler(async (event) => {
   const data = svgData.slice(0, -4);
 
   const prevSvg = iconNodes[name]
-    ? renderToStaticMarkup(createElement(createLucideIcon(name, iconNodes[name])))
+    ? renderToStaticMarkup(createElement(Icon, { iconNode: iconNodes[name] }))
     : undefined;
 
   const src = Buffer.from(data, 'base64').toString('utf8');
