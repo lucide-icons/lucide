@@ -1,8 +1,10 @@
 import Edit2 from 'lucide-react/dist/esm/icons/edit-2.mjs';
+import { setLucideProps } from 'lucide-react';
 import Droplet from 'lucide-react/icons/droplet';
 import type { LucideIcon } from 'lucide-react/types';
-import { expect, expectTypeOf, test } from 'vitest';
+import { expect, expectTypeOf, onTestFinished, test } from 'vitest';
 import { render } from 'vitest-browser-react';
+import IconShowcase from '../src/IconShowcase';
 import App from '../src/App';
 
 test('renders Lucide public APIs in a real browser', async () => {
@@ -32,11 +34,6 @@ test('renders Lucide public APIs in a real browser', async () => {
     expect(child.getAttribute('vector-effect')).toBe('non-scaling-stroke');
   }
 
-  const providerIcon = screen.getByTestId('provider-icon');
-  await expect.element(providerIcon).toHaveAttribute('width', '32');
-  await expect.element(providerIcon).toHaveAttribute('stroke', 'purple');
-  await expect.element(providerIcon).toHaveAttribute('stroke-width', '3');
-
   const aliasIcon = screen.getByTestId('alias-icon');
   const canonicalIcon = screen.getByTestId('canonical-icon');
   await expect.element(aliasIcon).toBeVisible();
@@ -47,4 +44,25 @@ test('renders Lucide public APIs in a real browser', async () => {
   await expect.element(dynamicIcon).toBeVisible();
   await expect.element(dynamicIcon).toHaveAttribute('aria-label', 'Dynamic circle');
   await expect.element(dynamicIcon).not.toHaveAttribute('aria-hidden');
+});
+
+test('applies the defaults from setLucideProps, which explicit props override', async () => {
+  setLucideProps({ className: 'app-icon', color: 'purple', size: 32, strokeWidth: 3 });
+  onTestFinished(() => setLucideProps({}));
+
+  const screen = await render(<IconShowcase />);
+
+  for (const testId of ['static-icon', 'canonical-icon', 'dynamic-icon']) {
+    const icon = screen.getByTestId(testId);
+    await expect.element(icon).toHaveAttribute('width', '32');
+    await expect.element(icon).toHaveAttribute('stroke', 'purple');
+    await expect.element(icon).toHaveAttribute('stroke-width', '3');
+    await expect.element(icon).toHaveClass('app-icon');
+  }
+
+  const customIcon = screen.getByTestId('custom-icon');
+  await expect.element(customIcon).toHaveAttribute('width', '48');
+  await expect.element(customIcon).toHaveAttribute('stroke', 'red');
+  await expect.element(customIcon).toHaveAttribute('stroke-width', '4');
+  await expect.element(customIcon).toHaveClass('app-icon', 'consumer-icon');
 });

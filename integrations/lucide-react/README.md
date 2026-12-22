@@ -8,7 +8,13 @@ Every fixture runs three checks:
 - TypeScript with `noEmit`;
 - Vitest Browser Mode in Chromium.
 
-The React Router fixture also resolves the package entry points with Node's own resolver (`node --test`), since the browser suite only sees them through Vite.
+Each browser suite renders the icons twice: with the built-in defaults, and with defaults from `setLucideProps`.
+
+Three fixtures check more:
+
+- **Next.js** runs `next start` and `next dev` (`node --test`), since the browser suite renders the page as a client component. It fails on hydration errors, and when the icons of a Server Component end up in the client JavaScript.
+- **React Router** resolves the package entry points with Node's own resolver (`node --test`), since the browser suite only sees them through Vite. It also checks that defaults set through the root entry reach single icons, which Node loads from another build.
+- **Vite** runs animations with `renderShape` and [Motion](https://motion.dev), and checks line drawing on every frame.
 
 From the repository root, install Chromium once and run the complete suite:
 

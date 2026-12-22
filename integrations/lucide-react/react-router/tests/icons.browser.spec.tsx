@@ -1,6 +1,8 @@
-import { expect, test } from 'vitest';
+import { setLucideProps } from 'lucide-react';
+import { expect, onTestFinished, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { MemoryRouter, Route, Routes } from 'react-router';
+import IconShowcase from '../app/IconShowcase';
 import About from '../app/routes/about';
 import Home from '../app/routes/home';
 
@@ -43,11 +45,6 @@ test('renders Lucide public APIs and survives router navigation', async () => {
     expect(child.getAttribute('vector-effect')).toBe('non-scaling-stroke');
   }
 
-  const providerIcon = screen.getByTestId('provider-icon');
-  await expect.element(providerIcon).toHaveAttribute('width', '32');
-  await expect.element(providerIcon).toHaveAttribute('stroke', 'purple');
-  await expect.element(providerIcon).toHaveAttribute('stroke-width', '3');
-
   const dynamicIcon = screen.getByTestId('dynamic-icon');
   await expect.element(dynamicIcon).toBeVisible();
   await expect.element(dynamicIcon).toHaveAttribute('aria-label', 'Dynamic circle');
@@ -55,4 +52,25 @@ test('renders Lucide public APIs and survives router navigation', async () => {
 
   await screen.getByRole('link', { name: 'About' }).click();
   await expect.element(screen.getByTestId('route-icon')).toBeVisible();
+});
+
+test('applies the defaults from setLucideProps, which explicit props override', async () => {
+  setLucideProps({ className: 'app-icon', color: 'purple', size: 32, strokeWidth: 3 });
+  onTestFinished(() => setLucideProps({}));
+
+  const screen = await render(<IconShowcase />);
+
+  for (const testId of ['static-icon', 'canonical-icon', 'dynamic-icon']) {
+    const icon = screen.getByTestId(testId);
+    await expect.element(icon).toHaveAttribute('width', '32');
+    await expect.element(icon).toHaveAttribute('stroke', 'purple');
+    await expect.element(icon).toHaveAttribute('stroke-width', '3');
+    await expect.element(icon).toHaveClass('app-icon');
+  }
+
+  const customIcon = screen.getByTestId('custom-icon');
+  await expect.element(customIcon).toHaveAttribute('width', '48');
+  await expect.element(customIcon).toHaveAttribute('stroke', 'red');
+  await expect.element(customIcon).toHaveAttribute('stroke-width', '4');
+  await expect.element(customIcon).toHaveClass('app-icon', 'consumer-icon');
 });

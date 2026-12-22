@@ -130,6 +130,7 @@ catalog:
   markdown-it: ^15.0.3
   markdown-it-container: ^4.0.0
   minimist: ^1.2.8
+  motion: ^15.0.3
   motion-v: 2.11.0
   next: 16.4.5
   ng-packagr: ^22.2.5

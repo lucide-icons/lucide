@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 // The browser suite resolves lucide-react through Vite. These checks use Node's own resolver,
 // which is what a server runtime sees, so the `exports` map is verified the way #2743 hit it.
@@ -63,4 +65,18 @@ test('the resolved entries load and export icon components', async () => {
   assert.equal(root.Camera.displayName, 'Camera');
   assert.equal(camera.default.displayName, 'Camera');
   assert.equal(require('lucide-react').Camera.displayName, 'Camera');
+});
+
+test('defaults set through the root entry also apply to single icons', async (t) => {
+  const { Camera: rootCamera, setLucideProps } = await import('lucide-react');
+  const { default: camera } = await import('lucide-react/icons/camera');
+
+  // They come from the CommonJS and the ESM build, so they do not share any modules.
+  assert.notEqual(rootCamera, camera);
+
+  setLucideProps({ size: 32 });
+  t.after(() => setLucideProps({}));
+
+  assert.match(renderToStaticMarkup(createElement(rootCamera)), /width="32"/);
+  assert.match(renderToStaticMarkup(createElement(camera)), /width="32"/);
 });

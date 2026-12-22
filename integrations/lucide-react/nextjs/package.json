@@ -7,7 +7,8 @@
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
     "test:browser": "vitest run",
-    "check": "pnpm build && pnpm typecheck && pnpm test:browser"
+    "test:node": "node --test tests/server.node.test.ts",
+    "check": "pnpm build && pnpm test:node && pnpm typecheck && pnpm test:browser"
   },
   "dependencies": {
     "lucide-react": "workspace:*",
@@ -16,10 +17,12 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",

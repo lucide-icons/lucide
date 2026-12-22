@@ -1,4 +1,4 @@
-import { Camera, House, LucideProvider, Pen } from 'lucide-react';
+import { Camera, Pen } from 'lucide-react';
 import Droplet from 'lucide-react/icons/droplet';
 import Edit2 from 'lucide-react/dist/esm/icons/edit-2.mjs';
 import { DynamicIcon } from 'lucide-react/dynamic';
@@ -15,13 +15,6 @@ export default function IconShowcase() {
         strokeWidth={4}
         nonScalingStroke
       />
-      <LucideProvider
-        color="purple"
-        size={32}
-        strokeWidth={3}
-      >
-        <House data-testid="provider-icon" />
-      </LucideProvider>
       <Pen data-testid="alias-icon" />
       <Edit2 data-testid="canonical-icon" />
       <DynamicIcon
