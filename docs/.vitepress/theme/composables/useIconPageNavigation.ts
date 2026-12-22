@@ -1,4 +1,5 @@
 import { useRouter } from 'vitepress';
+import { DRAWER_PARAM, toHref } from '../utils/iconDrawerUrl';
 
 /**
  * Opening the icon drawer already puts the URL of the icon page in the address bar, without
@@ -12,7 +13,8 @@ export default function useIconPageNavigation() {
     if (window.location.pathname !== route.path) {
       const url = new URL(window.location.href);
       url.pathname = route.path;
-      window.history.replaceState(window.history.state, '', url);
+      url.searchParams.delete(DRAWER_PARAM);
+      window.history.replaceState(window.history.state, '', toHref(url));
     }
 
     return go(path);
