@@ -35,10 +35,17 @@ const rule: SvgRule<Options> = {
           const attribute = node.attributes.find((attr) => attr.name === name);
 
           if (!attribute) {
+            // After the last attribute, or the element name. Where it goes is up to the formatter.
+            const after = node.attributes.at(-1) ?? node.openStart;
             context.report({
               loc: node.openStart.loc,
               messageId: 'missing',
               data: { element: node.name, expected },
+              // Without a required value there is nothing to add.
+              fix:
+                value === null
+                  ? undefined
+                  : (fixer) => fixer.insertTextAfterRange(after.range, ` ${expected}`),
             });
           } else if (value !== null && attribute.value !== value) {
             context.report({

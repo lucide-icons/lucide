@@ -133,6 +133,8 @@ export default defineConfig([
       ],
       // Icons must stay the way `pnpm optimize` leaves them. Fixable with `eslint --fix`.
       'svg/optimized': ['error', { plugins: svgoPlugins }],
+      // Circles and rectangles are drawn with <circle> and <rect>. Fixable with `eslint --fix`.
+      'svg/prefer-shapes': 'error',
     },
   },
   {

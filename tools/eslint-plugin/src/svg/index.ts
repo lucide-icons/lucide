@@ -5,6 +5,7 @@ import allowedAttrs from './rules/allowed-attrs.ts';
 import allowedElements from './rules/allowed-elements.ts';
 import noText from './rules/no-text.ts';
 import optimized from './rules/optimized.ts';
+import preferShapes from './rules/prefer-shapes.ts';
 import requireAttrs from './rules/require-attrs.ts';
 
 /**
@@ -15,7 +16,7 @@ import requireAttrs from './rules/require-attrs.ts';
  * icon may have. Use it by setting `languageOptions.parser` to `svg.parser`.
  *
  * Whether its values are optimized is checked by `optimized`, which compares a file with what SVGO
- * makes of it.
+ * makes of it. Whether a path should be a `<circle>` or `<rect>` is checked by `prefer-shapes`.
  *
  * How a file is formatted is not checked here. That is up to Prettier, see
  * `prettier-plugin-lucide-svg.mjs`.
@@ -29,6 +30,7 @@ const plugin = {
     'allowed-elements': allowedElements,
     'no-text': noText,
     optimized,
+    'prefer-shapes': preferShapes,
     'require-attrs': requireAttrs,
   },
 } satisfies ESLint.Plugin & { parser: Linter.Parser };

@@ -1,5 +1,5 @@
 import type { SvgRule } from '../types.ts';
-import { list, quoted } from '../utils.ts';
+import { list, quoted, removalRange } from '../utils.ts';
 
 /** Element name → the attributes it may have. Elements that are not listed are not checked. */
 type Options = [Record<string, string[]>];
@@ -7,6 +7,8 @@ type Options = [Record<string, string[]>];
 const rule: SvgRule<Options> = {
   meta: {
     type: 'problem',
+    // Removes them, like `removeAttrs` in prettier-plugin-lucide-svg.mjs does when formatting.
+    fixable: 'code',
     docs: { description: 'Only allow the listed attributes on an element' },
     schema: [
       {
@@ -22,6 +24,7 @@ const rule: SvgRule<Options> = {
   },
   create(context) {
     const [allowedByElement] = context.options;
+    const { text } = context.sourceCode;
 
     return {
       Element(node) {
@@ -34,6 +37,7 @@ const rule: SvgRule<Options> = {
             loc: attribute.loc,
             messageId: allowed.length > 0 ? 'notAllowed' : 'none',
             data: { name: attribute.name, element: node.name, allowed: list(allowed, quoted) },
+            fix: (fixer) => fixer.removeRange(removalRange(text, attribute)),
           });
         }
       },
