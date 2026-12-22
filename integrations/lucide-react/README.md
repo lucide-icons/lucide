@@ -19,3 +19,19 @@ pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-react/**' chec
 ```
 
 The fixtures depend on `lucide-react` through `workspace:*`, but import only its public package entry points. The first command builds `lucide-react` before running any consumer checks.
+
+## Benchmark
+
+`benchmark` is not a fixture. It compares two production builds of `lucide-react`: the markup of every icon, exports, bundle size and speed. It fails when the markup differs.
+
+Build the version to compare with in a separate worktree, then pass its package directory:
+
+```sh
+git worktree add ../lucide-baseline <commit>
+pnpm --dir ../lucide-baseline install
+pnpm --dir ../lucide-baseline --filter lucide-react build
+pnpm --filter lucide-react build
+pnpm --filter @lucide/integration-react-benchmark benchmark --baseline "$PWD/../lucide-baseline/packages/lucide-react"
+```
+
+Timings depend on the machine, so only compare numbers from the same run. `benchmark/baseline.json` records `next` at b1d3fc7, from before the Version 2 rendering changes.

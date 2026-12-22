@@ -1,0 +1,21 @@
+{
+  "name": "@lucide/integration-react-benchmark",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "benchmark": "node run.mts"
+  },
+  "dependencies": {
+    "lucide-react": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "esbuild": "catalog:",
+    "playwright": "catalog:"
+  }
+}

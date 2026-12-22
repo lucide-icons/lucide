@@ -1,0 +1,54 @@
+{
+  "commit": "b1d3fc7bd24a2c371d7ed9d53c7b510478b5ea28",
+  "environment": {
+    "node": "v22.24.0",
+    "chromium": "159.0.8154.112",
+    "react": "19.3.1",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4
+  },
+  "exports": {
+    "icons": 2203,
+    "total": 7577,
+    "other": ["Icon", "LucideProvider", "createLucideIcon", "icons", "useLucideContext"]
+  },
+  "clientModules": ["dist/esm/DynamicIcon.mjs", "dist/esm/Icon.mjs", "dist/esm/context.mjs"],
+  "size": [
+    {
+      "icons": 1,
+      "minified": 3378,
+      "gzipped": 1700
+    },
+    {
+      "icons": 10,
+      "minified": 6361,
+      "gzipped": 2711
+    },
+    {
+      "icons": 100,
+      "minified": 35554,
+      "gzipped": 12077
+    }
+  ],
+  "milliseconds": {
+    "evaluation": 32.8,
+    "serverRender": 12.08,
+    "render": [
+      {
+        "differentIcons": 1,
+        "firstRender": 10.2,
+        "rerender": 7
+      },
+      {
+        "differentIcons": 20,
+        "firstRender": 12.1,
+        "rerender": 8
+      },
+      {
+        "differentIcons": 1000,
+        "firstRender": 15.9,
+        "rerender": 8.6
+      }
+    ]
+  }
+}
