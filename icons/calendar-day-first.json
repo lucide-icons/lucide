@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Setting the first day of the week in calendar settings",
+    "Indicating the start of a month or billing period",
+    "Jumping to the beginning of a date range in date pickers",
+    "Highlighting today's date in calendar views",
+    "Marking a day with a scheduled event on a calendar"
+  ],
+  "tags": [
+    "$extends:calendar",
+    "start",
+    "beginning",
+    "week",
+    "weekday",
+    "monday",
+    "sunday",
+    "schedule",
+    "range",
+    "period"
+  ],
+  "categories": [
+    "$extends:calendar"
+  ]
+}

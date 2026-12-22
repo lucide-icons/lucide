@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Setting the last day of the week in calendar settings",
+    "Indicating the end of a month or billing period",
+    "Jumping to the end of a date range in date pickers",
+    "Highlighting today's date in calendar views",
+    "Marking a day with a scheduled event on a calendar"
+  ],
+  "tags": [
+    "$extends:calendar",
+    "end",
+    "final",
+    "week",
+    "weekday",
+    "saturday",
+    "sunday",
+    "deadline",
+    "schedule",
+    "range",
+    "period",
+    "last day",
+    "month end",
+    "billing cycle"
+  ],
+  "categories": [
+    "$extends:calendar"
+  ]
+}
