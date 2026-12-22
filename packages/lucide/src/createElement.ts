@@ -14,7 +14,9 @@ const createSVGElement = ([tag, attrs, children]: CreateSVGElementParams) => {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
 
   Object.keys(attrs).forEach((name) => {
-    element.setAttribute(name, String(attrs[name]));
+    if (attrs[name] != null) {
+      element.setAttribute(name, String(attrs[name]));
+    }
   });
 
   if (children?.length) {
