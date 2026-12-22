@@ -15,7 +15,7 @@ import useScrollToCategory from '../../composables/useScrollToCategory';
 import { useCategoryView } from '../../composables/useCategoryView';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useIconDrawer from '../../composables/useIconDrawer';
-import { DRAWER_PARAM, toHref } from '../../utils/iconDrawerUrl';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 
 const ICON_SIZE = 56;
@@ -167,7 +167,7 @@ function handleCloseDrawer() {
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/categories';
-  url.searchParams.delete(DRAWER_PARAM);
+  url.searchParams.delete(SELECTED_PARAM);
 
   if (searchQueryDebounced.value) {
     url.searchParams.set('search', searchQueryDebounced.value);

@@ -15,7 +15,7 @@ import useFetchCategories from '../../composables/useFetchCategories';
 import chunkArray from '../../utils/chunkArray';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useIconDrawer from '../../composables/useIconDrawer';
-import { DRAWER_PARAM, toHref } from '../../utils/iconDrawerUrl';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 import Icon from '@lucide/vue/src/Icon';
 import { listSortDescending } from '~/.vitepress/data/iconNodes';
@@ -204,7 +204,7 @@ function handleCloseDrawer() {
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/';
-  url.searchParams.delete(DRAWER_PARAM);
+  url.searchParams.delete(SELECTED_PARAM);
 
   if (searchQueryDebounced.value) {
     url.searchParams.set('search', searchQueryDebounced.value);

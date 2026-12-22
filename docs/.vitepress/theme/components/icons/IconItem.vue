@@ -10,7 +10,7 @@ import Tooltip from '../base/Tooltip.vue';
 import { diamond } from '../../../data/iconNodes';
 import { setLibraryParams } from '../../composables/useExternalLibs';
 import { DRAWER_MEDIA_QUERY } from '../../composables/useIconDrawer';
-import { DRAWER_PARAM, toHref } from '../../utils/iconDrawerUrl';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 
 const downloadText = 'Download!';
 const copiedText = 'Copied!';
@@ -80,7 +80,7 @@ async function navigateToIcon(event) {
     event.preventDefault();
 
     const url = new URL(href.value, window.location.origin);
-    url.searchParams.set(DRAWER_PARAM, '');
+    url.searchParams.set(SELECTED_PARAM, '');
     // Keep ?library= so the selection survives opening and closing the drawer.
     setLibraryParams(url);
 

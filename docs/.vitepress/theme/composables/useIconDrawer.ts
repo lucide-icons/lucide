@@ -1,6 +1,6 @@
 import { nextTick, onMounted, ref } from 'vue';
 import { useRouter, type Router } from 'vitepress';
-import { DRAWER_PARAM, getDrawerIconName, toHref } from '../utils/iconDrawerUrl';
+import { SELECTED_PARAM, getDrawerIconName, toHref } from '../utils/iconDrawerUrl';
 
 // Below this width there is no room for the drawer, icons open their detail page instead.
 export const DRAWER_MEDIA_QUERY = '(min-width: 53.75rem)';
@@ -26,7 +26,7 @@ async function openDrawerOnOverview(router: Router, drawerUrl: URL, iconName: st
 
   const overviewUrl = new URL(drawerUrl);
   overviewUrl.pathname = OVERVIEW_PATH;
-  overviewUrl.searchParams.delete(DRAWER_PARAM);
+  overviewUrl.searchParams.delete(SELECTED_PARAM);
 
   await router.go(toHref(overviewUrl), { replace: true });
   await nextTick();
@@ -76,7 +76,7 @@ export function setupIconDrawer(router: Router) {
 }
 
 /**
- * For the icon detail pages: a visit that starts on `?open-drawer` gets the static detail page,
+ * For the icon detail pages: a visit that starts on `?selected` gets the static detail page,
  * and moves on to the overview from there.
  */
 export function useIconDrawerRedirect() {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCategoryView } from '../../composables/useCategoryView';
 import useIconDrawer from '../../composables/useIconDrawer';
-import { DRAWER_PARAM, toHref } from '../../utils/iconDrawerUrl';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 
 interface Header {
   level: number;
@@ -34,7 +34,7 @@ function onClick(categoryName: string) {
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/categories';
-  url.searchParams.delete(DRAWER_PARAM);
+  url.searchParams.delete(SELECTED_PARAM);
   url.hash = categoryName;
   window.history.pushState({}, '', toHref(url));
 }
