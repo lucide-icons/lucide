@@ -2,22 +2,28 @@
 import { createElement, useState, type ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import type { LucideShapeRenderer } from 'lucide-react';
 // @ts-expect-error Resolved by run.mts.
 import { icons as baseline } from 'baseline';
 // @ts-expect-error Resolved by run.mts.
 import { icons as current } from 'current';
+import { shapeRenderers } from './shapes.ts';
 
-type Icons = Record<string, ComponentType<{ size?: number }>>;
-type Build = 'baseline' | 'current';
+type IconProps = { size?: number; renderShape?: LucideShapeRenderer };
+type Icons = Record<string, ComponentType<IconProps>>;
+type Variant = { icons: Icons; renderShape?: LucideShapeRenderer };
 
-const builds: Record<Build, Icons> = { baseline, current };
 const RENDERED_ICONS = 1000;
 const WARMUP_ROUNDS = 25;
 const ROUNDS = 75;
 
 const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
-function measure(components: ComponentType<{ size?: number }>[]) {
+function measure({ icons, ...props }: Variant, names: string[]) {
+  const components = Array.from(
+    { length: RENDERED_ICONS },
+    (_, index) => icons[names[index % names.length]],
+  );
   const container = document.body.appendChild(document.createElement('div'));
   const root = createRoot(container);
   let update!: (size: number) => void;
@@ -26,7 +32,7 @@ function measure(components: ComponentType<{ size?: number }>[]) {
     const [size, setSize] = useState(24);
     update = setSize;
 
-    return components.map((component, key) => createElement(component, { key, size }));
+    return components.map((component, key) => createElement(component, { key, size, ...props }));
   };
 
   const time = (callback: () => void) => {
@@ -44,26 +50,24 @@ function measure(components: ComponentType<{ size?: number }>[]) {
   return { firstRender, rerender };
 }
 
-/** Renders 1,000 icons, repeating the given names. The builds take turns, so both warm up alike. */
-async function benchmark(names: string[]) {
-  const samples = {
-    baseline: { firstRender: [] as number[], rerender: [] as number[] },
-    current: { firstRender: [] as number[], rerender: [] as number[] },
-  };
+/** Renders 1,000 icons, repeating the given names. The variants take turns, so all warm up alike. */
+async function compare(variants: Record<string, Variant>, names: string[]) {
+  const entries = Object.entries(variants).map(([name, variant]) => ({
+    name,
+    variant,
+    firstRender: [] as number[],
+    rerender: [] as number[],
+  }));
 
   for (let round = 0; round < WARMUP_ROUNDS + ROUNDS; round++) {
-    const order: Build[] = round % 2 ? ['baseline', 'current'] : ['current', 'baseline'];
+    const first = round % entries.length;
 
-    for (const build of order) {
-      const components = Array.from(
-        { length: RENDERED_ICONS },
-        (_, index) => builds[build][names[index % names.length]],
-      );
-      const { firstRender, rerender } = measure(components);
+    for (const entry of [...entries.slice(first), ...entries.slice(0, first)]) {
+      const { firstRender, rerender } = measure(entry.variant, names);
 
       if (round >= WARMUP_ROUNDS) {
-        samples[build].firstRender.push(firstRender);
-        samples[build].rerender.push(rerender);
+        entry.firstRender.push(firstRender);
+        entry.rerender.push(rerender);
       }
     }
 
@@ -71,12 +75,25 @@ async function benchmark(names: string[]) {
     await new Promise((resolve) => setTimeout(resolve));
   }
 
-  const summarize = (build: Build) => ({
-    firstRender: median(samples[build].firstRender),
-    rerender: median(samples[build].rerender),
-  });
-
-  return { baseline: summarize('baseline'), current: summarize('current') };
+  return Object.fromEntries(
+    entries.map(({ name, firstRender, rerender }) => [
+      name,
+      { firstRender: median(firstRender), rerender: median(rerender) },
+    ]),
+  );
 }
 
-Object.assign(window, { benchmark });
+Object.assign(window, {
+  compareBuilds: (names: string[]) =>
+    compare({ baseline: { icons: baseline }, current: { icons: current } }, names),
+  compareShapeRenderers: (names: string[]) =>
+    compare(
+      Object.fromEntries(
+        Object.entries(shapeRenderers).map(([name, renderShape]) => [
+          name,
+          { icons: current, renderShape },
+        ]),
+      ),
+      names,
+    ),
+});

@@ -28,7 +28,7 @@ The fixtures depend on `lucide-react` through `workspace:*`, but import only its
 
 ## Benchmark
 
-`benchmark` is not a fixture. It compares two production builds of `lucide-react`: the markup of every icon, exports, bundle size and speed. It fails when the markup differs.
+`benchmark` is not a fixture. It compares two production builds of `lucide-react`: the markup of every icon, exports, bundle size and speed. It also measures the ways to use `renderShape`. It fails when the markup differs or a bundle is larger.
 
 Build the version to compare with in a separate worktree, then pass its package directory:
 
@@ -40,4 +40,4 @@ pnpm --filter lucide-react build
 pnpm --filter @lucide/integration-react-benchmark benchmark --baseline "$PWD/../lucide-baseline/packages/lucide-react"
 ```
 
-Timings depend on the machine, so only compare numbers from the same run. `benchmark/baseline.json` records `next` at b1d3fc7, from before the Version 2 rendering changes.
+Timings depend on the machine, so only compare numbers from the same run. [`benchmark/RESULTS.md`](./benchmark/RESULTS.md) has the results of the Version 2 rendering changes.

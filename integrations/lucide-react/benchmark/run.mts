@@ -4,10 +4,11 @@
  *   pnpm benchmark --baseline <package directory> [options]
  *
  *   --current <package directory>  The build to compare. Defaults to packages/lucide-react.
- *   --output <file>                Saves the results of the baseline.
+ *   --output <file>                Saves the results as JSON.
  *   --chromium <executable>        Uses another browser than the one Playwright installs.
  *
- * It exits with an error when the markup of an icon differs. See ../README.md.
+ * It exits with an error when the markup of an icon differs or a bundle is larger than the
+ * baseline. Timings vary too much between runs for that. See ../README.md.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -18,6 +19,7 @@ import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { build, type BuildOptions, type Plugin } from 'esbuild';
 import { chromium, type Browser } from 'playwright';
+import type { ShapeRendererName } from './shapes.ts';
 
 const { values: args } = parseArgs({
   options: {
@@ -137,6 +139,7 @@ async function measureServer() {
     const code = await bundle(
       `export * as baseline from 'baseline';
        export * as current from 'current';
+       export { shapeRenderers } from './shapes.ts';
        export { createElement } from 'react';
        export { renderToStaticMarkup } from 'react-dom/server';`,
       { platform: 'node', format: 'cjs', minify: false },
@@ -144,7 +147,7 @@ async function measureServer() {
     await writeFile(file, code);
 
     const { default: server } = await import(pathToFileURL(file).href);
-    const { createElement, renderToStaticMarkup } = server;
+    const { createElement, renderToStaticMarkup, shapeRenderers } = server;
     const names = Object.keys(server.baseline.icons).filter((name) => name in server.current.icons);
 
     const cases = propCases(createElement);
@@ -159,28 +162,50 @@ async function measureServer() {
     );
 
     const icons = pick(names, 1000);
-    const samples: PerBuild<number[]> = { baseline: [], current: [] };
 
-    for (let index = 0; index < 200; index++) {
-      for (const version of index % 2 ? builds : builds.toReversed()) {
-        const element = createElement(
-          'div',
-          null,
-          ...icons.map((name) => createElement(server[version].icons[name])),
-        );
-        const start = performance.now();
-        renderToStaticMarkup(element);
+    /** Renders 1,000 different icons. The variants take turns, so all warm up alike. */
+    const compare = <Name extends string>(
+      variants: Record<Name, { version: Build; renderShape?: unknown }>,
+    ) => {
+      const entries = Object.entries(variants) as [Name, (typeof variants)[Name]][];
+      const samples = Object.fromEntries(entries.map(([name]) => [name, [] as number[]]));
 
-        if (index >= 50) {
-          samples[version].push(performance.now() - start);
+      for (let index = 0; index < 200; index++) {
+        const first = index % entries.length;
+
+        for (const [name, variant] of [...entries.slice(first), ...entries.slice(0, first)]) {
+          const { version, ...props } = variant;
+          const element = createElement(
+            'div',
+            null,
+            ...icons.map((icon) => createElement(server[version].icons[icon], props)),
+          );
+          const start = performance.now();
+          renderToStaticMarkup(element);
+
+          if (index >= 50) {
+            samples[name].push(performance.now() - start);
+          }
         }
       }
-    }
+
+      return Object.fromEntries(
+        entries.map(([name]) => [name, round(median(samples[name]))]),
+      ) as Record<Name, number>;
+    };
 
     return {
       names,
       markup: { icons: names.length, propCombinations: cases.length, differences },
-      serverRender: await perBuild((name) => round(median(samples[name]))),
+      serverRender: compare({ baseline: { version: 'baseline' }, current: { version: 'current' } }),
+      shapesServerRender: compare(
+        Object.fromEntries(
+          Object.entries(shapeRenderers).map(([name, renderShape]) => [
+            name,
+            { version: 'current', renderShape },
+          ]),
+        ) as Record<ShapeRendererName, { version: Build; renderShape?: unknown }>,
+      ),
       exports: await perBuild((name) => {
         const components = new Set(Object.values(server[name].icons));
 
@@ -194,6 +219,29 @@ async function measureServer() {
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+}
+
+/** Measures how long Node takes to load the package, in a new process for every sample. */
+function measureNodeLoad() {
+  const script = `
+    const load = require('node:module').createRequire(process.argv[1] + '/');
+    load('react');
+    const start = performance.now();
+    load('./dist/cjs/lucide-react.js');
+    console.log(performance.now() - start);
+  `;
+  const samples: PerBuild<number[]> = { baseline: [], current: [] };
+
+  for (let index = 0; index < 20; index++) {
+    for (const name of index % 2 ? builds : builds.toReversed()) {
+      const output = execFileSync(process.execPath, ['--eval', script, directories[name]], {
+        env: { ...process.env, NODE_ENV: 'production' },
+      });
+      samples[name].push(Number(output));
+    }
+  }
+
+  return perBuild((name) => round(median(samples[name])));
 }
 
 /** Lists the modules that opt out of Server Components. */
@@ -228,32 +276,41 @@ const measureSize = (names: string[]) =>
 
 /* Browser */
 
+type RenderTimes = { firstRender: number; rerender: number };
+
 async function measureBrowser(browser: Browser, names: string[]) {
   const code = await bundle(`import './client.ts';`, { format: 'iife' });
-  const results = [];
 
-  for (const count of [1, 20, 1000]) {
+  const run = async <Name extends string>(
+    benchmark: 'compareBuilds' | 'compareShapeRenderers',
+    differentIcons: number,
+  ) => {
     const page = await browser.newPage();
     await page.setContent('<!doctype html><title>Benchmark</title>');
     await page.addScriptTag({ content: code });
 
-    const result: PerBuild<{ firstRender: number; rerender: number }> = await page.evaluate(
+    const result: Record<string, RenderTimes> = await page.evaluate(
       // @ts-expect-error Defined by client.ts.
-      (selection) => window.benchmark(selection),
-      pick(names, count),
+      ([name, selection]) => window[name](selection),
+      [benchmark, pick(names, differentIcons)] as const,
     );
     await page.close();
 
-    results.push({
-      differentIcons: count,
-      ...(await perBuild((name) => ({
-        firstRender: round(result[name].firstRender),
-        rerender: round(result[name].rerender),
-      }))),
-    });
+    return Object.fromEntries(
+      Object.entries(result).map(([name, { firstRender, rerender }]) => [
+        name,
+        { firstRender: round(firstRender), rerender: round(rerender) },
+      ]),
+    ) as Record<Name, RenderTimes>;
+  };
+
+  const render = [];
+
+  for (const differentIcons of [1, 20, 1000]) {
+    render.push({ differentIcons, ...(await run<Build>('compareBuilds', differentIcons)) });
   }
 
-  return results;
+  return { render, shapes: await run<ShapeRendererName>('compareShapeRenderers', 1000) };
 }
 
 /** Measures how long the modules of all icons take to run, in a new page for every sample. */
@@ -286,17 +343,22 @@ async function measureEvaluation(browser: Browser, names: string[]) {
 
 /* Report */
 
-const { names, markup, exports, serverRender } = await measureServer();
+const { names, markup, exports, serverRender, shapesServerRender } = await measureServer();
 const [size, clientModules] = await Promise.all([measureSize(names), perBuild(findClientModules)]);
 
 const browser = await chromium.launch({ executablePath: args.chromium });
 const chromiumVersion = browser.version();
 // One at a time, so the measurements do not compete for the CPU.
+const nodeLoad = await measureNodeLoad();
 const evaluation = await measureEvaluation(browser, names);
-const render = await measureBrowser(browser, names);
+const { render, shapes } = await measureBrowser(browser, names);
 await browser.close();
 
 const [difference] = markup.differences;
+const largerBundles = size.filter(
+  ({ baseline, current }) =>
+    current.minified > baseline.minified || current.gzipped > baseline.gzipped,
+);
 
 console.log(
   `\nMarkup: ${markup.differences.length} differences in ${markup.icons} icons with ${markup.propCombinations} prop combinations each`,
@@ -323,6 +385,7 @@ console.table(
 console.log('Median time, in ms');
 console.table([
   { measurement: `Run the modules of all ${names.length} icons`, ...evaluation },
+  { measurement: 'Load the package in Node', ...nodeLoad },
   { measurement: 'Server render of 1000 icons', ...serverRender },
   ...render.flatMap(({ differentIcons, baseline, current }) =>
     (['firstRender', 'rerender'] as const).map((key) => ({
@@ -333,12 +396,27 @@ console.table([
   ),
 ]);
 
-// Only the baseline, as a record of the build that later changes are compared with.
+console.log('Median time with `renderShape` in the current build, 1000 different icons, in ms');
+console.table([
+  { measurement: 'Server render', ...shapesServerRender },
+  ...(['firstRender', 'rerender'] as const).map((key) => ({
+    measurement: key === 'rerender' ? 'Rerender' : 'First render',
+    ...Object.fromEntries(Object.entries(shapes).map(([name, times]) => [name, times[key]])),
+  })),
+]);
+
+if (largerBundles.length > 0) {
+  console.log(
+    `Larger than the baseline: bundles of ${largerBundles.map(({ icons }) => icons).join(', ')} icons`,
+  );
+}
+
 if (args.output) {
   const reactPackage = path.join(import.meta.dirname, 'node_modules/react/package.json');
-  const commit = execFileSync('git', ['-C', directories.baseline, 'rev-parse', 'HEAD']);
   const results = {
-    commit: String(commit).trim(),
+    commits: await perBuild((name) =>
+      String(execFileSync('git', ['-C', directories[name], 'rev-parse', 'HEAD'])).trim(),
+    ),
     environment: {
       node: process.version,
       chromium: chromiumVersion,
@@ -346,17 +424,14 @@ if (args.output) {
       cpu: os.cpus()[0]?.model,
       cores: os.cpus().length,
     },
-    exports: exports.baseline,
-    clientModules: clientModules.baseline,
-    size: size.map(({ icons, baseline }) => ({ icons, ...baseline })),
-    milliseconds: {
-      evaluation: evaluation.baseline,
-      serverRender: serverRender.baseline,
-      render: render.map(({ differentIcons, baseline }) => ({ differentIcons, ...baseline })),
-    },
+    markup: { ...markup, differences: markup.differences.length },
+    exports,
+    clientModules,
+    size,
+    milliseconds: { evaluation, nodeLoad, serverRender, render, shapesServerRender, shapes },
   };
 
   await writeFile(args.output, `${JSON.stringify(results, null, 2)}\n`);
 }
 
-process.exitCode = difference ? 1 : 0;
+process.exitCode = difference || largerBundles.length > 0 ? 1 : 0;
