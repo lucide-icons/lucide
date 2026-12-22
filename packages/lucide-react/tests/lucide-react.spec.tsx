@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { Pen, Edit2, Grid, createLucideIcon, LucideIconData } from '../src/lucide-react';
+import { Pen, Edit2, Grid, Icon, LucideIconData } from '../src/lucide-react';
 import defaultAttributes from '../src/defaultAttributes';
 
 describe('Using lucide icon components', () => {
@@ -105,8 +105,12 @@ describe('Using lucide icon components', () => {
       aliases: ['drop'],
     };
     const testClass = 'my-class';
-    const Icon = createLucideIcon(iconData);
-    const { container } = render(<Icon className={testClass} />);
+    const { container } = render(
+      <Icon
+        icon={iconData}
+        className={testClass}
+      />,
+    );
 
     expect(container.firstChild).toHaveClass(testClass);
     expect(container.firstChild).toHaveClass('lucide');

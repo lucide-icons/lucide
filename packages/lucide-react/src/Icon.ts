@@ -1,7 +1,9 @@
 import { createElement, forwardRef } from 'react';
-import { buildLucideIconForReact } from '@lucide/shared';
-import { LucideIconData, LucideIconNode, LucideProps } from './types';
-import { getIconBuildParams } from './resolveLucideIcon';
+import { getIconClassNames, mergeClasses } from '@lucide/shared';
+import getIconProps from './getIconProps';
+import renderShapes from './renderShapes';
+import toReactAttributes from './toReactAttributes';
+import type { LucideIconData, LucideIconNode, LucideProps } from './types';
 
 type IconComponentProps = LucideProps &
   (
@@ -18,9 +20,8 @@ type IconComponentProps = LucideProps &
 /**
  * Lucide icon component
  *
- * Renders an icon from an icon node at run time. The generated icon components write their
- * elements as JSX instead (see `resolveLucideIcon`); use this for custom icon nodes such as
- * `@lucide/lab` icons.
+ * Renders custom icons, `@lucide/icons` data and `@lucide/lab` icons. It takes the same props as
+ * the generated icon components.
  *
  * @component Icon
  * @param {object} props
@@ -29,41 +30,26 @@ type IconComponentProps = LucideProps &
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {boolean} props.nonScalingStroke - Whether to use non scaling strokes
  * @param {string} props.className - The class name of the icon
- * @param {LucideIconNode[]} props.children - The children of the icon
+ * @param {LucideShapeRenderer} props.renderShape - Animates, replaces, wraps or hides a shape
+ * @param {ReactNode} props.children - Extra content, rendered after the shapes of the icon
+ * @param {LucideIconData} props.icon - The icon data of the icon
  * @param {LucideIconNode[]} props.iconNode - The icon node of the icon
  *
  * @returns {ForwardRefExoticComponent} LucideIcon
  */
 const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
-  (
-    {
-      iconNode = [],
-      icon = {
-        node: iconNode,
-        aliases: [],
-        size: 24,
-      },
-      ...props
-    },
-    ref,
-  ) => {
-    const { children } = props;
-
-    const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(
-      icon,
-      getIconBuildParams(props),
+  ({ iconNode = [], icon = { node: iconNode }, ...props }, ref) => {
+    const { attributes, vectorEffect, renderShape, children } = getIconProps(
+      props,
+      mergeClasses(...getIconClassNames(icon)),
+      `0 0 ${icon.size ?? icon.width ?? 24} ${icon.size ?? icon.height ?? 24}`,
     );
 
     return createElement(
-      name,
-      {
-        ref,
-        ...svgAttributes,
-      },
-      [
-        ...builtIconNode.map(([tag, attrs]) => createElement(tag, attrs)),
-        ...(Array.isArray(children) ? children : [children]),
-      ],
+      'svg',
+      { ref, ...attributes },
+      renderShapes(icon.node, vectorEffect, renderShape, toReactAttributes),
+      children,
     );
   },
 );

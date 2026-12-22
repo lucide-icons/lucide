@@ -1,13 +1,11 @@
 'use client';
 
 import { createElement, forwardRef, useEffect, useState, type JSX } from 'react';
-import { LucideIcon, LucideIconData, LucideProps } from './types';
+import type { LucideIcon, LucideProps } from './types';
 import dynamicIconImports from './dynamicIconImports';
-import Icon from './Icon';
 
 export type DynamicIconModule = {
   default: LucideIcon;
-  __iconData?: LucideIconData;
 };
 
 export type IconName = keyof typeof dynamicIconImports;
@@ -19,47 +17,45 @@ interface DynamicIconComponentProps extends LucideProps {
   fallback?: () => JSX.Element | null;
 }
 
-async function getIconData(name: IconName) {
+async function loadIcon(name: IconName) {
   if (!(name in dynamicIconImports)) {
     throw new Error('[lucide-react]: Name in Lucide DynamicIcon not found');
   }
 
-  // TODO: Replace this with a generic iconNode package.
-  const icon = (await dynamicIconImports[name]()) as DynamicIconModule;
+  const { default: LoadedIcon } = (await dynamicIconImports[name]()) as DynamicIconModule;
 
-  if (icon.__iconData != null) {
-    return icon.__iconData;
-  }
-
-  throw new Error('[lucide-react]: Failed to resolve icon data for DynamicIcon');
+  return LoadedIcon;
 }
 
 /**
  * Dynamic Lucide icon component
  *
- * @component Icon
+ * @component DynamicIcon
  * @param {object} props
+ * @param {string} props.name - The name of the icon to load
+ * @param {Function} props.fallback - Component to render until the icon is loaded
  * @param {string} props.color - The color of the icon
  * @param {number} props.size - The size of the icon
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {boolean} props.nonScalingStroke - Whether to use non scaling strokes
  * @param {string} props.className - The class name of the icon
- * @param {LucideIconNode[]} props.children - The children of the icon
- * @param {LucideIconNode[]} props.iconNode - The icon node of the icon
+ * @param {LucideShapeRenderer} props.renderShape - Animates, replaces, wraps or hides a shape
+ * @param {ReactNode} props.children - Extra content, rendered after the shapes of the icon
  *
  * @returns {ForwardRefExoticComponent} LucideIcon
  */
 const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
   ({ name, fallback: Fallback, ...props }, ref) => {
-    const [iconData, setIconData] = useState<LucideIconData>();
+    const [LoadedIcon, setLoadedIcon] = useState<LucideIcon>();
 
     useEffect(() => {
       let ignore = false;
 
-      getIconData(name)
-        .then((data) => {
+      loadIcon(name)
+        .then((icon) => {
           if (!ignore) {
-            setIconData(data);
+            // As an updater, because React calls a function that is passed as the state.
+            setLoadedIcon(() => icon);
           }
         })
         .catch((error) => {
@@ -71,7 +67,7 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
       };
     }, [name]);
 
-    if (iconData == null) {
+    if (LoadedIcon == null) {
       if (Fallback == null) {
         return null;
       }
@@ -79,11 +75,7 @@ const DynamicIcon = forwardRef<SVGSVGElement, DynamicIconComponentProps>(
       return createElement(Fallback);
     }
 
-    return createElement(Icon, {
-      ref,
-      ...props,
-      icon: iconData,
-    });
+    return createElement(LoadedIcon, { ref, ...props });
   },
 );
 

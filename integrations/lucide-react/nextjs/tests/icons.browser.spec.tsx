@@ -5,7 +5,11 @@ import Page from '../app/page';
 test('renders Lucide public APIs in a real browser', async () => {
   const screen = await render(<Page />);
 
-  await expect.element(screen.getByTestId('server-icon')).toBeVisible();
+  const serverIcon = screen.getByTestId('server-icon');
+  await expect.element(serverIcon).toBeVisible();
+  await expect.element(serverIcon).toHaveAttribute('width', '32');
+  await expect.element(serverIcon).toHaveAttribute('stroke', 'purple');
+  expect(screen.getByTestId('server-shape-icon').element().querySelector('circle')).toBeNull();
 
   const staticIcon = screen.getByTestId('static-icon');
   await expect.element(staticIcon).toBeVisible();
@@ -38,6 +42,13 @@ test('renders Lucide public APIs in a real browser', async () => {
   await expect.element(aliasIcon).toBeVisible();
   await expect.element(canonicalIcon).toBeVisible();
   expect(aliasIcon.element().innerHTML).toBe(canonicalIcon.element().innerHTML);
+
+  const shapes = Array.from(screen.getByTestId('shape-icon').element().children);
+  expect(shapes.map(({ tagName }) => tagName)).toEqual(['path', 'g']);
+  await expect.element(screen.getByTestId('lens')).toBeVisible();
+  expect(screen.getByTestId('lens').element().innerHTML).toBe(
+    staticIcon.element().querySelector('circle')!.outerHTML,
+  );
 
   const dynamicIcon = screen.getByTestId('dynamic-icon');
   await expect.element(dynamicIcon).toBeVisible();

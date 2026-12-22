@@ -1,5 +1,5 @@
 import React from 'react';
-import createLucideIcon from 'lucide-react/src/createLucideIcon';
+import Icon from 'lucide-react/src/Icon';
 import { type LucideProps, type IconNode } from 'lucide-react/src/types';
 import { IconEntity } from '../theme/types';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -7,8 +7,12 @@ import { IconContent } from './generateZip';
 
 const getFallbackZip = (icons: IconEntity[], params: LucideProps) => {
   return icons.map<IconContent>((icon) => {
-    const Icon = createLucideIcon(icon.name, icon.iconNode as IconNode);
-    const src = renderToStaticMarkup(<Icon {...params} />);
+    const src = renderToStaticMarkup(
+      <Icon
+        icon={{ name: icon.name, node: icon.iconNode as IconNode }}
+        {...params}
+      />,
+    );
     return [icon.name, src];
   });
 };

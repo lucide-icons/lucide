@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { House, Icon, setLucideProps } from '../src/lucide-react';
 import { airVent } from './testIconNodes';
 
@@ -107,5 +107,58 @@ describe('Using setLucideProps', () => {
 
     expect(IconComponent).toHaveAttribute('width', '24');
     expect(IconComponent).toHaveAttribute('stroke', 'blue');
+  });
+
+  it('should reset the global props with an empty object', () => {
+    setLucideProps({ size: 48, color: 'red', className: 'global' });
+    setLucideProps({});
+
+    const { container } = render(<House />);
+
+    expect(container.firstChild).toHaveAttribute('width', '24');
+    expect(container.firstChild).toHaveAttribute('stroke', 'currentColor');
+    expect(container.firstChild).not.toHaveClass('global');
+  });
+
+  it('should apply changes when an icon renders again', () => {
+    const { container, rerender } = render(<House />);
+
+    setLucideProps({ size: 48 });
+    expect(container.firstChild).toHaveAttribute('width', '24');
+
+    rerender(<House />);
+    expect(container.firstChild).toHaveAttribute('width', '48');
+  });
+
+  it('should not list a class twice', () => {
+    setLucideProps({ className: 'global lucide' });
+
+    const { container } = render(<House className="global own" />);
+
+    expect(container.firstChild).toHaveAttribute(
+      'class',
+      'lucide lucide-house lucide-home global own',
+    );
+  });
+
+  it('should share the global props with another copy of the module', async () => {
+    vi.resetModules();
+    const copy = await import('../src/lucideProps');
+
+    expect(copy.setLucideProps).not.toBe(setLucideProps);
+    copy.setLucideProps({ size: 48 });
+
+    const { container } = render(<House />);
+
+    expect(container.firstChild).toHaveAttribute('width', '48');
+  });
+
+  it('should not take a renderShape callback', () => {
+    // @ts-expect-error Callbacks are set per icon.
+    setLucideProps({ renderShape: () => null });
+
+    const { container } = render(<House />);
+
+    expect(container.firstElementChild!.children.length).toBeGreaterThan(0);
   });
 });

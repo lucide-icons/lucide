@@ -28,9 +28,13 @@ Lucide Version 2 is still in development. The changes listed here are planned an
 
 ## Upgrading to Version 2
 
-<!-- TODO: link the migration guides per framework once they exist, like the Version 1 page does -->
+<!-- TODO: link the other migration guides per framework once they exist, like the Version 1 page does -->
 
-Migration guides per framework will be added here before the release.
+<OverviewLinkGrid>
+  <OverviewLink href="/guide/react/migration-v2" title="Lucide for React Migration" />
+</OverviewLinkGrid>
+
+Migration guides for the other frameworks will be added here before the release.
 
 ## Changes per package
 
@@ -48,10 +52,11 @@ Migration guides per framework will be added here before the release.
 ### `lucide-react`
 
 - `LucideProvider` is removed in favor of `setLucideProps`, which sets default props for all icons. Dynamic styling through a provider is no longer needed. See [Global Styling](./react/advanced/global-styling.md).
-- Icons are written as their own components with their elements as JSX, instead of passing an icon node through `createLucideIcon` and `Icon`. This renders one component per icon instead of two.
+- Each icon is its own component that renders its shapes in one pass, instead of passing an icon node through `createLucideIcon` and `Icon`. This renders one component per icon instead of two. See the [measurements](./react/migration-v2.md#bundle-size-and-performance).
 - Icons no longer use React context, so they render in Server Components without a client boundary.
-- `createLucideIcon` is removed, which reduces the number of function calls per icon.
-- Support for animations.
+- `createLucideIcon` is removed. Use `Icon` for custom icons.
+- The `__iconData` and `__iconNode` exports of the icon files are removed. Use `@lucide/icons` for icon data.
+- Support for animations: the new `renderShape` prop animates, replaces, wraps or hides a single shape of an icon. See [Animations](./react/advanced/animations.md).
 
 ### `@lucide/vue`
 

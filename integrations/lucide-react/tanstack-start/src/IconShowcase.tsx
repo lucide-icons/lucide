@@ -23,6 +23,12 @@ export default function IconShowcase() {
       <House data-testid="global-icon" />
       <Pen data-testid="alias-icon" />
       <Edit2 data-testid="canonical-icon" />
+      <Camera
+        data-testid="shape-icon"
+        renderShape={(shape) =>
+          shape.tag === 'circle' ? <g data-testid="lens">{shape.element}</g> : undefined
+        }
+      />
       <DynamicIcon
         aria-label="Dynamic circle"
         data-testid="dynamic-icon"

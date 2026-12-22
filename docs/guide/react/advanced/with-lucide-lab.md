@@ -21,3 +21,16 @@ const App = () => (
   <Icon iconNode={coconut} />
 );
 ```
+
+## Using icon data
+
+`Icon` also takes a complete icon object with the `icon` prop, such as the icons of `@lucide/icons`. The name and aliases of the icon are added as class names.
+
+```jsx
+import { Icon } from 'lucide-react';
+import { Camera } from '@lucide/icons';
+
+const App = () => (
+  <Icon icon={Camera} />
+);
+```

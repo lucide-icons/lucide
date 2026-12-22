@@ -3,7 +3,7 @@ import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import React from 'react';
 import Diff from '../../../lib/SvgPreview/Diff.tsx';
 import iconNodes from '../../../data/iconNodes';
-import createLucideIcon from 'lucide-react/src/createLucideIcon';
+import Icon from 'lucide-react/src/Icon';
 
 export default eventHandler((event) => {
   const { params } = event.context;
@@ -26,10 +26,8 @@ export default eventHandler((event) => {
 
   const children = [];
 
-  const Icon = createLucideIcon(name, iconNodes[name]);
-
   const oldSrc = iconNodes[name]
-    ? renderToStaticMarkup(<Icon />)
+    ? renderToStaticMarkup(<Icon iconNode={iconNodes[name]} />)
         .replaceAll('\n', '')
         .replace(/<svg[^>]*>|<\/svg>/g, '')
     : '';

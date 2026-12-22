@@ -13,6 +13,11 @@ export const reactSidebar = [
         desc: 'Learn how to get started with Lucide for React.',
       },
       {
+        text: 'Migration from v1',
+        link: '/guide/react/migration-v2',
+        desc: 'Learn how to migrate from v1 to v2 of Lucide.',
+      },
+      {
         text: 'Migration from v0',
         link: '/guide/react/migration',
         desc: 'Learn how to migrate from v0 to v1 of Lucide.',
@@ -67,11 +72,11 @@ export const reactSidebar = [
         link: '/guide/react/advanced/with-lucide-lab',
         desc: 'Using lucide-lab with lucide-react',
       },
-      // {
-      //   text: 'Animations',
-      //   link: '/guide/react/advanced/animations',
-      //   desc: 'Add animations to your icons',
-      // },
+      {
+        text: 'Animations',
+        link: '/guide/react/advanced/animations',
+        desc: 'Add animations to your icons',
+      },
       {
         text: 'Filled icons',
         link: '/guide/react/advanced/filled-icons',

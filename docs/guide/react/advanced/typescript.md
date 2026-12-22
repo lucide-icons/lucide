@@ -17,6 +17,7 @@ interface LucideProps {
   color?: string;
   strokeWidth?: number;
   nonScalingStroke?: boolean;
+  renderShape?: LucideShapeRenderer;
   [key: string]: any; // Any other SVG attributes
 }
 ```
@@ -65,6 +66,28 @@ const IconButton = ({ icon: Icon, label }: ButtonProps) => {
 
 export default IconButton;
 ```
+
+## `LucideShapeRenderer`
+
+Type for the `renderShape` prop, which renders a single shape of an icon. See [Animations](./animations.md).
+
+```ts
+type LucideShapeRenderer = (shape: LucideShape) => React.ReactElement | null | undefined;
+```
+
+`LucideShape` is a union of all shapes. Checking its `tag`, which is a `LucideShapeTag`, narrows its `props` to the `LucideShapeProps` of that shape:
+
+```tsx
+import { type LucideShapeRenderer } from 'lucide-react';
+
+const largerCircles: LucideShapeRenderer = ({ tag, props }) => {
+  if (tag !== 'circle') return undefined;
+
+  return <circle {...props} r={Number(props.r) + 1} />;
+};
+```
+
+`LucideShapeTag` lists the elements Lucide draws its icons with. If you pass your own icon data with other elements to `Icon`, `renderShape` also receives those.
 
 ## `IconNode`
 

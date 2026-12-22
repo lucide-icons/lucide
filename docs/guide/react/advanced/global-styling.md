@@ -44,14 +44,22 @@ Props that are passed to an icon override the global props.
 ```
 
 ::: warning
-The global props are read when an icon renders. Icons that are already on the page do not update when you call `setLucideProps` again, and every call replaces the previous values.
+The global props are read when an icon renders. Icons that are already on the page keep their values until they render again. Every call replaces the previous values, so `setLucideProps({})` resets them.
 :::
 
 ### React Server Components
 
 Icons don't use React context or state, so they render in Server Components without a `'use client'` directive.
 
-The server and the client load their own copy of `lucide-react`. If you render icons in both, call `setLucideProps` in both, for example in the root layout and in a Client Component that is loaded on every page.
+The server and the browser each have their own global props. Put the call in one file, and import that file both in your root layout and in a Client Component that is loaded on every page:
+
+```ts [lucideDefaults.ts]
+import { setLucideProps } from 'lucide-react';
+
+setLucideProps({ size: 32, strokeWidth: 1.5 });
+```
+
+All requests on a server share the global props. Use props or CSS variables for styling that depends on the request, such as the theme of a user.
 
 ## Style by using CSS
 Styling icons is easy to accomplish using CSS.

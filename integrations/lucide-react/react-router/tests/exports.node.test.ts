@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { createElement, type ComponentType } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 // The browser suite resolves lucide-react through Vite. These checks use Node's own resolver,
 // which is what a server runtime sees, so the `exports` map is verified the way #2743 hit it.
@@ -63,4 +65,28 @@ test('the resolved entries load and export icon components', async () => {
   assert.equal(root.Camera.displayName, 'Camera');
   assert.equal(camera.default.displayName, 'Camera');
   assert.equal(require('lucide-react').Camera.displayName, 'Camera');
+});
+
+test('CommonJS and ESM copies share the props of setLucideProps', async () => {
+  const cjs = require('lucide-react');
+  const esm = await import(import.meta.resolve('lucide-react/dist/esm/lucide-react.mjs'));
+  const { default: Camera } = await import('lucide-react/icons/camera');
+  const { dynamicIconImports } = await import('lucide-react/dynamic');
+  const { default: DynamicCamera } = await dynamicIconImports.camera();
+
+  assert.notEqual(cjs.setLucideProps, esm.setLucideProps);
+
+  const icons: ComponentType[] = [cjs.Camera, esm.Camera, Camera, DynamicCamera];
+
+  for (const { setLucideProps } of [cjs, esm]) {
+    setLucideProps({ size: 48 });
+    for (const Icon of icons) {
+      assert.match(renderToStaticMarkup(createElement(Icon)), /width="48"/);
+    }
+
+    setLucideProps({});
+    for (const Icon of icons) {
+      assert.match(renderToStaticMarkup(createElement(Icon)), /width="24"/);
+    }
+  }
 });

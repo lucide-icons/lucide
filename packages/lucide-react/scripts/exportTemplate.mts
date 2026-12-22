@@ -1,65 +1,48 @@
 import base64SVG from '@lucide/build-icons/utils/base64SVG';
 import defineExportTemplate from '@lucide/build-icons/utils/defineExportTemplate';
 
-type IconNode = [tag: string, attrs: Record<string, string | number>];
+const defaultViewBox = '0 0 24 24';
 
-const toCamelCase = (name: string) =>
+const toReactName = (name: string) =>
   name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-
-/**
- * Writes an icon's elements as static JSX, so the component doesn't map an icon node to elements
- * on every render. `vectorEffect` comes first, as `buildLucideIconNode` puts it before the
- * element's own attributes. The elements are positional children, so they need no `key`.
- */
-const renderElements = (node: IconNode[]) =>
-  node.map(([tag, attributes]) => {
-    if (!/^[a-z][a-zA-Z]*$/.test(tag)) {
-      throw new Error(`Unexpected icon element <${tag}>`);
-    }
-
-    const attrs = Object.entries(attributes)
-      .filter(([name]) => name !== 'key')
-      .map(([name, value]) => {
-        if (!/^[a-z][a-zA-Z0-9-]*$/.test(name)) {
-          throw new Error(`Unexpected attribute "${name}" on <${tag}>`);
-        }
-
-        const text = String(value);
-
-        // A plain JSX string attribute when the value needs no escaping.
-        return /^[\w\s.,-]*$/.test(text)
-          ? `${toCamelCase(name)}="${text}"`
-          : `${toCamelCase(name)}={${JSON.stringify(text)}}`;
-      });
-
-    return `<${tag} vectorEffect={icon.vectorEffect} ${attrs.join(' ')} />`;
-  });
 
 export default defineExportTemplate(
   async ({ componentName, iconName, iconData, getSvg, deprecated, deprecationReason }) => {
     const svgContents = await getSvg();
     const svgBase64 = base64SVG(svgContents);
-    const { node, ...metadata } = iconData;
-    const elements = renderElements(node as IconNode[]).join('\n');
 
-    // The component reads `iconMeta` only. `__iconData` and `__iconNode` are built from plain
-    // literals and references, so a bundler drops the icon node when nothing imports them.
+    // Everything that doesn't depend on the props is worked out here, not on every render.
+    const shapes = iconData.node.map(([tag, attributes]) => [
+      tag,
+      Object.fromEntries(
+        Object.entries(attributes).map(([name, value]) => [toReactName(name), value]),
+      ),
+    ]);
+
+    const classNames = new Set(
+      ['lucide', iconData.name, ...(iconData.aliases ?? [])].map((name, index) =>
+        index === 0 ? name : `lucide-${name}`,
+      ),
+    );
+
+    const viewBox =
+      'size' in iconData
+        ? `0 0 ${iconData.size} ${iconData.size}`
+        : `0 0 ${iconData.width} ${iconData.height}`;
+
+    const iconPropsArguments = [
+      'props',
+      JSON.stringify([...classNames].join(' ')),
+      ...(viewBox === defaultViewBox ? [] : [JSON.stringify(viewBox)]),
+    ].join(', ');
 
     return `
 import { createElement, forwardRef } from 'react';
-import resolveLucideIcon, { type LucideIconMetadata } from '../resolveLucideIcon';
-import type { LucideIconNode, LucideIconData, LucideProps } from '../types';
+import getIconProps from '../getIconProps';
+import renderShapes from '../renderShapes';
+import type { LucideProps } from '../types';
 
-const iconMeta: LucideIconMetadata = ${JSON.stringify(metadata)};
-
-const iconNode: LucideIconNode[] = ${JSON.stringify(node)};
-
-export const __iconData: LucideIconData = ${JSON.stringify(metadata).slice(0, -1)}, node: iconNode };
-
-/**
- * @deprecated Access \`__iconData\` instead.
- */
-export const __iconNode: LucideIconNode[] = iconNode;
+const shapes = ${JSON.stringify(shapes)} as const;
 
 /**
  * @component @name ${componentName}
@@ -73,12 +56,12 @@ export const __iconNode: LucideIconNode[] = iconNode;
  * ${deprecated ? `@deprecated ${deprecationReason}` : ''}
  */
 const ${componentName} = forwardRef<SVGSVGElement, LucideProps>((props, ref) => {
-  const icon = resolveLucideIcon(props, iconMeta);
+  const { attributes, vectorEffect, renderShape, children } = getIconProps(${iconPropsArguments});
 
   return (
-    <svg ref={ref} {...icon.attributes}>
-      ${elements}
-      {props.children}
+    <svg ref={ref} {...attributes}>
+      {renderShapes(shapes, vectorEffect, renderShape)}
+      {children}
     </svg>
   );
 });

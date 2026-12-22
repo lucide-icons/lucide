@@ -130,4 +130,24 @@ describe('Using DynamicIcon Component', () => {
     expect(container.firstChild).toHaveClass('lucide-smile');
     expect(container.firstChild).not.toHaveClass('lucide-camera');
   });
+
+  it('should pass renderShape and children to the loaded icon', async () => {
+    const { container } = render(
+      <DynamicIcon
+        name="camera"
+        renderShape={({ tag }) => (tag === 'path' ? null : undefined)}
+      >
+        <title>Camera</title>
+      </DynamicIcon>,
+    );
+
+    await waitFor(() => {
+      expect(container.firstChild).toHaveClass('lucide-camera');
+    });
+
+    expect(Array.from(container.firstElementChild!.children, ({ tagName }) => tagName)).toEqual([
+      'circle',
+      'title',
+    ]);
+  });
 });

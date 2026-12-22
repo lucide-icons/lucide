@@ -43,6 +43,13 @@ test('renders Lucide public APIs in a real browser', async () => {
   await expect.element(canonicalIcon).toBeVisible();
   expect(aliasIcon.element().innerHTML).toBe(canonicalIcon.element().innerHTML);
 
+  const shapes = Array.from(screen.getByTestId('shape-icon').element().children);
+  expect(shapes.map(({ tagName }) => tagName)).toEqual(['path', 'g']);
+  await expect.element(screen.getByTestId('lens')).toBeVisible();
+  expect(screen.getByTestId('lens').element().innerHTML).toBe(
+    staticIcon.element().querySelector('circle')!.outerHTML,
+  );
+
   const dynamicIcon = screen.getByTestId('dynamic-icon');
   await expect.element(dynamicIcon).toBeVisible();
   await expect.element(dynamicIcon).toHaveAttribute('aria-label', 'Dynamic circle');

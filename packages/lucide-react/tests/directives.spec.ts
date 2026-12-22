@@ -11,7 +11,7 @@ describe('client directives', () => {
   });
 
   // Icons read no React state or context, so they also render in Server Components.
-  it.each(['Icon.ts', 'resolveLucideIcon.ts', 'lucideProps.ts', 'icons/house.tsx'])(
+  it.each(['Icon.ts', 'getIconProps.ts', 'renderShapes.ts', 'lucideProps.ts', 'icons/house.tsx'])(
     'has no client directive in %s',
     (fileName) => {
       expect(readFileSync(`./src/${fileName}`, 'utf8')).not.toMatch(/['"]use client['"]/);
