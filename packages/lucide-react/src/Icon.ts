@@ -1,9 +1,12 @@
 'use client';
 
 import { createElement, forwardRef } from 'react';
-import { buildLucideIconForReact, hasA11yProp, mergeClasses } from '@lucide/shared';
+import { getIconClassNames, mergeClasses } from '@lucide/shared';
 import { LucideIconData, LucideIconNode, LucideProps } from './types';
+import { getLucideConfig } from './config';
 import { useLucideContext } from './context';
+import { getIconProps } from './iconProps';
+import { renderShapes } from './renderShapes';
 
 type IconComponentProps = LucideProps &
   (
@@ -27,63 +30,36 @@ type IconComponentProps = LucideProps &
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {boolean} props.nonScalingStroke - Whether to use non scaling strokes
  * @param {string} props.className - The class name of the icon
+ * @param {LucideShapeRenderer} props.renderShape - Customizes how each shape is rendered
  * @param {LucideIconNode[]} props.children - The children of the icon
  * @param {LucideIconNode[]} props.iconNode - The icon node of the icon
  *
  * @returns {ForwardRefExoticComponent} LucideIcon
  */
 const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
-  (
-    {
-      color,
-      size,
-      width,
-      height,
-      strokeWidth,
-      nonScalingStroke,
-      className = '',
-      children,
-      iconNode = [],
-      icon = {
-        node: iconNode,
-        aliases: [],
-        size: 24,
+  ({ iconNode = [], icon = { node: iconNode, size: 24 }, ...props }, ref) => {
+    const context = useLucideContext();
+    const config = getLucideConfig();
+
+    const { attributes, vectorEffect, renderShape, children } = getIconProps(
+      props,
+      mergeClasses(...getIconClassNames(icon)),
+      `0 0 ${icon.size ?? icon.width ?? 24} ${icon.size ?? icon.height ?? 24}`,
+      // TODO: Remove together with `LucideProvider`, which takes precedence over `setLucideProps`.
+      {
+        size: context.size ?? config.size,
+        color: context.color ?? config.color,
+        strokeWidth: context.strokeWidth ?? config.strokeWidth,
+        nonScalingStroke: context.nonScalingStroke ?? config.nonScalingStroke,
+        className: mergeClasses(config.className, context.className),
       },
-      ...rest
-    },
-    ref,
-  ) => {
-    const {
-      size: contextSize = 24,
-      strokeWidth: contextStrokeWidth = 2,
-      nonScalingStroke: contextNonScalingStroke = false,
-      color: contextColor = 'currentColor',
-      className: contextClass = '',
-    } = useLucideContext() ?? {};
-
-    const hasAccessibleProp = hasA11yProp(rest);
-
-    const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
-      color: color ?? contextColor,
-      width: width ?? size ?? contextSize,
-      height: height ?? size ?? contextSize,
-      strokeWidth: strokeWidth ?? contextStrokeWidth,
-      nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
-      className: mergeClasses(contextClass, className),
-      hasA11yProp: hasAccessibleProp,
-      attributes: rest,
-    });
+    );
 
     return createElement(
-      name,
-      {
-        ref,
-        ...svgAttributes,
-      },
-      [
-        ...builtIconNode.map(([tag, attrs]) => createElement(tag, attrs)),
-        ...(Array.isArray(children) ? children : [children]),
-      ],
+      'svg',
+      { ref, ...attributes },
+      renderShapes(icon.node, vectorEffect, renderShape),
+      children,
     );
   },
 );
