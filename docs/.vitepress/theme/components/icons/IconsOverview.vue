@@ -2,9 +2,7 @@
 import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
 import { VirtualGrid, type VirtualGridExposed } from '@grid-window/vue';
 import type { IconEntity } from '../../types';
-import { useElementSize, useEventListener, useVirtualList } from '@vueuse/core';
 import { useRoute } from 'vitepress';
-import IconGrid from './IconGrid.vue';
 import IconItem from './IconItem.vue';
 import Select from '../base/Select.vue';
 import InputSearch from '../base/InputSearch.vue';
@@ -14,7 +12,6 @@ import useSearchShortcut from '../../utils/useSearchShortcut';
 import StickyBar from './StickyBar.vue';
 import useFetchTags from '../../composables/useFetchTags';
 import useFetchCategories from '../../composables/useFetchCategories';
-import chunkArray from '../../utils/chunkArray';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 import Icon from '@lucide/vue/src/Icon';
@@ -22,8 +19,8 @@ import { listSortDescending } from '~/.vitepress/data/iconNodes';
 import { track, trackDebounced } from '../../utils/openpanel';
 import { setLibraryParams } from '../../composables/useExternalLibs';
 
-const ICON_SIZE = 56;
-const ICON_GRID_GAP = 8;
+// Icons rendered on the server and in the first client render, before the grid has measured itself.
+const INITIAL_GRID_ITEMS = 120;
 const SORTING = [
   {
     name: 'Popularity',
@@ -38,15 +35,6 @@ const SORTING = [
     value: 'name',
   },
 ];
-
-const initialGridItems = computed(() => {
-  if (containerWidth.value === 0) return 120;
-
-  const itemsPerRow = columnSize.value || 10;
-  const visibleRows = Math.ceil(window.innerHeight / (ICON_SIZE + ICON_GRID_GAP));
-
-  return Math.min(itemsPerRow * (visibleRows + 2), 200);
-});
 
 const props = defineProps<{
   icons: IconEntity[];
@@ -63,11 +51,7 @@ const {
 } = useFetchCategories();
 
 const overviewEl = ref<HTMLElement | null>(null);
-const { width: containerWidth } = useElementSize(overviewEl);
-
-const columnSize = computed(() => {
-  return Math.floor(containerWidth.value / (ICON_SIZE + ICON_GRID_GAP));
-});
+const virtualGrid = ref<VirtualGridExposed | null>(null);
 
 const sortedIcons = computed(() => {
   switch (selectedSort.value.value) {
@@ -127,27 +111,7 @@ const isSearchMetadataLoading = computed(
   () => searchQuery.value.length > 0 && !isFetchingTags && !isFetchingCategories,
 );
 
-// `?grid=window` swaps the row virtualizer for @grid-window/vue (benchmark flag, client only).
-const useGridWindow = ref(false);
-const isMounted = ref(false);
-const virtualGrid = ref<VirtualGridExposed | null>(null);
-
-const chunkedIcons = computed(() => {
-  if (useGridWindow.value) return [];
-  return chunkArray(searchResults.value, columnSize.value);
-});
-
-const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(chunkedIcons, {
-  itemHeight: ICON_SIZE + ICON_GRID_GAP,
-  overscan: 10,
-});
-
 onMounted(() => {
-  useGridWindow.value = new URLSearchParams(window.location.search).get('grid') === 'window';
-  isMounted.value = true;
-  containerProps.ref.value = document.documentElement;
-  useEventListener(window, 'scroll', containerProps.onScroll);
-
   // Check if we should focus the search input from URL parameter
   const route = useRoute();
   if (route.data?.relativePath && window.location.search.includes('focus')) {
@@ -178,13 +142,9 @@ const NoResults = defineAsyncComponent(() => import('./NoResults.vue'));
 
 const IconDetailOverlay = defineAsyncComponent(() => import('./IconDetailOverlay.vue'));
 
+// Back to the page top; the grid's own scrollTo(0) would stop at its first row, under the search bar.
 watch(searchQueryDebounced, () => {
-  if (useGridWindow.value) {
-    // Back to the page top like the default path; the grid's scrollTo(0) stops at its first row.
-    window.scrollTo({ top: 0 });
-    return;
-  }
-  scrollTo(0);
+  window.scrollTo({ top: 0 });
 });
 
 let hasStartedSearching = false;
@@ -227,15 +187,16 @@ function handleCloseDrawer() {
   window.history.pushState({}, '', url);
 }
 
+const columns = () => virtualGrid.value?.columns || 1;
 const ARROW_STEPS = {
   ArrowLeft: () => -1,
   ArrowRight: () => 1,
-  ArrowUp: () => -(useGridWindow.value ? virtualGrid.value?.columns || 1 : columnSize.value),
-  ArrowDown: () => (useGridWindow.value ? virtualGrid.value?.columns || 1 : columnSize.value),
+  ArrowUp: () => -columns(),
+  ArrowDown: () => columns(),
 };
 
 // Arrow keys move through the search results: from the search field down into the grid, then
-// between the icons. The grid shows `columnSize` icons per row, so up and down skip a whole row.
+// between the icons. Up and down skip a whole row of the grid.
 function handleArrowKeys(event: KeyboardEvent) {
   const step = ARROW_STEPS[event.key]?.();
   if (step === undefined || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
@@ -304,12 +265,12 @@ function handleArrowKeys(event: KeyboardEvent) {
       @clear="searchQuery = ''"
     />
     <VirtualGrid
-      v-else-if="useGridWindow && isMounted"
+      v-else
       ref="virtualGrid"
       class="icons icons-gw"
       :count="searchResults.length"
       :overscan="10"
-      :initialItemCount="initialGridItems"
+      :initialItemCount="INITIAL_GRID_ITEMS"
     >
       <template #default="{ index }">
         <div class="icon">
@@ -325,27 +286,6 @@ function handleArrowKeys(event: KeyboardEvent) {
         </div>
       </template>
     </VirtualGrid>
-    <IconGrid
-      v-else-if="useGridWindow || list.length === 0"
-      overlayMode
-      :icons="searchResults.slice(0, initialGridItems)"
-      :activeIcon="activeIconName"
-      @setActiveIcon="setActiveIconName"
-    />
-    <div
-      v-bind="wrapperProps"
-      class="icon"
-      v-else
-    >
-      <IconGrid
-        v-for="{ index, data: icons } in list"
-        :key="index"
-        overlayMode
-        :icons="icons"
-        :activeIcon="activeIconName"
-        @setActiveIcon="setActiveIconName"
-      />
-    </div>
   </div>
 
   <IconDetailOverlay

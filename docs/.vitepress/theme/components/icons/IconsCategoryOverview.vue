@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, defineAsyncComponent, onMounted, nextTick } from 'vue';
+import { ref, computed, watch, defineAsyncComponent, nextTick } from 'vue';
 import { VirtualGrid, sectionLayout, type VirtualGridExposed } from '@grid-window/vue';
 import type { IconEntity, Category } from '../../types';
 import useSearch from '../../composables/useSearch';
@@ -7,20 +7,16 @@ import InputSearch from '../base/InputSearch.vue';
 import useSearchInput from '../../composables/useSearchInput';
 import useSearchShortcut from '../../utils/useSearchShortcut';
 import StickyBar from './StickyBar.vue';
-import IconsCategory, { CategoryRow } from './IconsCategory.vue';
+import type { CategoryRow } from '../../composables/useScrollToCategory';
 import IconItem from './IconItem.vue';
 import useFetchTags from '../../composables/useFetchTags';
 import useFetchCategories from '../../composables/useFetchCategories';
-import { useElementSize, useEventListener, useVirtualList } from '@vueuse/core';
-import chunkArray from '../../utils/chunkArray';
 import useScrollToCategory from '../../composables/useScrollToCategory';
 import { useCategoryView } from '../../composables/useCategoryView';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 
-const ICON_SIZE = 56;
-const ICON_GRID_GAP = 8;
-// Icons the grid renders before it has measured itself, so its first frame isn't empty.
+// Icons rendered on the server and in the first client render, before the grid has measured itself.
 const INITIAL_GRID_ITEMS = 120;
 
 const props = defineProps<{
@@ -56,11 +52,7 @@ const {
 } = useFetchCategories();
 
 const overviewEl = ref<HTMLElement | null>(null);
-const { width: containerWidth } = useElementSize(overviewEl);
-
-const columnSize = computed(() => {
-  return Math.floor(containerWidth.value / (ICON_SIZE + ICON_GRID_GAP));
-});
+const virtualGrid = ref<VirtualGridExposed | null>(null);
 
 const mappedIcons = computed(() => {
   if (tags.value == null) {
@@ -110,11 +102,6 @@ const categories = computed(() => {
   });
 });
 
-// `?grid=window` swaps the row virtualizer for @grid-window/vue (benchmark flag, client only).
-const useGridWindow = ref(false);
-const isMounted = ref(false);
-const virtualGrid = ref<VirtualGridExposed | null>(null);
-
 const visibleCategories = computed(() => categories.value.filter(({ icons }) => icons.length));
 
 // One flat list of icons with a section (the category title) before each category's first icon.
@@ -128,29 +115,14 @@ const gridSections = computed(() => {
   });
 });
 
-const categoriesList = computed(() => {
-  return visibleCategories.value.reduce<CategoryRow[]>((acc, category) => {
-    acc.push({ type: 'category', title: category.title, name: category.name });
-    // With grid-window only the title rows are listed, so a row index is a section index.
-    if (useGridWindow.value) return acc;
-
-    const categoryIcons = chunkArray(category.icons, columnSize.value);
-    categoryIcons.forEach((icons) => {
-      acc.push({ type: 'icons', icons });
-    });
-
-    return acc;
-  }, []);
-});
+// One row per category title, so a row's index is its section index in the grid.
+const categoriesList = computed<CategoryRow[]>(() =>
+  visibleCategories.value.map(({ title, name }) => ({ type: 'category', title, name })),
+);
 const searchPlaceholder = useSearchPlaceholder(searchQuery, searchResults);
 const isSearchMetadataLoading = computed(
   () => searchQuery.value.length > 0 && !isFetchingTags && !isFetchingCategories,
 );
-
-const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(categoriesList, {
-  itemHeight: ICON_SIZE + ICON_GRID_GAP,
-  overscan: 10,
-});
 
 // Scroll so the title lands just below the sticky search bar instead of under it.
 async function scrollGridToSection(section: number) {
@@ -180,15 +152,8 @@ async function scrollGridToSection(section: number) {
 useScrollToCategory({
   categories,
   categoriesList,
-  scrollTo: (index) => (useGridWindow.value ? scrollGridToSection(index) : scrollTo(index)),
+  scrollTo: scrollGridToSection,
   searchQueryDebounced,
-});
-
-onMounted(() => {
-  useGridWindow.value = new URLSearchParams(window.location.search).get('grid') === 'window';
-  isMounted.value = true;
-  containerProps.ref.value = document.documentElement;
-  useEventListener(window, 'scroll', containerProps.onScroll);
 });
 
 function loadSearchMetadata() {
@@ -250,7 +215,7 @@ function handleCloseDrawer() {
       @clear="searchQuery = ''"
     />
     <VirtualGrid
-      v-if="useGridWindow && isMounted"
+      v-else
       ref="virtualGrid"
       class="icons icons-gw"
       :count="gridIcons.length"
@@ -287,18 +252,6 @@ function handleCloseDrawer() {
         </h2>
       </template>
     </VirtualGrid>
-    <div
-      v-else
-      v-bind="wrapperProps"
-    >
-      <IconsCategory
-        v-for="{ index, data } in list"
-        :categoryRow="data"
-        :activeIconName="activeIconName"
-        @setActiveIcon="setActiveIconName"
-        :key="index"
-      />
-    </div>
   </div>
   <IconDetailOverlay
     v-if="activeIconName != null"
@@ -322,11 +275,14 @@ function handleCloseDrawer() {
   position: relative;
 }
 
-/* A title takes one grid row; sit it on the row's bottom edge like the row-based layout does. */
+/* A title takes one grid row; sit it on the row's bottom edge like the row-based layout does.
+   The min-height keeps the prerendered row about as tall as the measured one, so the page
+   doesn't shift when the grid takes over. */
 .icons-gw .gw-category {
   display: flex;
   align-items: flex-end;
   min-width: 0;
+  min-height: 56px;
 }
 
 .icons-gw .gw-category .title {

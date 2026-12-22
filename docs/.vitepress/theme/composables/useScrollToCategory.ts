@@ -1,7 +1,13 @@
 import { Ref, onMounted, watch } from 'vue';
-import { CategoryRow } from '../components/icons/IconsCategory.vue';
 import { Category } from '../types';
 import { useCategoryView } from './useCategoryView';
+
+/** A category title in the grid; its index in the list is its section index. */
+export type CategoryRow = {
+  type: 'category';
+  title: string;
+  name: string;
+};
 
 interface UseScrollToCategory {
   categories: Ref<Pick<Category, 'name' | 'icons'>[]>;
