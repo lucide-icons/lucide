@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HectorZaGa",
+    "jordan808",
+    "jguddas",
+    "colebemis",
+    "ericfennis",
+    "mosch"
+  ],
+  "use-cases": [
+    "Indicating a pending or in-progress download",
+    "Representing a downgrade or downward transition"
+  ],
+  "tags": [
+    "$group:direction-down",
+    "downgrade",
+    "download",
+    "circle",
+    "button"
+  ],
+  "categories": ["arrows", "development"]
+}
