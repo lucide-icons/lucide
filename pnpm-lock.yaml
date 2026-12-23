@@ -445,8 +445,8 @@ catalogs:
       specifier: ^1.15.11
       version: 1.15.11
     hono:
-      specifier: ^4.13.11
-      version: 4.13.23
+      specifier: ^4.13.26
+      version: 4.13.28
     husky:
       specifier: ^9.1.7
       version: 9.1.7
@@ -1026,7 +1026,7 @@ importers:
         version: link:../../../packages/hono
       hono:
         specifier: 'catalog:'
-        version: 4.13.23
+        version: 4.13.28
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1509,10 +1509,10 @@ importers:
         version: link:../../../packages/vue
       vike:
         specifier: 'catalog:'
-        version: 0.4.266(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+        version: 0.4.266(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
       vike-vue:
         specifier: 'catalog:'
-        version: 0.9.13(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vike@0.4.266(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)))(vue@3.5.48(typescript@6.0.3))
+        version: 0.9.13(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vike@0.4.266(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)))(vue@3.5.48(typescript@6.0.3))
       vue:
         specifier: 'catalog:'
         version: 3.5.48(typescript@6.0.3)
@@ -1701,7 +1701,7 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
       hono:
         specifier: 'catalog:'
-        version: 4.13.23
+        version: 4.13.28
       jest-serializer-html:
         specifier: 'catalog:'
         version: 7.1.0
@@ -10534,8 +10534,8 @@ packages:
   hey-listen@1.0.8:
     resolution: {integrity: sha512-COpmrF2NOg4TBWUJ5UVyaCU2A88wEMkUPK4hNqyCkqHbxT92BbvfjoSozkAIIm6XhicGlJHhFdullInrdhwU8Q==}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+  hono@4.13.28:
+    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
 
   hookable@5.5.3:
@@ -21243,12 +21243,12 @@ snapshots:
     dependencies:
       srvx: 1.0.8
 
-  '@universal-deploy/vite@0.1.14(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))':
+  '@universal-deploy/vite@0.1.14(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@universal-deploy/netlify': 0.2.5(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
       '@universal-deploy/node': 0.1.15(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
       '@universal-deploy/store': 0.2.2
-      '@universal-middleware/express': 0.4.31(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
+      '@universal-middleware/express': 0.4.31(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
       magic-string: 0.30.21
       rou3: 0.8.1
     optionalDependencies:
@@ -21264,28 +21264,28 @@ snapshots:
       - hono
       - srvx
 
-  '@universal-middleware/core@0.4.18(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)':
+  '@universal-middleware/core@0.4.18(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)':
     dependencies:
       regexparam: 3.0.0
       tough-cookie: 6.1.0
     optionalDependencies:
       h3: 1.15.11
-      hono: 4.13.23
+      hono: 4.13.28
       srvx: 0.12.8
 
-  '@universal-middleware/core@0.7.2(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)':
+  '@universal-middleware/core@0.7.2(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)':
     dependencies:
       regexparam: 3.0.0
       tough-cookie: 6.1.0
     optionalDependencies:
       h3: 1.15.11
-      hono: 4.13.23
+      hono: 4.13.28
       srvx: 0.12.8
 
-  '@universal-middleware/express@0.4.31(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)':
+  '@universal-middleware/express@0.4.31(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)':
     dependencies:
-      '@universal-middleware/core': 0.4.18(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
-      '@universal-middleware/node': 0.2.9(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
+      '@universal-middleware/core': 0.4.18(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
+      '@universal-middleware/node': 0.2.9(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@hattip/core'
@@ -21297,9 +21297,9 @@ snapshots:
       - hono
       - srvx
 
-  '@universal-middleware/node@0.2.9(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)':
+  '@universal-middleware/node@0.2.9(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)':
     dependencies:
-      '@universal-middleware/core': 0.7.2(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
+      '@universal-middleware/core': 0.7.2(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@hattip/core'
@@ -23898,7 +23898,7 @@ snapshots:
 
   hey-listen@1.0.8: {}
 
-  hono@4.13.23: {}
+  hono@4.13.28: {}
 
   hookable@5.5.3: {}
 
@@ -28766,18 +28766,18 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vike-vue@0.9.13(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vike@0.4.266(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)))(vue@3.5.48(typescript@6.0.3)):
+  vike-vue@0.9.13(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vike@0.4.266(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)))(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       magic-string: 0.30.21
       oxc-parser: 0.104.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
       oxc-walker: 0.6.0(oxc-parser@0.104.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3))
-      vike: 0.4.266(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      vike: 0.4.266(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
       vue: 3.5.48(typescript@6.0.3)
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  vike@0.4.266(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)):
+  vike@0.4.266(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/types': 7.29.17
@@ -28786,9 +28786,9 @@ snapshots:
       '@brillout/picocolors': 1.0.31
       '@brillout/vite-plugin-server-entry': 0.7.24
       '@universal-deploy/store': 0.2.2
-      '@universal-deploy/vite': 0.1.14(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
-      '@universal-middleware/core': 0.4.18(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
-      '@universal-middleware/node': 0.2.9(h3@1.15.11)(hono@4.13.23)(srvx@0.12.8)
+      '@universal-deploy/vite': 0.1.14(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)(vite@8.4.4(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      '@universal-middleware/core': 0.4.18(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
+      '@universal-middleware/node': 0.2.9(h3@1.15.11)(hono@4.13.28)(srvx@0.12.8)
       cac: 6.7.14
       convert-route: 1.1.1
       es-module-lexer: 1.7.0
