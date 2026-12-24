@@ -17,7 +17,11 @@
     "packaging",
     "recycling",
     "carton",
-    "parcel"
+    "parcel",
+    "paper waste",
+    "waste sorting",
+    "recyclable",
+    "corrugated"
   ],
   "categories": [
     "$extends:trash",
