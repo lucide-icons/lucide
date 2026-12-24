@@ -1,6 +1,7 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:trash",
     "ryck"
   ],
   "use-cases": [
@@ -16,7 +17,6 @@
     "compost",
     "kitchen",
     "leftovers",
-    "scraps",
     "apple",
     "biodegradable",
     "expired",

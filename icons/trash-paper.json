@@ -1,6 +1,7 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:trash",
     "ryck"
   ],
   "use-cases": [
@@ -11,7 +12,6 @@
   ],
   "tags": [
     "$extends:trash",
-    "paper",
     "cardboard",
     "box",
     "packaging",
