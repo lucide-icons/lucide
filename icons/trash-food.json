@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ryck"
+  ],
+  "use-cases": [
+    "Marking food waste or organic waste bins",
+    "Showing food waste collection days in municipal apps",
+    "Tracking discarded or expired food in pantry and grocery apps",
+    "Sorting kitchen scraps in recycling guides"
+  ],
+  "tags": [
+    "$extends:trash",
+    "food waste",
+    "organic",
+    "compost",
+    "kitchen",
+    "leftovers",
+    "scraps",
+    "apple",
+    "biodegradable"
+  ],
+  "categories": [
+    "$extends:trash",
+    "food-beverage",
+    "sustainability"
+  ]
+}
