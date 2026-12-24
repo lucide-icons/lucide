@@ -18,7 +18,11 @@
     "leftovers",
     "scraps",
     "apple",
-    "biodegradable"
+    "biodegradable",
+    "expired",
+    "spoiled",
+    "produce",
+    "food scraps"
   ],
   "categories": [
     "$extends:trash",
