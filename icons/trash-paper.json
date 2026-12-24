@@ -25,6 +25,7 @@
   ],
   "categories": [
     "$extends:trash",
-    "sustainability"
+    "sustainability",
+    "logistics"
   ]
 }
