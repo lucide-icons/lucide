@@ -1,0 +1,19 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": ["HectorZaGa"],
+  "use-cases": [
+    "Flipping or mirroring an object across a vertical axis toward the left",
+    "Indicating horizontal reflection in design, image, or vector editors"
+  ],
+  "tags": [
+    "$group:reflect",
+    "symmetry",
+    "transform",
+    "horizontal",
+    "vertical",
+    "left",
+    "triangle",
+    "solid"
+  ],
+  "categories": ["design", "layout"]
+}
