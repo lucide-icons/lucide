@@ -4,7 +4,7 @@ import { mergeArrays } from './mergeArrays.ts';
 const EXTENDS_PREFIX = '$extends:';
 const GROUP_PREFIX = '$group:';
 
-const EXTENDABLE_FIELDS = ['tags', 'categories', 'contributors'] as const;
+const EXTENDABLE_FIELDS = ['tags', 'categories', 'contributors', 'use-cases'] as const;
 type ExtendableField = (typeof EXTENDABLE_FIELDS)[number];
 
 /** `$group:` markers describe the meaning of a modifier, which only makes sense for tags. */
@@ -30,7 +30,7 @@ interface ResolveOptions {
 }
 
 /**
- * Resolves `$extends:<icon-name>` (tags/categories/contributors) and
+ * Resolves `$extends:<icon-name>` (tags/categories/contributors/use-cases) and
  * `$group:<group-name>` (tags) markers in place, recursively.
  */
 export const resolveMetadataExtends = async (
@@ -125,6 +125,7 @@ export const resolveIconExtends = (
     tags: resolveField('tags'),
     categories: resolveField('categories'),
     contributors: resolveField('contributors'),
+    'use-cases': resolveField('use-cases'),
   } as IconMetadata;
 
   recursionStack.delete(iconName);

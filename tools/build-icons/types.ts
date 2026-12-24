@@ -39,6 +39,7 @@ export type IconMetadataBase = {
   contributors?: string[];
   aliases?: AliasDeprecation[];
   tags: string[];
+  'use-cases'?: string[];
   deprecationReason?: IconDeprecationReason;
   deprecated?: boolean;
   toBeRemovedInVersion?: string;

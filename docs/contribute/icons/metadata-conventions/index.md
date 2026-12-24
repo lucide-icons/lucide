@@ -139,7 +139,7 @@ When a request covers several icons, assign each use case only to the icon it de
 
 Variant icons do not have to repeat the metadata they share with other icons. Two inline markers are resolved at build time and replaced, in place, by the values they stand for.
 
-`$extends:<icon-name>` means **is a**. It pulls in the resolved `tags`, `categories` or `contributors` of the icon the variant is built on.
+`$extends:<icon-name>` means **is a**. It pulls in the resolved `tags`, `categories`, `contributors` or `use-cases` of the icon the variant is built on.
 
 `$group:<group-name>` means **does this**. It pulls in the tags of `groups/<group-name>.json`, a small reusable set of tags for one icon variant, named after its suffix (`plus`, `minus`, `check`, `off`…). It is only allowed in `tags`.
 

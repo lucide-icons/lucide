@@ -59,13 +59,14 @@ Object.keys(icons).forEach((iconName) => {
 const EXTENDS_PREFIX = '$extends:';
 const GROUP_PREFIX = '$group:';
 
-const MARKED_FIELDS = ['tags', 'categories', 'contributors'] as const;
+const MARKED_FIELDS = ['tags', 'categories', 'contributors', 'use-cases'] as const;
 type MarkedField = (typeof MARKED_FIELDS)[number];
 
 const FIELD_LABELS: Record<MarkedField, string> = {
   tags: 'tag',
   categories: 'category',
   contributors: 'contributor',
+  'use-cases': 'use-case',
 };
 
 const isMarker = (entry: string) =>
