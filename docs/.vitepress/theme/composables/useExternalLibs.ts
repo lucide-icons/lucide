@@ -1,6 +1,7 @@
 import { ref, inject, Ref, watch, onMounted } from 'vue';
 import { useLocalStorage } from '@vueuse/core';
 import { ExternalLibs, IconEntity } from '../types';
+import { toHref } from '../utils/iconDrawerUrl';
 
 export const EXTERNAL_LIBS_CONTEXT = Symbol('externalLibs');
 
@@ -48,7 +49,7 @@ const persistSelection = (libs: ExternalLibs[]) => {
   storedLibs.value = libs;
 
   const url = setLibraryParams(new URL(window.location.href), libs);
-  window.history.replaceState(window.history.state, '', url);
+  window.history.replaceState(window.history.state, '', toHref(url));
 };
 
 // `?library=` wins (shared links, Back/Forward); otherwise use the last selection.
