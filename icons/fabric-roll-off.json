@@ -1,0 +1,21 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ScarletBytesDev",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Indicating a product is free of textile or cloth materials",
+    "Filtering out cloth materials in shopping catalogs",
+    "Indicating textile material is unavailable as an upholstery option in design tools"
+  ],
+  "tags": [
+    "$extends:fabric-roll",
+    "$group:off",
+    "non-textile",
+    "fiber-free"
+  ],
+  "categories": [
+    "$extends:fabric-roll"
+  ]
+}
