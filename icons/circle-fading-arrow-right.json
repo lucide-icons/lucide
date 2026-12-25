@@ -1,0 +1,29 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HectorZaGa",
+    "jordan808",
+    "jguddas",
+    "colebemis",
+    "ericfennis",
+    "mosch"
+  ],
+  "use-cases": [
+    "Advancing to the next step or state in a workflow",
+    "Indicating a pending or in-progress forward transition or continuation"
+  ],
+  "tags": [
+    "$group:direction-right",
+    "next",
+    "forward",
+    "continue",
+    "proceed",
+    "progress",
+    "circle",
+    "button"
+  ],
+  "categories": [
+    "arrows",
+    "development"
+  ]
+}
