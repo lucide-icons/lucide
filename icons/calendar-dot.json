@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Indicating new or unseen events in calendar apps",
+    "Showing a pending meeting invitation awaiting a response",
+    "Signaling an upcoming appointment reminder in navigation bars",
+    "Marking a schedule that has changed since last viewed",
+    "Highlighting today's date in calendar views",
+    "Marking a day with a scheduled event on a calendar"
+  ],
+  "tags": [
+    "$extends:calendar",
+    "$group:dot",
+    "reminder",
+    "upcoming",
+    "appointment",
+    "invitation",
+    "schedule",
+    "agenda"
+  ],
+  "categories": [
+    "$extends:calendar",
+    "notifications"
+  ]
+}

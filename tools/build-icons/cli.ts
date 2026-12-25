@@ -35,12 +35,17 @@ interface CliArguments {
   pretty?: boolean;
   output: string | undefined;
   input: string | undefined;
+  /** Extendable icons left out of the build, e.g. `icons/` for lab. */
+  extendsDir: string | undefined;
 }
 
 const cliArguments = getArgumentOptions(process.argv.slice(2)) as unknown as CliArguments;
 
 const ICONS_DIR = path.resolve(process.cwd(), cliArguments.input || '../../icons');
 const OUTPUT_DIR = path.resolve(process.cwd(), cliArguments.output || '../build');
+const EXTENDS_DIR = cliArguments.extendsDir
+  ? path.resolve(process.cwd(), cliArguments.extendsDir)
+  : undefined;
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR);
@@ -81,7 +86,7 @@ async function buildIcons() {
     pathToFileURL(path.resolve(process.cwd(), templateSrc)).href
   );
 
-  const iconMetaData = await getIconMetaData(ICONS_DIR);
+  const iconMetaData = await getIconMetaData(ICONS_DIR, { baseDirectory: EXTENDS_DIR });
 
   // Generates iconsNodes files for each icon
   await generateIconFiles({

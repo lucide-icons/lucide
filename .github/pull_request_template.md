@@ -14,6 +14,12 @@ Common scopes: icons, docs, studio, site, dev
 ## Description
 <!-- What does this PR change, and why? -->
 
+## Icon preview
+<!-- Filled in automatically for added or changed icons. Leave the two marker lines below in place; anything between them is replaced. Remove this section if your PR doesn't touch icons. -->
+
+[//]: <> (Icon preview start)
+[//]: <> (Icon preview end)
+
 ## Icon use cases 
 <!-- Only for new icons; otherwise remove this section. -->
 <!-- What is the purpose of this icon? For each icon added, please insert at least two real-life use cases (the more the better). Text like "it's a car icon" is not accepted. -->

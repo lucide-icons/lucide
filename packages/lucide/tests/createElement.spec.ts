@@ -27,6 +27,14 @@ describe('createElement', () => {
     expect(HomeSVG.getAttribute('class')).toBe('icon');
   });
 
+  it('should skip undefined and null attributes', () => {
+    // JavaScript callers can pass null even though SVGProps excludes it.
+    const HomeSVG = createElement(House, { class: undefined, 'aria-label': null as never });
+
+    expect(HomeSVG.hasAttribute('class')).toBe(false);
+    expect(HomeSVG.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('should create the correct svg element', () => {
     const HomeSVG = createElement(House);
 

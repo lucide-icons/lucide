@@ -1,0 +1,35 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Selecting swimming workouts in fitness apps",
+    "Marking pools and designated swimming areas on maps",
+    "Tracking laps and distance during swim sessions"
+  ],
+  "tags": [
+    "$group:person",
+    "swim",
+    "swimmer",
+    "pool",
+    "water",
+    "aquatic",
+    "freestyle",
+    "backstroke",
+    "breaststroke",
+    "butterfly",
+    "medley",
+    "open water",
+    "triathlon",
+    "olympics",
+    "laps",
+    "exercise",
+    "fitness"
+  ],
+  "categories": [
+    "people",
+    "sports"
+  ]
+}
