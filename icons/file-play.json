@@ -13,7 +13,8 @@
     "film"
   ],
   "categories": [
-    "$extends:file"
+    "$extends:file",
+    "multimedia"
   ],
   "aliases": [
     {

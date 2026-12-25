@@ -14,7 +14,8 @@
     "html",
     "xml",
     "property list",
-    "plist"
+    "plist",
+    "source"
   ],
   "categories": [
     "$extends:file",
