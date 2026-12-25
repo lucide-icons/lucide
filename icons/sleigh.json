@@ -1,0 +1,33 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ryck"
+  ],
+  "use-cases": [
+    "Representing Christmas, Santa Claus or holiday themes",
+    "Indicating winter activities such as sledding or sleigh rides",
+    "Decorating seasonal greetings, gift or delivery content",
+    "Marking snow transport or winter travel options"
+  ],
+  "tags": [
+    "sled",
+    "sledge",
+    "santa",
+    "christmas",
+    "xmas",
+    "holiday",
+    "winter",
+    "snow",
+    "ride",
+    "toboggan",
+    "gifts",
+    "delivery",
+    "sledding",
+    "transport",
+    "vehicle"
+  ],
+  "categories": [
+    "transportation",
+    "travel"
+  ]
+}
