@@ -42,6 +42,11 @@ export const resourcesSidebar = [
         link: '/how-to/icon-guide',
         desc: 'Learn how to decide when icons belong in an interface and how to pick symbols people are likely to recognize.',
       },
+      {
+        text: 'Using custom icons',
+        link: '/how-to/custom-icons',
+        desc: 'Bring your own Lucide-style SVG icons into your application.',
+      },
     ],
   },
   {
