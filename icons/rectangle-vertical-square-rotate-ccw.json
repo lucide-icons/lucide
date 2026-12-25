@@ -1,0 +1,21 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": ["HectorZaGa"],
+  "use-cases": [
+    "Rotating an element or block counter-clockwise relative to a reference shape",
+    "Arranging or pivoting layout items in design and page editors"
+  ],
+  "tags": [
+    "rotate",
+    "counter-clockwise",
+    "anticlockwise",
+    "turn",
+    "pivot",
+    "transform",
+    "arrange",
+    "rectangle",
+    "square",
+    "layout"
+  ],
+  "categories": ["design", "layout"]
+}
