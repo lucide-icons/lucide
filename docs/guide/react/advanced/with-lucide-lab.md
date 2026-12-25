@@ -21,3 +21,5 @@ const App = () => (
   <Icon iconNode={coconut} />
 );
 ```
+
+To prepare an SVG in Lucide Studio and import the generated component from your own project, see [Using custom icons](../../../how-to/custom-icons).
