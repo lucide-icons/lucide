@@ -1,0 +1,7 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": ["not-krishna"],
+  "use-cases": ["Olympic torch relay and opening ceremonies", "Light source in games, inventories and dungeon maps", "Symbol of knowledge, learning and enlightenment"],
+  "tags": ["flame", "fire", "light", "olympic", "relay", "ceremony", "knowledge", "learning", "enlightenment", "hope", "stick", "burning"],
+  "categories": ["gaming", "sports", "education"]
+}
