@@ -24,7 +24,7 @@ const route = useRoute()
 </script>
 
 <div class="VPDoc content">
-  <PageContainer>
+  <PageContainer class="nav-padding">
     <!-- remount on router navigation to a new ?search=, e.g. from a keyword link -->
     <IconsOverview :key="route.query" :icons="icons" />
   </PageContainer>

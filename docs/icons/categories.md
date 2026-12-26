@@ -18,7 +18,7 @@ const icons = useIconsWithExternalLibs(data.icons)
 </script>
 
 <div class="VPDoc content">
-  <PageContainer>
+  <PageContainer class="nav-padding">
     <IconsCategoryOverview
       :categories="categoriesData.categories"
       :icons="icons"

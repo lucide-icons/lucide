@@ -307,7 +307,9 @@ function handleArrowKeys(event: KeyboardEvent) {
 
 .icons-gw {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  /* At least 6 columns: a column may shrink below 56 px to fit 6 (5 gaps of 8 px, plus 1 px of
+     rounding slack), so phones get 6; wider screens still add columns of 56 px or more. */
+  grid-template-columns: repeat(auto-fill, minmax(min(56px, calc((100% - 41px) / 6)), 1fr));
   gap: 8px;
   width: 100%;
 }
@@ -315,6 +317,20 @@ function handleArrowKeys(event: KeyboardEvent) {
 .icons-gw .icon {
   aspect-ratio: 1/1;
   position: relative;
+}
+
+/* On phones a column can be narrower than the 56 px button, so the button fills its cell. */
+@media (max-width: 767px) {
+  .icons-gw .icon > .reference {
+    display: block;
+    height: 100%;
+  }
+
+  .icons-gw .icon .icon-button {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .input-wrapper {
