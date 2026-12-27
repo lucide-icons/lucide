@@ -32,10 +32,10 @@
   ],
   "scripts": {
     "copy:license": "cp ../../LICENSE ./LICENSE",
-    "build": "pnpm clean && pnpm copy:license && pnpm build:icons && pnpm build:bundle && pnpm build:lib",
-    "build:icons": "build-icons --input=../../lab --extendsDir=../../icons --output=./src --templateSrc=./scripts/exportTemplate.mts --iconFileExtension=.ts --exportModuleNameCasing=camel --renderUniqueKey --exportFileName=index.ts",
-    "build:lib": "node ./scripts/buildLib.mts",
-    "build:bundle": "rollup -c rollup.config.mjs",
+    "build": "node init && pnpm clean && pnpm copy:license && pnpm build:icons && pnpm build:bundle && pnpm build:lib",
+    "build:icons": "node init && build-icons --input=../../lab --extendsDir=../../icons --output=./src --templateSrc=./scripts/exportTemplate.mts --iconFileExtension=.ts --exportModuleNameCasing=camel --renderUniqueKey --exportFileName=index.ts",
+    "build:lib": "node init && node ./scripts/buildLib.mts",
+    "build:bundle": "node init && rollup -c rollup.config.mjs",
     "clean": "rm -f src/icons/*.ts && rm -rf dist && rm -rf icons && rm -f icon-nodes.json",
     "typecheck": "pnpm build:icons && tsc --noEmit"
   },

@@ -19,7 +19,10 @@
     "player",
     "playback",
     "streaming",
-    "media"
+    "media",
+    "playlist",
+    "ringtone",
+    "melody"
   ],
   "categories": [
     "$extends:smartphone",

@@ -6,7 +6,7 @@
   "main": "main.ts",
   "type": "module",
   "scripts": {
-    "start": "node ./src/main.ts",
+    "start": "node init && node ./src/main.ts",
     "test": "vitest run",
     "typecheck": "tsc"
   },

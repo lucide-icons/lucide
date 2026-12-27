@@ -5,7 +5,6 @@
 .obsidian
 .now
 .cache
-.env
 node_modules
 .pnpm-store
 dist
@@ -77,3 +76,4 @@ docs/.nitro
 docs/public/og/**
 !docs/public/og/general.png
 .claude
+config.bat

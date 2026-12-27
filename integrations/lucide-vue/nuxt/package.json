@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "node init && nuxt build",
     "typecheck": "nuxt typecheck",
     "test:browser": "vitest run",
     "check": "pnpm build && pnpm typecheck && pnpm test:browser"

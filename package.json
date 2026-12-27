@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm -r --filter './packages/**' build",
+    "build": "node init && pnpm -r --filter './packages/**' build",
     "test": "pnpm -r --filter './packages/**' test",
     "test:actions": "pnpm -r --filter './.github/actions/*' test",
     "optimize": "node ./scripts/optimizeSvgs.mts",
