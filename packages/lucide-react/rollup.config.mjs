@@ -14,6 +14,10 @@ const aliasesEntries = await getAliasesEntryNames();
 const packageName = 'LucideReact';
 const outputFileName = 'lucide-react';
 const inputs = [`src/lucide-react.ts`];
+
+// Rollup ids use `\` on Windows. The leading `.*` skips parent folders that are also named `src`.
+const getModulePath = (id) => id.replaceAll('\\', '/').match(/.*\/src\/(.*)\.ts/)[1];
+
 const bundles = [
   {
     format: 'cjs',
@@ -37,9 +41,7 @@ const bundles = [
     extension: 'mjs',
     paths: (id) => {
       if (id.match(/src/)) {
-        const [, modulePath] = id.match(/src\/(.*)\.ts/);
-
-        return `./${modulePath}.mjs`;
+        return `./${getModulePath(id)}.mjs`;
       }
     },
   },
@@ -51,9 +53,7 @@ const bundles = [
     extension: 'mjs',
     paths: (id) => {
       if (id.match(/src/)) {
-        const [, modulePath] = id.match(/src\/(.*)\.ts/);
-
-        return `dist/esm/${modulePath}.mjs`;
+        return `dist/esm/${getModulePath(id)}.mjs`;
       }
     },
   },
