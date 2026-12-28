@@ -1,4 +1,5 @@
 import * as iconDetails from '../.vitepress/data/iconDetails/index.ts';
+import { getSearchAliases } from '../.vitepress/lib/searchAliases.ts';
 import { isVisibleIcon } from '../.vitepress/lib/releasedIcons.ts';
 
 export default {
@@ -13,9 +14,7 @@ export default {
             name,
             iconNode,
             popularity: popularity?.count ?? 0,
-            aliases: aliases
-              .map((alias) => (typeof alias === 'string' ? alias : alias?.name))
-              .filter((alias): alias is string => Boolean(alias)),
+            aliases: getSearchAliases(name, aliases),
             createdRelease,
             awaitingRelease,
             fromFork,
