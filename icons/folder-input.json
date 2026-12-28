@@ -4,7 +4,9 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Importing files into a folder"
+  ],
   "tags": [
     "$extends:folder",
     "$group:enter"
