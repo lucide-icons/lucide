@@ -8,6 +8,7 @@ import {
   readGroups,
 } from '../tools/build-helpers/helpers.ts';
 import { type IconMetadata } from '../tools/build-icons/types.ts';
+import { redundantCategoryMarkers } from './redundantCategoryMarkers.mts';
 
 const currentDir = getCurrentDirPath(import.meta.url);
 const ICONS_DIR = path.resolve(currentDir, '../icons');
@@ -125,6 +126,18 @@ Object.entries(rawIcons).forEach(([iconName, rawMetadata]) => {
           error = true;
         });
     });
+
+    if (field === 'categories' && seenMarkers.size > 1) {
+      const redundant = redundantCategoryMarkers([...seenMarkers], (marker) =>
+        resolveMarker(marker, field),
+      );
+      for (const marker of redundant) {
+        console.error(
+          `Icon '${iconName}': remove '${marker}' from 'categories'. Earlier markers already provide all its categories.`,
+        );
+        error = true;
+      }
+    }
   });
 });
 
