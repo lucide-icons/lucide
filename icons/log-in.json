@@ -5,7 +5,9 @@
     "csandman",
     "ericfennis"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Signing in to an account"
+  ],
   "tags": [
     "sign in",
     "sign-in",
@@ -13,7 +15,10 @@
     "login",
     "arrow",
     "enter",
-    "auth"
+    "auth",
+    "authentication",
+    "authenticate",
+    "credentials"
   ],
   "categories": [
     "arrows",
