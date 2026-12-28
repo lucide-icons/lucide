@@ -151,15 +151,11 @@ If neither `btoa` nor `Buffer` is available, an error is thrown.
 
 ## Dynamic imports
 
-Dynamic imports are useful when you only know the icon name at runtime (for example, icon names stored in a database or a CMS). For purely static use cases, prefer direct imports for the best tree-shaking results.
+Use dynamic imports when you only know the icon name at runtime, for example when it comes from a CMS. For fixed icons, prefer direct imports for better tree-shaking.
 
 ::: tip
-Validate `iconName` before indexing the map (and provide a fallback icon) to avoid runtime errors.
+Check that the name exists in the import map and provide a fallback for unknown names.
 :::
-
-## Dynamic imports
-
-Dynamic imports are useful when the icon name is only known at runtime (for example, icon names stored in a CMS or database). For purely static usage, prefer direct imports for maximum tree-shaking.
 
 ```ts
 import { lucideDynamicIconImports } from '@lucide/icons/dynamic';
