@@ -1,23 +1,19 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "b-at-neu",
-    "karsa-mistmere"
+    "$extends:users-round",
+    "b-at-neu"
+  ],
+  "use-cases": [
+    "Adding members to a team or user group",
+    "Inviting participants to a shared workspace",
+    "Creating a new group or community",
+    "Adding contacts to a mailing list"
   ],
   "tags": [
-    "new",
-    "add",
-    "create",
-    "follow",
-    "subscribe",
-    "group",
-    "people",
-    "users",
-    "team",
-    "members",
-    "collection"
+    "$extends:users-plus"
   ],
   "categories": [
-    "account"
+    "$extends:users-plus"
   ]
 }
