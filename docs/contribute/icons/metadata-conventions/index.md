@@ -101,7 +101,7 @@ Check existing tags before adding new ones. This keeps search consistent and avo
 - Do not add generic tags like `icon`.
 - Do not add unrelated concepts just to increase search coverage.
 
-For example, `mail-search` can use tags like `email`, `message`, `letter`, `find`, and `filter`, but not `mail`, `search` or `mail search`.
+For example, `mail-search` inherits `email` and `message` from `$extends:mail` and gets `find` and `lookup` from `$group:search`. Avoid listing those terms again.
 
 <OverviewLinkGrid>
   <OverviewLink href="./tag-guide.md" title="Tag guide" desc="Learn the best practices for writing tags"/>
@@ -137,33 +137,24 @@ When a request covers several icons, assign each use case only to the icon it de
 
 ## Reusing metadata: `$extends:` and `$group:`
 
-Variant icons do not have to repeat the metadata they share with other icons. Two inline markers are resolved at build time and replaced, in place, by the values they stand for.
+When adding tags to a variant, start with the base icon, then add shared terms for the modifier, followed by any tags specific to the variant.
 
-`$extends:<icon-name>` means **is a**. It pulls in the resolved `tags`, `categories` or `contributors` of the icon the variant is built on.
-
-`$group:<group-name>` means **does this**. It pulls in the tags of `groups/<group-name>.json`, a small reusable set of tags for one icon variant, named after its suffix (`plus`, `minus`, `check`, `off`…). It is only allowed in `tags`.
-
-`file-minus` is a file, and its `-minus` variant means "remove":
+Here are the tags and categories from `icons/file-minus.json`.
 
 ```json
 {
-  "tags": ["$extends:file", "$group:minus", "erase"],
+  "tags": ["$extends:file", "$group:minus", "discard"],
   "categories": ["$extends:file"]
 }
 ```
 
-which resolves to:
+1. **Base icon.** Use `$extends:file` because the icon represents a file. Each marker inherits only the field where it appears. Here it supplies `document` in `tags` and `files` in `categories`. You can also use `$extends:` in `contributors`.
+2. **Shared meaning.** Use `$group:minus` for the removal action. It supplies terms such as `remove`, `delete` and `erase`. Check the description and tags in `groups/minus.json` to see what the group covers. Groups are only valid in `tags`.
+3. **Variant-specific terms.** Add `discard` directly because it describes removing a file and neither marker supplies it. If no group fits the modifier, list its relevant terms directly.
 
-```json
-{
-  "tags": ["document", "remove", "delete", "erase"],
-  "categories": ["files"]
-}
-```
+Using `$extends:minus` instead of `$group:minus` would also bring in `divider` and `markdown` from the standalone minus icon. Those terms would make `file-minus` appear in unrelated searches.
 
-Use `$extends:` only for the **base icon** — the thing the icon is. Do not extend a modifier icon such as `plus`, `minus`, `x` or `check`: their tags describe that glyph on its own (`minus` carries `divider`, `hr`, `markdown`…), which is wrong on a file or an alarm clock. Reach for the variant's group instead (`$group:minus`), whose tags describe what the variant means rather than the glyph.
-
-Order the entries base icon first, then groups, then the icon's own tags, and never repeat a value a marker already provides — `pnpm checkIcons` fails on that.
+Lucide expands markers in place at build time. Run `pnpm checkIcons` to catch repeated markers and terms that a marker already supplies.
 
 ## Aliases
 
