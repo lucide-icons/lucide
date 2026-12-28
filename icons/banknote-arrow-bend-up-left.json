@@ -19,6 +19,6 @@
     "money back"
   ],
   "categories": [
-    "finance"
+    "$extends:banknote"
   ]
 }
