@@ -1,0 +1,21 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "kamaslau"
+  ],
+  "use-cases": [
+    "Representing a refund action",
+    "Indicating a money-back operation"
+  ],
+  "tags": [
+    "money",
+    "refund",
+    "banknote",
+    "payment",
+    "transfer",
+    "arrow"
+  ],
+  "categories": [
+    "finance"
+  ]
+}
