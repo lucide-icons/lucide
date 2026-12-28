@@ -247,5 +247,24 @@
     ],
     "source": "https://github.com/sgruendel/lucide-jte",
     "documentation": "https://github.com/sgruendel/lucide-jte/blob/main/README.md"
+  },
+  {
+    "name": "svg-scroll-draw-icons",
+    "description": "Lucide icons that draw themselves on scroll, hover or click, for React, Vue, Svelte, Solid and Angular.",
+    "icon": "/framework-logos/svg.svg",
+    "shields": [
+      {
+        "alt": "Latest Stable Version",
+        "src": "https://img.shields.io/npm/v/svg-scroll-draw-icons",
+        "href": "https://www.npmjs.com/package/svg-scroll-draw-icons"
+      },
+      {
+        "alt": "Total Downloads",
+        "src": "https://img.shields.io/npm/dw/svg-scroll-draw-icons",
+        "href": "https://www.npmjs.com/package/svg-scroll-draw-icons"
+      }
+    ],
+    "source": "https://github.com/DhruvilChauahan0210/ink-scroll/tree/main/packages/icons",
+    "documentation": "https://svg-scroll-draw.vercel.app/icons"
   }
 ]
