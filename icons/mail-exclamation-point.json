@@ -11,7 +11,7 @@
     "delivery error"
   ],
   "categories": [
-    "mail",
+    "$extends:mail",
     "notifications"
   ],
   "aliases": [
