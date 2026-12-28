@@ -1,0 +1,30 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "danielbayley",
+    "Andreto",
+    "ericfennis",
+    "11yke"
+  ],
+  "use-cases": [
+    "Marking blood samples in laboratory information systems",
+    "Scheduling blood draws in patient portals",
+    "Tracking specimen collection in clinical trials",
+    "Listing blood work orders in electronic medical records"
+  ],
+  "tags": [
+    "$extends:test-tube",
+    "blood",
+    "sample",
+    "specimen",
+    "phlebotomy",
+    "collection",
+    "blood work",
+    "medical",
+    "health"
+  ],
+  "categories": [
+    "$extends:test-tube",
+    "medical"
+  ]
+}
