@@ -8,9 +8,7 @@
   "use-cases": [],
   "tags": [
     "$extends:file",
-    "zip",
-    "package",
-    "archive"
+    "$group:archive"
   ],
   "categories": [
     "$extends:file"

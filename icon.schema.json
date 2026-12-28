@@ -186,6 +186,7 @@
       "type": "string",
       "description": "Pulls in the tags of groups/<name>.json.",
       "enum": [
+        "$group:archive",
         "$group:chart",
         "$group:check",
         "$group:clock",
