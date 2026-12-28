@@ -14,6 +14,11 @@ export const lucideStaticSidebar = [
         desc: 'Learn how to get started with Lucide static.',
       },
       {
+        text: 'Icon metadata',
+        link: '/guide/static/metadata',
+        desc: 'List icons and search by name, tag or category.',
+      },
+      {
         text: 'Migration from v0',
         link: '/guide/static/migration',
         desc: 'Learn how to migrate from v0 to v1 of Lucide static.',

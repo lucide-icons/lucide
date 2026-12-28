@@ -16,6 +16,7 @@ packages/lucide-static/icons
 packages/lucide-static/lib
 packages/lucide-static/sprite.svg
 packages/lucide-static/tags.json
+packages/lucide-static/categories.json
 packages/lucide-static/icon-nodes.json
 packages/lucide-static/font
 packages/svelte/.svelte-kit

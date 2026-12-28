@@ -7,13 +7,9 @@ const PACKAGE_DIR = path.resolve(currentDir, '../');
 const ICONS_DIR = path.join(PACKAGE_DIR, '../../icons');
 const icons = await readAllMetadata(ICONS_DIR);
 
-const tags = Object.keys(icons)
-  .sort()
-  .reduce<Record<string, string[]>>((acc, iconName) => {
-    acc[iconName] = icons[iconName].tags;
-    return acc;
-  }, {});
+const names = Object.keys(icons).sort();
 
-const tagsContent = JSON.stringify(tags, null, 2);
-
-await writeFile(tagsContent, 'tags.json', path.resolve(process.cwd()));
+for (const field of ['tags', 'categories'] as const) {
+  const metadata = Object.fromEntries(names.map((name) => [name, icons[name][field]]));
+  await writeFile(JSON.stringify(metadata, null, 2), `${field}.json`, PACKAGE_DIR);
+}
