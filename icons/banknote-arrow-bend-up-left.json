@@ -8,12 +8,15 @@
     "Indicating a money-back operation"
   ],
   "tags": [
-    "money",
+    "$extends:banknote",
+    "$group:direction-up-left",
     "refund",
     "banknote",
-    "payment",
     "transfer",
-    "arrow"
+    "arrow",
+    "reimbursement",
+    "reversal",
+    "money back"
   ],
   "categories": [
     "finance"
