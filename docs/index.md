@@ -25,6 +25,9 @@ hero:
       text: Get Started
       link: guide/
     - theme: alt
+      text: Figma plugin
+      link: https://www.figma.com/community/plugin/939567362549682242/Lucide-Icons
+    - theme: alt
       text: GitHub
       link: https://github.com/lucide-icons/lucide
 
