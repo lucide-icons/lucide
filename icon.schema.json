@@ -148,7 +148,13 @@
     "use-cases": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "if": {
+          "pattern": "^\\$[a-zA-Z]"
+        },
+        "then": {
+          "pattern": "^\\$extends:[a-z0-9]+(-[a-z0-9]+)*$"
+        }
       },
       "minItems": 0,
       "uniqueItems": true
@@ -186,6 +192,7 @@
       "type": "string",
       "description": "Pulls in the tags of groups/<name>.json.",
       "enum": [
+        "$group:archive",
         "$group:chart",
         "$group:check",
         "$group:clock",
