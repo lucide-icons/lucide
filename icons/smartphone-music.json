@@ -22,7 +22,10 @@
     "media",
     "playlist",
     "ringtone",
-    "melody"
+    "melody",
+    "audio player",
+    "listening",
+    "music app"
   ],
   "categories": [
     "$extends:smartphone",
