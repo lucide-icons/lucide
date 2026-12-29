@@ -22,7 +22,7 @@
     "dispatch"
   ],
   "categories": [
-    "mail",
+    "$extends:mail",
     "communication"
   ]
 }
