@@ -7,6 +7,7 @@ import {
   ViewEncapsulation,
   WritableSignal,
 } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { provideLucideConfig } from './lucide-config';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -39,6 +40,21 @@ export class LucideCircleCheck extends LucideIconBase {
   imports: [LucideCircleCheck],
 })
 class ClassHostComponent {}
+
+@Component({
+  template: `<svg
+    lucideCircleCheck
+    class="custom-icon"
+    [size]="size()"
+    [class.rotate-180]="open()"
+    [ngClass]="{ active: open() }"
+  ></svg>`,
+  imports: [LucideCircleCheck, NgClass],
+})
+class BoundClassHostComponent {
+  readonly open = signal(true);
+  readonly size = signal(24);
+}
 
 @Component({
   template: `<svg lucideCircleCheck aria-label="Done"></svg>`,
@@ -157,6 +173,25 @@ describe('LucideIconBase', () => {
         ['custom-icon', 'lucide', 'lucide-circle-check', 'lucide-check-circle-2'],
         svg,
       );
+    });
+    it('should preserve classes from class bindings', async () => {
+      const hostFixture = TestBed.createComponent(BoundClassHostComponent);
+      const { open, size } = hostFixture.componentInstance;
+      const svg = hostFixture.nativeElement.querySelector('svg');
+      const iconClasses = ['custom-icon', 'lucide', 'lucide-circle-check'];
+      hostFixture.detectChanges();
+      expectSvgClasses([...iconClasses, 'rotate-180', 'active'], svg);
+
+      size.set(32);
+      await hostFixture.whenStable();
+      expect(svg.getAttribute('width')).toBe('32');
+      expectSvgClasses([...iconClasses, 'rotate-180', 'active'], svg);
+
+      open.set(false);
+      await hostFixture.whenStable();
+      expectSvgClasses(iconClasses, svg);
+      expect(svg.classList.contains('rotate-180')).toBe(false);
+      expect(svg.classList.contains('active')).toBe(false);
     });
   });
 
