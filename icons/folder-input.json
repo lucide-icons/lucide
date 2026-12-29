@@ -4,14 +4,14 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Importing files into a folder"
+  ],
   "tags": [
-    "directory",
-    "import",
-    "export"
+    "$extends:folder",
+    "$group:enter"
   ],
   "categories": [
-    "files",
-    "arrows"
+    "$extends:folder"
   ]
 }

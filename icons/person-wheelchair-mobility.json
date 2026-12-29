@@ -1,0 +1,39 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere",
+    "jguddas"
+  ],
+  "use-cases": [
+    "Identifying accessible facilities with an active accessibility symbol",
+    "Representing independent wheelchair movement in rehabilitation apps",
+    "Categorizing wheelchair sports and adaptive fitness activities"
+  ],
+  "tags": [
+    "$group:person",
+    "accessibility",
+    "accessible",
+    "disability",
+    "disabled",
+    "dda",
+    "independence",
+    "active",
+    "adaptive",
+    "adaptive sports",
+    "propulsion"
+  ],
+  "categories": [
+    "people",
+    "accessibility",
+    "medical",
+    "transportation"
+  ],
+  "aliases": [
+    {
+      "name": "accessibility",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

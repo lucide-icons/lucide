@@ -2,6 +2,7 @@ import { optimize } from 'svgo';
 import * as prettier from 'prettier';
 import { parseSync, stringify } from 'svgson';
 import DEFAULT_ATTRS from '../../tools/build-icons/render/default-attrs.json' with { type: 'json' };
+import svgoPlugins from './svgoConfig.mts';
 
 /**
  * Optimize SVG with `svgo`.
@@ -12,15 +13,7 @@ async function optimizeSvg(svg: string, path: string) {
   const result = optimize(svg, {
     path,
     plugins: [
-      {
-        name: 'preset-default',
-        params: {
-          overrides: {
-            convertShapeToPath: false,
-            mergePaths: false,
-          },
-        },
-      },
+      ...svgoPlugins,
       {
         name: 'removeAttrs',
         params: {
@@ -45,7 +38,7 @@ function setAttrs(svg: string) {
     ...DEFAULT_ATTRS,
     width: String(DEFAULT_ATTRS.width),
     height: String(DEFAULT_ATTRS.height),
-    "stroke-width": String(DEFAULT_ATTRS['stroke-width']),
+    'stroke-width': String(DEFAULT_ATTRS['stroke-width']),
     ...contents.attributes,
   };
 

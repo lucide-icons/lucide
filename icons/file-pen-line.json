@@ -7,10 +7,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "edit"
+    "$extends:file-pen"
   ],
   "categories": [
-    "files"
+    "$extends:file-pen"
   ],
   "aliases": [
     {

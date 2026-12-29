@@ -1,4 +1,4 @@
-export default {
+const loader = {
   async load() {
     return {
       packages: [
@@ -52,6 +52,12 @@ export default {
           path: '/guide/astro/',
         },
         {
+          name: 'lucide-hono',
+          logo: '/framework-logos/hono.svg',
+          label: 'Lucide documentation for Hono',
+          path: '/guide/hono/',
+        },
+        {
           name: 'lucide-react-native',
           logo: '/framework-logos/react-native.svg',
           label: 'Lucide documentation for React Native',
@@ -61,3 +67,8 @@ export default {
     };
   },
 };
+
+declare const data: Awaited<ReturnType<typeof loader.load>>;
+
+export { data };
+export default loader;

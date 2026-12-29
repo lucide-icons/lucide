@@ -1,0 +1,37 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "danielbayley",
+    "jamiemlaw",
+    "rrod497"
+  ],
+  "use-cases": [
+    "Restarting a debugging session after changing code",
+    "Rerunning a failed test to reproduce a reported bug",
+    "Repeating a code scan to check for unresolved bugs and errors"
+  ],
+  "tags": [
+    "issue",
+    "error",
+    "defect",
+    "testing",
+    "troubleshoot",
+    "problem",
+    "report",
+    "debug",
+    "code",
+    "insect",
+    "beetle",
+    "restart",
+    "rerun",
+    "retry",
+    "reload",
+    "reset",
+    "repeat",
+    "reproduce"
+  ],
+  "categories": [
+    "development",
+    "animals"
+  ]
+}

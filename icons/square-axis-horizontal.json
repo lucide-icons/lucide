@@ -1,0 +1,34 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "Patchethium",
+    "ericfennis",
+    "jguddas"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$group:reflect",
+    "alignment",
+    "centerline",
+    "split",
+    "divide"
+  ],
+  "categories": [
+    "design",
+    "photography",
+    "layout"
+  ],
+  "aliases": [
+    {
+      "name": "square-split-vertical",
+      "deprecated": true,
+      "deprecationReason": "alias.duplicate"
+    },
+    {
+      "name": "split-square-vertical",
+      "deprecationReason": "alias.name",
+      "deprecated": true
+    }
+  ]
+}

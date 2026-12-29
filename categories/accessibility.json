@@ -1,5 +1,6 @@
 {
   "$schema": "../category.schema.json",
   "title": "Accessibility",
-  "icon": "accessibility"
+  "description": "Icons for accessibility, visibility, hearing, speech, and inclusive UI affordances.",
+  "icon": "circle-person-arms-spread"
 }

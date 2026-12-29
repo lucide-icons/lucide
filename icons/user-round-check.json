@@ -3,18 +3,14 @@
   "contributors": [
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-check"
+  ],
   "tags": [
-    "followed",
-    "subscribed",
-    "done",
-    "todo",
-    "tick",
-    "complete",
-    "task"
+    "$extends:user-check"
   ],
   "categories": [
-    "account"
+    "$extends:user-check"
   ],
   "aliases": [
     {

@@ -1,0 +1,19 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "HACENE-IHAB",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Indicating that video recording is turned off",
+    "Showing that a video capture device is unavailable",
+    "Marking areas where video recording is prohibited"
+  ],
+  "tags": [
+    "$extends:camcorder",
+    "$group:off"
+  ],
+  "categories": [
+    "$extends:camcorder"
+  ]
+}

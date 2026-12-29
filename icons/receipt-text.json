@@ -7,11 +7,8 @@
   ],
   "use-cases": [],
   "tags": [
-    "bill",
-    "voucher",
-    "slip",
-    "check",
-    "counterfoil",
+    "$extends:receipt",
+    "$group:text",
     "details",
     "small print",
     "terms",
@@ -19,7 +16,6 @@
     "contract"
   ],
   "categories": [
-    "finance",
-    "travel"
+    "$extends:receipt"
   ]
 }

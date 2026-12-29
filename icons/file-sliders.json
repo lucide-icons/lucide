@@ -5,21 +5,16 @@
   ],
   "use-cases": [],
   "tags": [
-    "cogged",
-    "gear",
-    "mechanical",
-    "machinery",
+    "$extends:file",
+    "$extends:sliders-horizontal",
     "configuration",
-    "controls",
     "preferences",
-    "settings",
     "system",
     "admin",
-    "edit",
-    "executable"
+    "edit"
   ],
   "categories": [
-    "files",
+    "$extends:file",
     "development"
   ]
 }

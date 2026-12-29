@@ -1,8 +1,11 @@
 /**
  * Converts string to kebab case
  *
- * @param {string} string
+ * @param {string} value
  * @returns {string} A kebabized string
  */
-export const toKebabCase = (string: string) =>
-  string.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+export const toKebabCase = (value: string): string => {
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) return value;
+
+  return (value.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join('-').toLowerCase();
+};

@@ -1,0 +1,29 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:clock",
+    "lafata-basso"
+  ],
+  "use-cases": [
+    "Indicating that a session, access token, or invitation has expired",
+    "Showing that a request or operation has timed out",
+    "Marking a reservation or offer as no longer valid after its deadline",
+    "Cancelling a scheduled task or reminder"
+  ],
+  "tags": [
+    "$extends:clock",
+    "$group:x",
+    "expire",
+    "expired",
+    "expiry",
+    "expiration",
+    "timeout",
+    "timed out",
+    "invalid",
+    "session",
+    "reservation"
+  ],
+  "categories": [
+    "$extends:clock"
+  ]
+}

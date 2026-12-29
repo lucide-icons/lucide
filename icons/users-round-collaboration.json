@@ -1,0 +1,16 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "rrod497",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "$extends:users-collaboration"
+  ],
+  "tags": [
+    "$extends:users-collaboration"
+  ],
+  "categories": [
+    "$extends:users-collaboration"
+  ]
+}

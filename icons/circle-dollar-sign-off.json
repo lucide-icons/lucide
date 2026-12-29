@@ -1,0 +1,33 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "felipeajzanetti"
+  ],
+  "use-cases": [
+    "Indicating blocked balances or unavailable funds in a digital wallet",
+    "Showing that transactions are disabled on a banking or payment account",
+    "Representing a restricted mode in a payment system or checkout",
+    "Alerting users to withdrawal limits or disabled premium features",
+    "Marking a product, plan, or feature as free of charge on a pricing page"
+  ],
+  "tags": [
+    "$extends:circle-dollar-sign",
+    "$group:off",
+    "remove",
+    "exit",
+    "symbol",
+    "zero",
+    "record",
+    "shape",
+    "wallet",
+    "frozen",
+    "withdrawal",
+    "limit",
+    "premium",
+    "free",
+    "no cost"
+  ],
+  "categories": [
+    "$extends:circle-dollar-sign"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:image",
+    "jguddas",
+    "37chengshan"
+  ],
+  "use-cases": [
+    "Warning users about low-resolution or poor-quality photos",
+    "Indicating a corrupted, failed, or unsupported media upload",
+    "Flagging sensitive or moderated visual content in galleries"
+  ],
+  "tags": [
+    "$extends:image",
+    "$group:exclamation-mark",
+    "low resolution",
+    "corrupted",
+    "broken",
+    "invalid",
+    "sensitive"
+  ],
+  "categories": [
+    "$extends:image",
+    "notifications"
+  ]
+}

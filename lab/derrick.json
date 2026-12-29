@@ -1,0 +1,38 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "jwlinqx"
+  ],
+  "use-cases": [],
+  "tags": [
+    "construction",
+    "oilfield",
+    "industrial",
+    "equipment",
+    "machine",
+    "structure",
+    "support",
+    "platform",
+    "technology",
+    "oil",
+    "gas",
+    "fracking",
+    "drilling",
+    "oil rig",
+    "oil well",
+    "frack site",
+    "water well",
+    "drill-site",
+    "energy",
+    "petroleum",
+    "crude oil",
+    "extraction",
+    "mining",
+    "geothermal",
+    "resource"
+  ],
+  "categories": [
+    "buildings",
+    "navigation"
+  ]
+}

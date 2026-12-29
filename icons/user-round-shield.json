@@ -1,0 +1,17 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "MArtytraM99",
+    "DrashtiC07"
+  ],
+  "use-cases": [
+    "$extends:user-shield"
+  ],
+  "tags": [
+    "$extends:user-shield"
+  ],
+  "categories": [
+    "$extends:user-shield"
+  ]
+}

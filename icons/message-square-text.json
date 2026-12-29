@@ -6,14 +6,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "comment",
-    "chat",
-    "conversation",
-    "dialog",
-    "feedback",
-    "speech bubble"
+    "$extends:message-square",
+    "$group:text"
   ],
   "categories": [
-    "social"
+    "$extends:message-square"
   ]
 }

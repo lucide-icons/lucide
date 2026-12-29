@@ -57,7 +57,7 @@ describe('Using lucide icon components', () => {
     expect(PenIconRenderedHTML).toBe(Edit2Container.innerHTML);
   });
 
-  it('should not scale the strokeWidth when absoluteStrokeWidth is set', () => {
+  it('should scale the strokeWidth when absoluteStrokeWidth is set', () => {
     const testId = 'grid-icon';
     const { container, getByTestId } = render(() => (
       <Grid
@@ -86,5 +86,20 @@ describe('Using lucide icon components', () => {
     expect(container.firstChild).toHaveClass(testClass);
     expect(container.firstChild).toHaveClass('lucide');
     expect(container.firstChild).toHaveClass('lucide-droplet');
+  });
+
+  it('should render child elements inside icon components', () => {
+    const { container } = render(() => (
+      <Droplet
+        role="img"
+        aria-labelledby="droplet-title"
+      >
+        <title id="droplet-title">Water droplet</title>
+      </Droplet>
+    ));
+
+    expect(container.firstChild).not.toHaveAttribute('aria-hidden');
+    expect(container.firstChild).toHaveAttribute('aria-labelledby', 'droplet-title');
+    expect(container.querySelector('title#droplet-title')).toHaveTextContent('Water droplet');
   });
 });

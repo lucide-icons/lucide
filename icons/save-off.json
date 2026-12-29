@@ -1,15 +1,15 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "AnnaSasDev"
+    "ScarletBytesDev"
   ],
   "use-cases": [],
   "tags": [
-    "floppy disk",
+    "$extends:save",
+    "$group:off",
     "unsalvageable"
   ],
   "categories": [
-    "text",
-    "files"
+    "$extends:save"
   ]
 }

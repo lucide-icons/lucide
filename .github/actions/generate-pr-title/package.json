@@ -1,0 +1,14 @@
+{
+  "name": "@lucide/generate-pr-title-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub action that generates a conventional-commit pull request title from the changed files",
+  "scripts": {
+    "start": "node ./generatePullRequestTitle.mts",
+    "test": "node --test ./*.test.mts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

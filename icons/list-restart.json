@@ -6,6 +6,7 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "reset",
     "refresh",
     "reload",
@@ -13,7 +14,7 @@
     "replay"
   ],
   "categories": [
-    "multimedia",
-    "text"
+    "$extends:list",
+    "multimedia"
   ]
 }

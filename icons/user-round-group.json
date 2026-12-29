@@ -1,0 +1,15 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "$extends:user-group"
+  ],
+  "tags": [
+    "$extends:user-group"
+  ],
+  "categories": [
+    "$extends:user-group"
+  ]
+}

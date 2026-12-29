@@ -1,0 +1,55 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ahtohbi4",
+    "ericfennis",
+    "Andreto",
+    "csandman",
+    "jguddas",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Selecting bicycle routes in navigation apps",
+    "Tracking cycling workouts in fitness dashboards",
+    "Marking cycle lanes and trails on maps"
+  ],
+  "tags": [
+    "$group:person",
+    "bicycle",
+    "bike",
+    "cyclist",
+    "ride",
+    "pedal",
+    "race",
+    "road race",
+    "track",
+    "velodrome",
+    "bmx",
+    "mountain bike",
+    "time trial",
+    "triathlon",
+    "olympics",
+    "athlete",
+    "commute",
+    "transport",
+    "trip",
+    "exercise",
+    "fitness",
+    "bicycling",
+    "bicyclist",
+    "biking",
+    "rider"
+  ],
+  "categories": [
+    "transportation",
+    "people",
+    "sports"
+  ],
+  "aliases": [
+    {
+      "name": "bike",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

@@ -7,23 +7,13 @@
     "mittalyashu",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-key"
+  ],
   "tags": [
-    "passkey",
-    "password",
-    "login",
-    "authentication",
-    "authorization",
-    "roles",
-    "permissions",
-    "private",
-    "public",
-    "security",
-    "person",
-    "account",
-    "contact"
+    "$extends:user-key"
   ],
   "categories": [
-    "account"
+    "$extends:user-key"
   ]
 }

@@ -6,12 +6,13 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "tree",
     "browser"
   ],
   "categories": [
+    "$extends:list",
     "files",
-    "text",
     "layout"
   ]
 }
