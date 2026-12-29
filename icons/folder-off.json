@@ -15,7 +15,10 @@
     "$group:off",
     "exclude",
     "ignore",
-    "ungrouped"
+    "ungrouped",
+    "unassigned",
+    "unfiled",
+    "folderless"
   ],
   "categories": [
     "$extends:folder"
