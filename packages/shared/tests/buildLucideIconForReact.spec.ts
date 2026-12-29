@@ -56,6 +56,19 @@ describe('buildLucideIconForReact', () => {
     expect(childAttributes).not.toHaveProperty('vector-effect');
   });
 
+  it.each([undefined, null])(
+    'keeps the default fill and stroke when they are passed as %s',
+    (value) => {
+      const [, attributes] = buildLucideIconForReact(icon, {
+        color: 'red',
+        attributes: { fill: value, stroke: value },
+      });
+
+      expect(attributes.fill).toBe('none');
+      expect(attributes.stroke).toBe('red');
+    },
+  );
+
   it('merges caller attribute names but keeps its own React spellings', () => {
     const [, attributes] = buildLucideIconForReact(icon, {
       attributeNames: { fill: 'fillColor', class: 'cssClass' },

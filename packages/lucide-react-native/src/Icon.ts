@@ -110,7 +110,6 @@ const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
         ref,
         ...toNativeSvgAttributes(svgAttributes),
         testID,
-        ...rest,
       },
       [
         ...builtIconNode.map(([tag, attrs]) => {

@@ -30,6 +30,19 @@ describe('Using Icon Component', () => {
 
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it('should keep the default fill and stroke when they are passed as undefined', async () => {
+    const { container } = render(
+      <Icon
+        iconNode={airVent}
+        fill={undefined}
+        stroke={undefined}
+      />,
+    );
+
+    expect(container.firstChild).toHaveAttribute('fill', 'none');
+    expect(container.firstChild).toHaveAttribute('stroke', 'currentColor');
+  });
 });
 
 describe('Icon Component Accessibility', () => {
