@@ -116,7 +116,7 @@ catalog:
   filesystem-routing: 0.5.0
   fs-extra: ^11.4.0
   fuse.js: ^7.5.0
-  h3: ^2.1.2
+  h3: ^1.15.11
   hono: ^5.0.6
   husky: ^9.1.7
   isbot: 5.2.8
@@ -197,8 +197,8 @@ catalog:
 
 catalogs:
   solid1:
-    '@solidjs/meta': 2.0.0
-    '@solidjs/router': 2.0.1
+    '@solidjs/meta': 0.29.8
+    '@solidjs/router': 1.0.3
     '@solidjs/testing-library': 0.8.10
     babel-preset-solid: ^1.9.15
     solid-js: 1.9.18
