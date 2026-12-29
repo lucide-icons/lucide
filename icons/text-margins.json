@@ -1,11 +1,13 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
+    "$extends:square-text",
     "samuelalake"
   ],
   "use-cases": [
-    "showing text or content constrained within left and right margins",
-    "toggling measure or layout guides in an editor"
+    "Showing text or content constrained within left and right margins",
+    "Toggling measure or layout guides in an editor",
+    "Setting page margins in document and word-processing editors"
   ],
   "tags": [
     "text",
