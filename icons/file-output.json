@@ -9,7 +9,8 @@
   ],
   "use-cases": [],
   "tags": [
-    "$extends:file"
+    "$extends:file",
+    "$group:exit"
   ],
   "categories": [
     "$extends:file"

@@ -3,15 +3,14 @@
   "contributors": [
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-x"
+  ],
   "tags": [
-    "$extends:user-round",
-    "$group:x",
-    "unfollow",
-    "unsubscribe"
+    "$extends:user-x"
   ],
   "categories": [
-    "$extends:user-round"
+    "$extends:user-x"
   ],
   "aliases": [
     {
