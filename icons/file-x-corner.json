@@ -6,8 +6,7 @@
   ],
   "use-cases": [],
   "tags": [
-    "$extends:file-x",
-    "$group:x"
+    "$extends:file-x"
   ],
   "categories": [
     "$extends:file-x"

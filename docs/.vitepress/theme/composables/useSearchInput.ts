@@ -1,5 +1,6 @@
 import { useDebounce } from '@vueuse/core';
 import { onMounted, ref, watch } from 'vue';
+import { toHref } from '../utils/iconDrawerUrl';
 
 const useSearchInput = () => {
   const searchInput = ref();
@@ -16,7 +17,7 @@ const useSearchInput = () => {
       newUrl.hash = '';
     }
 
-    window.history.replaceState({}, '', newUrl);
+    window.history.replaceState({}, '', toHref(newUrl));
   });
 
   onMounted(() => {

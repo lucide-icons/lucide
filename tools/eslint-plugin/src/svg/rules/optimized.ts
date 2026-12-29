@@ -1,6 +1,7 @@
 import { optimize, type Config } from 'svgo';
 import { parseForESLint, type ChildNode, type Element } from '../parser.ts';
 import type { SvgRule } from '../types.ts';
+import { removalRange } from '../utils.ts';
 
 /** The SVGO config to optimize with. Without one, SVGO uses its default preset. */
 type Options = [Config?];
@@ -29,7 +30,7 @@ const rule: SvgRule<Options> = {
     messages: {
       value: '"{{name}}" is not optimized. Expected {{name}}="{{expected}}".',
       redundant: '"{{name}}" is redundant, SVGO removes it.',
-      element: 'SVGO turns this <{{name}}> into <{{expected}}>. Optimize the file with SVGO.',
+      element: 'SVGO turns this <{{name}}> into <{{expected}}>.',
       count:
         'SVGO leaves {{expected}} element(s) of the {{found}} in here. Optimize the file with SVGO.',
     },
@@ -70,10 +71,21 @@ const rule: SvgRule<Options> = {
           const target = expected[index];
 
           if (child.name !== target.name) {
+            // Replaced as a whole, as `<circle cx="12" ... />`. Where it goes and the order of its
+            // attributes are up to the formatter.
+            const replacement = `<${[
+              target.name,
+              ...target.attributes.map(({ name, value }) => `${name}="${value}"`),
+            ].join(' ')} />`;
             context.report({
               loc: child.openStart.loc,
               messageId: 'element',
               data: { name: child.name, expected: target.name },
+              // An element with content can't be written as one tag.
+              fix:
+                target.children.length > 0
+                  ? undefined
+                  : (fixer) => fixer.replaceTextRange(child.range, replacement),
             });
             return;
           }
@@ -84,15 +96,11 @@ const rule: SvgRule<Options> = {
             const optimizedValue = target.attributes.find((attr) => attr.name === name)?.value;
 
             if (optimizedValue === undefined) {
-              // Take the whitespace in front along, so no gap is left behind.
-              let start = attribute.range[0];
-              while (/\s/.test(text[start - 1])) start--;
-
               context.report({
                 loc: attribute.loc,
                 messageId: 'redundant',
                 data: { name },
-                fix: (fixer) => fixer.removeRange([start, attribute.range[1]]),
+                fix: (fixer) => fixer.removeRange(removalRange(text, attribute)),
               });
             } else if (optimizedValue !== attribute.value) {
               context.report({
