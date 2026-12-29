@@ -42,9 +42,6 @@
     "eliminated"
   ],
   "categories": [
-    "account",
-    "security",
-    "development",
-    "gaming"
+    "$extends:shield"
   ]
 }
