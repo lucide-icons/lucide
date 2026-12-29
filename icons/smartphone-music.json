@@ -29,6 +29,7 @@
   ],
   "categories": [
     "$extends:smartphone",
-    "multimedia"
+    "multimedia",
+    "communication"
   ]
 }
