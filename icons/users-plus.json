@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:users"
+  ],
+  "use-cases": [
+    "Adding members to a team or user group",
+    "Inviting participants to a shared workspace",
+    "Creating a new group or community",
+    "Adding contacts to a mailing list"
+  ],
+  "tags": [
+    "$extends:users",
+    "$group:plus",
+    "follow",
+    "subscribe",
+    "invite",
+    "invitation",
+    "team"
+  ],
+  "categories": [
+    "$extends:users"
+  ]
+}

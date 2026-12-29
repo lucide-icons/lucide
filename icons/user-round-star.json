@@ -7,21 +7,12 @@
     "karsa-mistmere"
   ],
   "use-cases": [
-    "Indicating an admin or super user",
-    "Marking a favorite contact or person",
-    "Highlighting the best user in a category"
+    "$extends:user-star"
   ],
   "tags": [
-    "$extends:user-round",
-    "$group:star",
-    "admin",
-    "avatar",
-    "moderator",
-    "verified",
-    "badge",
-    "champion"
+    "$extends:user-star"
   ],
   "categories": [
-    "$extends:user-round"
+    "$extends:user-star"
   ]
 }
