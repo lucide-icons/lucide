@@ -1,0 +1,67 @@
+diff --git a/index.js b/index.js
+index 0d17c37d698889c6f0ac32673262c61a1142606b..01f6a55b29378f5a95743fa7e16713223fa7b1b4 100644
+--- a/index.js
++++ b/index.js
+@@ -50,6 +50,7 @@ function svg2ttf (svgString, options) {
+ 
+   // Try to fill font metrics or guess defaults
+   //
++  if (options.lineGap !== undefined) font.lineGap = options.lineGap
+   font.unitsPerEm = svgFont.unitsPerEm || 1000
+   font.horizOriginX = svgFont.horizOriginX || 0
+   font.horizOriginY = svgFont.horizOriginY || 0
+diff --git a/lib/sfnt.js b/lib/sfnt.js
+index 2f7bff10d4b0f53ef9ede7502355fa6355bb9e83..9830b66ad81f236337a0a932ed782dc2440e631b 100644
+--- a/lib/sfnt.js
++++ b/lib/sfnt.js
+@@ -272,7 +272,7 @@ function Glyph () {
+ 
+ Object.defineProperty(Glyph.prototype, 'xMin', {
+   get: function () {
+-    var xMin = 0
++    var xMin = Infinity
+     var hasPoints = false
+ 
+     _.forEach(this.contours, function (contour) {
+@@ -292,7 +292,7 @@ Object.defineProperty(Glyph.prototype, 'xMin', {
+ 
+ Object.defineProperty(Glyph.prototype, 'xMax', {
+   get: function () {
+-    var xMax = 0
++    var xMax = -Infinity
+     var hasPoints = false
+ 
+     _.forEach(this.contours, function (contour) {
+@@ -312,7 +312,7 @@ Object.defineProperty(Glyph.prototype, 'xMax', {
+ 
+ Object.defineProperty(Glyph.prototype, 'yMin', {
+   get: function () {
+-    var yMin = 0
++    var yMin = Infinity
+     var hasPoints = false
+ 
+     _.forEach(this.contours, function (contour) {
+@@ -332,7 +332,7 @@ Object.defineProperty(Glyph.prototype, 'yMin', {
+ 
+ Object.defineProperty(Glyph.prototype, 'yMax', {
+   get: function () {
+-    var yMax = 0
++    var yMax = -Infinity
+     var hasPoints = false
+ 
+     _.forEach(this.contours, function (contour) {
+diff --git a/lib/ttf.js b/lib/ttf.js
+index e4f8c7429ecd0242d31947e21a511b23ff867bdd..7f5e8735e628b6330cbb30d25497cdec567a0bbe 100644
+--- a/lib/ttf.js
++++ b/lib/ttf.js
+@@ -91,6 +91,10 @@ function generateTTF (font) {
+ 
+     glyph.ttfContours = utils.roundPoints(glyph.ttfContours)
+     glyph.ttfContours = utils.removeClosingReturnPoints(glyph.ttfContours)
++    // Use the points that will be encoded when computing glyph and font metrics.
++    _.forEach(glyph.contours, function (contour, index) {
++      contour.points = glyph.ttfContours[index]
++    })
+     glyph.ttfContours = utils.toRelative(glyph.ttfContours)
+   })
+ 
