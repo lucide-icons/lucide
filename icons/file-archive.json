@@ -5,12 +5,13 @@
     "danielbayley",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Marking compressed files in a file manager",
+    "Identifying ZIP files available for extraction"
+  ],
   "tags": [
     "$extends:file",
-    "zip",
-    "package",
-    "archive"
+    "$group:archive"
   ],
   "categories": [
     "$extends:file"
