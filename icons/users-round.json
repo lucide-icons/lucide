@@ -4,10 +4,7 @@
     "karsa-mistmere"
   ],
   "use-cases": [
-    "Displaying a list of users or contacts",
-    "Representing teams and user groups",
-    "Managing community members and group permissions",
-    "Showing participants in a shared workspace"
+    "$extends:users"
   ],
   "tags": [
     "$extends:users"

@@ -7,10 +7,9 @@
     "$extends:user-exclamation-point"
   ],
   "tags": [
-    "$extends:user-round",
     "$extends:user-exclamation-point"
   ],
   "categories": [
-    "$extends:user-round"
+    "$extends:user-exclamation-point"
   ]
 }
