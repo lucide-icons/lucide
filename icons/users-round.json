@@ -3,7 +3,12 @@
   "contributors": [
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Displaying a list of users or contacts",
+    "Representing teams and user groups",
+    "Managing community members and group permissions",
+    "Showing participants in a shared workspace"
+  ],
   "tags": [
     "$extends:users"
   ],
