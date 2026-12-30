@@ -5,6 +5,7 @@ import ButtonMenu from '../base/ButtonMenu.vue';
 import { useIconStyleContext } from '../../composables/useIconStyle';
 import useConfetti from '../../composables/useConfetti';
 import { track } from '../../utils/openpanel';
+import writeToClipboard from '../../utils/writeToClipboard';
 
 const props = defineProps<{
   name: string;
@@ -21,6 +22,10 @@ const { animate, confetti } = useConfetti();
 const componentName = computed(() => {
   return (toPascalCase(props.name) as string).replace(/\s/g, '');
 });
+
+async function copyCode(code: string) {
+  if (await writeToClipboard(code)) confetti();
+}
 
 function copyJSX() {
   let attrs = [''];
@@ -43,14 +48,14 @@ function copyJSX() {
 
   const code = `<${componentName.value}${attrs.join(' ')} />`;
 
-  navigator.clipboard.writeText(code);
+  copyCode(code);
 }
 
 function copyComponentName() {
   trackCopy('copy_component_name');
   const code = componentName.value;
 
-  navigator.clipboard.writeText(code);
+  copyCode(code);
 }
 
 function copyVue() {
@@ -75,7 +80,7 @@ function copyVue() {
 
   const code = `<${componentName.value}${attrs.join(' ')} />`;
 
-  navigator.clipboard.writeText(code);
+  copyCode(code);
 }
 
 function copyAngular() {
@@ -102,7 +107,7 @@ function copyAngular() {
 
   const code = `<lucide-icon${attrs.join(' ')}></lucide-icon>`;
 
-  navigator.clipboard.writeText(code);
+  copyCode(code);
 }
 </script>
 
@@ -111,8 +116,6 @@ function copyAngular() {
     :buttonClass="`confetti-button ${animate ? 'animate' : ''}`"
     id="copy-code-button"
     callOptionOnClick
-    @click="confetti"
-    @optionClick="confetti"
     data-confetti-text="Copied!"
     :popoverPosition="popoverPosition"
     :options="[

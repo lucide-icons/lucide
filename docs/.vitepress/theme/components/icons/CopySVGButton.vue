@@ -6,6 +6,7 @@ import useConfetti from '../../composables/useConfetti';
 import { track } from '../../utils/openpanel';
 import getSVGIcon from '../../utils/getSVGIcon';
 import downloadData from '../../utils/downloadData';
+import writeToClipboard from '../../utils/writeToClipboard';
 
 const downloadText = 'Download!';
 const copiedText = 'Copied!';
@@ -24,26 +25,23 @@ const { size } = useIconStyleContext();
 
 const { animate, confetti } = useConfetti();
 
-function copySVG() {
+async function copySVG() {
   trackCopy('copy_svg');
   confettiText.value = copiedText;
   const svgString = getSVGIcon();
 
-  navigator.clipboard.writeText(svgString);
-
-  confetti();
+  if (await writeToClipboard(svgString)) confetti();
 }
 
-function copyDataUrl() {
+async function copyDataUrl() {
   trackCopy('copy_data_url');
   confettiText.value = copiedText;
   const svgString = getSVGIcon();
 
   // Create SVG data url
   const dataUrl = `data:image/svg+xml;base64,${btoa(svgString)}`;
-  navigator.clipboard.writeText(dataUrl);
 
-  confetti();
+  if (await writeToClipboard(dataUrl)) confetti();
 }
 
 function downloadSVG() {
