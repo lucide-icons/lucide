@@ -14,8 +14,10 @@ import SideBarNavBefore from './layouts/SideBarNavBefore.vue';
 import NavBarSponsorButton from './layouts/NavBarSponsorButton.vue';
 import SnackPlayer from './components/editors/SnackPlayer.vue';
 import Toaster from './components/base/Toaster.vue';
+import { setupIconDrawer } from './composables/useIconDrawer';
 import { setupTracking } from './utils/openpanel';
 import { setupSentry } from './utils/sentry';
+import { setupDeployRecovery } from './utils/deployRecovery';
 import trackUnderlineDirection from './utils/underlineDirection';
 
 const theme: Partial<Theme> = {
@@ -40,9 +42,11 @@ const theme: Partial<Theme> = {
     app.component('SnackPlayer', SnackPlayer);
 
     setupTracking(router);
+    setupIconDrawer(router);
     setupSentry(app);
 
     if (!import.meta.env.SSR) {
+      setupDeployRecovery(router);
       trackUnderlineDirection();
 
       // Attaches the invisible BotID challenge to waitlist submissions, checked by `checkBotId()`

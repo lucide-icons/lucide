@@ -14,7 +14,6 @@
     "drop"
   ],
   "categories": [
-    "navigation",
-    "travel"
+    "$extends:map"
   ]
 }

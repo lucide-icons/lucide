@@ -4,13 +4,13 @@
     "jmsv",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-search"
+  ],
   "tags": [
-    "$extends:user-round",
-    "$group:search"
+    "$extends:user-search"
   ],
   "categories": [
-    "$extends:user-round",
-    "social"
+    "$extends:user-search"
   ]
 }

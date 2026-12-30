@@ -5,7 +5,7 @@ import Badge from '../base/Badge.vue';
 import CopySVGButton from './CopySVGButton.vue';
 import CopyCodeButton from './CopyCodeButton.vue';
 import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
-import { useData, useRouter } from 'vitepress';
+import { useData } from 'vitepress';
 import { computed } from 'vue';
 import createLucideIcon from '@lucide/vue/src/createLucideIcon';
 import { diamond } from '../../../data/iconNodes';
@@ -14,6 +14,7 @@ import type { IconDeprecationReason } from '../../../../../tools/build-icons/typ
 import IconTags from './IconTags.vue';
 import getStudioLink from '../../utils/getStudioLink';
 import { track } from '../../utils/openpanel';
+import useIconPageNavigation from '../../composables/useIconPageNavigation';
 
 const props = defineProps<{
   icon: IconEntity;
@@ -21,7 +22,7 @@ const props = defineProps<{
   showEditButton?: boolean;
 }>();
 
-const { go } = useRouter();
+const goToIconPage = useIconPageNavigation();
 const { page } = useData();
 
 const DiamondIcon = createLucideIcon('Diamond', diamond);
@@ -45,9 +46,14 @@ const iconPath = computed(() => {
 const isDetailPage = computed(() => !!page.value?.relativePath?.startsWith?.(iconPath.value));
 const trackingSource = computed(() => (isDetailPage.value ? 'page' : 'drawer'));
 
-function onSeeInAction() {
+function onSeeInAction(event: MouseEvent) {
   track('icon_see_in_action_click', { icon: props.icon.name });
-  go(iconPath.value);
+
+  // Let the browser open the link in a new tab or window
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  goToIconPage(`/${iconPath.value}`);
 }
 </script>
 
@@ -89,7 +95,8 @@ function onSeeInAction() {
     <div class="group buttons">
       <VPButton
         v-if="!isDetailPage"
-        :href="iconPath"
+        class="vp-raw"
+        :href="`/${iconPath}`"
         text="See in action"
         @click="onSeeInAction"
       />

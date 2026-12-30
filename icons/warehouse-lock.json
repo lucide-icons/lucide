@@ -1,0 +1,25 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "guibi-dev"
+  ],
+  "use-cases": [
+    "Indicating a garage door is locked in smart home apps",
+    "Restricting staff access to a storage facility",
+    "Freezing stock movements during an inventory count"
+  ],
+  "tags": [
+    "$extends:warehouse",
+    "$group:lock",
+    "garage door",
+    "access control",
+    "inventory",
+    "secure storage"
+  ],
+  "categories": [
+    "$extends:warehouse",
+    "home",
+    "security"
+  ]
+}

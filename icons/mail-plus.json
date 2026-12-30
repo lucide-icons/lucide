@@ -13,6 +13,6 @@
     "invitation"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ]
 }
