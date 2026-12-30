@@ -1,0 +1,102 @@
+/* The plugin's own dark UI, shared by every preview of it on the page. It looks the same in the
+   light and dark theme, like the real plugin next to a dark Figma editor. */
+.figma-ui {
+  --figma-ui-bg: #2c2c2c;
+  --figma-ui-field: #383838;
+  --figma-ui-border: #444;
+  --figma-ui-text: #fff;
+  --figma-ui-text-2: rgb(255 255 255 / 0.7);
+  --figma-ui-hover: rgb(255 255 255 / 0.1);
+  --figma-ui-selection: #0d99ff;
+
+  overflow: hidden;
+  border: 1px solid var(--figma-ui-border);
+  background-color: var(--figma-ui-bg);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--figma-ui-text);
+  color-scheme: dark;
+}
+
+.figma-ui-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--figma-ui-border);
+}
+
+.figma-ui-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background-color: var(--figma-ui-field);
+}
+
+.figma-ui-field:focus-within {
+  box-shadow: 0 0 0 1.5px var(--figma-ui-selection);
+}
+
+.figma-ui-field svg {
+  flex: none;
+  color: var(--figma-ui-text-2);
+}
+
+.figma-ui-field input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  outline: none;
+  color: inherit;
+}
+
+.figma-ui-field input::placeholder {
+  color: var(--figma-ui-text-2);
+}
+
+.figma-ui-sort {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--figma-ui-border);
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.figma-ui-heading {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-end;
+  height: 40px;
+  padding-bottom: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.figma-ui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 40px);
+  gap: 8px;
+}
+
+.figma-ui-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+}
+
+.figma-ui-icon.active,
+button.figma-ui-icon:hover {
+  background-color: var(--figma-ui-hover);
+}

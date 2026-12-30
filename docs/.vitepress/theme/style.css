@@ -294,6 +294,11 @@ html::-webkit-scrollbar-thumb:active {
   vertical-align: 1px;
 }
 
+.nav-badge.new {
+  background-color: color-mix(in srgb, var(--vp-c-brand) 14%, transparent);
+  color: var(--vp-c-brand-1);
+}
+
 /* No room for the label next to the logo at these widths. */
 @media (min-width: 48rem) and (max-width: 54.9988rem) {
   .VPNavBarMenu .nav-badge {
