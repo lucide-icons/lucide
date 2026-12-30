@@ -1,8 +1,7 @@
 {
   "$schema": "../icon.schema.json",
   "contributors": [
-    "$extends:square-text",
-    "samuelalake"
+    "$extends:square-text"
   ],
   "use-cases": [
     "Showing text or content constrained within left and right margins",
