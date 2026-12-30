@@ -18,7 +18,12 @@
     "charger",
     "garage",
     "integration",
-    "data warehouse"
+    "data warehouse",
+    "socket",
+    "outlet",
+    "electrical",
+    "charging",
+    "electric vehicle"
   ],
   "categories": [
     "$extends:warehouse",

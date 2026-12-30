@@ -7,7 +7,8 @@
   "use-cases": [
     "Closing a garage door from smart home controls",
     "Indicating a loading dock door is closing",
-    "Downloading records from a data warehouse"
+    "Downloading records from a data warehouse",
+    "Representing inbound goods arriving at a warehouse"
   ],
   "tags": [
     "$extends:warehouse",
@@ -16,7 +17,10 @@
     "lower",
     "download",
     "garage door",
-    "loading dock"
+    "loading dock",
+    "inbound",
+    "receiving",
+    "inventory"
   ],
   "categories": [
     "$extends:warehouse",

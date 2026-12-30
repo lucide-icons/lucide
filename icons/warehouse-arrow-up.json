@@ -16,7 +16,11 @@
     "raise",
     "upload",
     "garage door",
-    "loading dock"
+    "loading dock",
+    "data ingestion",
+    "ingest",
+    "shutter door",
+    "roll-up door"
   ],
   "categories": [
     "$extends:warehouse",

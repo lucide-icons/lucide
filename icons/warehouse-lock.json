@@ -14,7 +14,8 @@
     "$group:lock",
     "garage door",
     "access control",
-    "inventory"
+    "inventory",
+    "secure storage"
   ],
   "categories": [
     "$extends:warehouse",
