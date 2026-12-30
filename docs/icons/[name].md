@@ -25,8 +25,11 @@ import { data } from './codeExamples.data'
 import { toCamelCase, toPascalCase } from '@lucide/shared'
 import { satisfies } from 'semver'
 import CarbonAdOverlay from '~/.vitepress/theme/components/icons/CarbonAdOverlay.vue';
+import { useIconDrawerRedirect } from '~/.vitepress/theme/composables/useIconDrawer';
 
 const { params } = useData()
+
+useIconDrawerRedirect()
 
 const tabs = computed(() => data.codeExamples?.map(
   (codeExample) => codeExample.title) ?? []

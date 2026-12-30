@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:user"
+  ],
+  "use-cases": [
+    "Representing an unknown or unidentified user",
+    "Indicating that a user's identity needs verification",
+    "Showing a guest or anonymous account",
+    "Offering help with a user's account or profile"
+  ],
+  "tags": [
+    "$extends:user",
+    "$group:question-mark",
+    "anonymous",
+    "unverified",
+    "verification"
+  ],
+  "categories": [
+    "$extends:user"
+  ]
+}

@@ -22,6 +22,16 @@ type IconProps =
       name: string;
     };
 
+/**
+ * Uses the first value that is set, so an explicit `false` overrides the provider.
+ * An empty string (a valueless attribute) counts as `true`.
+ */
+const resolveBooleanProp = (...values: unknown[]) => {
+  const value = values.find((candidate) => candidate != null);
+
+  return isEmptyString(value) || value === true;
+};
+
 const Icon: FunctionalComponent<LucideProps & IconProps> = (
   {
     name,
@@ -56,19 +66,17 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     class: contextClass = '',
   } = useLucideProps();
 
-  const isAbsoluteStrokeWidth =
-    isEmptyString(absoluteStrokeWidth) ||
-    isEmptyString(absoluteStrokeWidthKebabCase) ||
-    absoluteStrokeWidth === true ||
-    absoluteStrokeWidthKebabCase === true ||
-    contextAbsoluteStrokeWidth === true;
+  const isAbsoluteStrokeWidth = resolveBooleanProp(
+    absoluteStrokeWidth,
+    absoluteStrokeWidthKebabCase,
+    contextAbsoluteStrokeWidth,
+  );
 
-  const isNonScalingStroke =
-    isEmptyString(nonScalingStroke) ||
-    isEmptyString(nonScalingStrokeKebabCase) ||
-    nonScalingStroke === true ||
-    nonScalingStrokeKebabCase === true ||
-    contextNonScalingStroke === true;
+  const isNonScalingStroke = resolveBooleanProp(
+    nonScalingStroke,
+    nonScalingStrokeKebabCase,
+    contextNonScalingStroke,
+  );
 
   delete props.class;
 

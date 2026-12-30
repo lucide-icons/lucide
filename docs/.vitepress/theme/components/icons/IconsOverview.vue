@@ -23,6 +23,8 @@ import useFetchTags from '../../composables/useFetchTags';
 import useFetchCategories from '../../composables/useFetchCategories';
 import chunkArray from '../../utils/chunkArray';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
+import useIconDrawer from '../../composables/useIconDrawer';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 import Icon from '@lucide/vue/src/Icon';
 import { listSortDescending, pencilLine, x } from '~/.vitepress/data/iconNodes';
@@ -59,7 +61,7 @@ const props = defineProps<{
   icons: IconEntity[];
 }>();
 
-const activeIconName = ref(null);
+const { activeIconName } = useIconDrawer();
 const selectedSort = ref(SORTING[0]);
 const isNarrowScreen = useMediaQuery('(max-width: 26rem)');
 const sketchButton = ref<HTMLButtonElement>();
@@ -273,6 +275,7 @@ function handleCloseDrawer() {
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/';
+  url.searchParams.delete(SELECTED_PARAM);
 
   if (searchQueryDebounced.value) {
     url.searchParams.set('search', searchQueryDebounced.value);
@@ -280,7 +283,7 @@ function handleCloseDrawer() {
 
   setLibraryParams(url);
 
-  window.history.pushState({}, '', url);
+  window.history.pushState({}, '', toHref(url));
 }
 
 const navigationColumns = computed(() =>

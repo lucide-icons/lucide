@@ -64,7 +64,8 @@ const replaceElement = (element: Element, { nameAttr, icons, attrs }: ReplaceEle
 
   const elementAttrs = getAttrs(element);
 
-  const ariaProps = hasA11yProp(elementAttrs) ? {} : { 'aria-hidden': 'true' };
+  const ariaProps =
+    hasA11yProp(elementAttrs) || hasA11yProp(attrs) ? {} : { 'aria-hidden': 'true' };
 
   const iconAttrs = {
     ...defaultAttributes,

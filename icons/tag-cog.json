@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Configuring and editing tags on items or content",
+    "Opening tag or label settings in content management systems",
+    "Managing the list of available tags in an admin panel",
+    "Setting up automatic labeling rules for tickets or emails",
+    "Configuring pricing or promotion rules in e-commerce dashboards"
+  ],
+  "tags": [
+    "$extends:tag",
+    "$group:cog",
+    "pricing",
+    "taxonomy",
+    "automation"
+  ],
+  "categories": [
+    "$extends:tag"
+  ]
+}

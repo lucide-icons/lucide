@@ -131,6 +131,9 @@ ruleTester.run('no-text', svg.rules['no-text'], {
     invalid: [
       {
         code: icon('<path d="M12 8v8" style="color: red" transform="rotate(45)" />'),
+        // The whitespace in front goes along, so no gap is left behind. Removing the second
+        // attribute touches the first removal, so ESLint applies it in its next pass.
+        output: icon('<path d="M12 8v8" transform="rotate(45)" />'),
         options,
         errors: [
           {
@@ -139,11 +142,15 @@ ruleTester.run('no-text', svg.rules['no-text'], {
             column: 21,
             endColumn: 39,
           },
-          { messageId: 'notAllowed', data: { name: 'transform', element: 'path', allowed: '"d"' } },
+          {
+            messageId: 'notAllowed',
+            data: { name: 'transform', element: 'path', allowed: '"d"' },
+          },
         ],
       },
       {
         code: '<svg class="lucide" />',
+        output: '<svg />',
         options,
         errors: [
           {
@@ -157,7 +164,15 @@ ruleTester.run('no-text', svg.rules['no-text'], {
         ],
       },
       {
+        // An attribute on a line of its own takes its line break along.
+        code: '<svg\n  width="24"\n  class="lucide"\n/>',
+        output: '<svg\n  width="24"\n/>',
+        options,
+        errors: [{ messageId: 'notAllowed' }],
+      },
+      {
         code: icon('<circle r="1" />'),
+        output: icon('<circle />'),
         options,
         errors: [
           { message: 'Attribute "r" is not allowed on <circle>, which takes no attributes.' },
@@ -218,6 +233,9 @@ ruleTester.run('no-text', svg.rules['no-text'], {
     invalid: [
       {
         code: '<svg\n  width="24"\n/>',
+        // After the last attribute, the formatter puts it in its place. Any value will do for
+        // "viewBox", so there is none to add.
+        output: '<svg\n  width="24" xmlns="http://www.w3.org/2000/svg"\n/>',
         options,
         errors: [
           {
@@ -228,6 +246,13 @@ ruleTester.run('no-text', svg.rules['no-text'], {
           },
           { message: '<svg> is missing the attribute "viewBox".' },
         ],
+      },
+      {
+        // Without attributes, it goes after the element name.
+        code: '<svg />',
+        output: '<svg width="24" />',
+        options: [{ svg: { width: 24 } }],
+        errors: [{ messageId: 'missing' }],
       },
       {
         code: `<svg xmlns="http://www.w3.org/2000/svg" width='16' viewBox="" />`,
@@ -319,12 +344,13 @@ ruleTester.run('no-text', svg.rules['no-text'], {
         errors: [{ message: '"id" is redundant, SVGO removes it.', column: 21, endColumn: 30 }],
       },
       {
+        // Replaced as a whole.
         code: icon('<ellipse cx="12" cy="12" rx="10" ry="10" />'),
-        output: null,
+        output: icon('<circle cx="12" cy="12" r="10" />'),
         options,
         errors: [
           {
-            message: 'SVGO turns this <ellipse> into <circle>. Optimize the file with SVGO.',
+            message: 'SVGO turns this <ellipse> into <circle>.',
             line: 7,
             column: 3,
             endColumn: 11,
@@ -343,6 +369,69 @@ ruleTester.run('no-text', svg.rules['no-text'], {
           },
         ],
       },
+    ],
+  });
+}
+
+{
+  /** A path that draws a circle or rect, with the element the fix puts in its place. */
+  const shape = (d: string, element: string, attrs = '') => ({
+    code: icon(`<path d="${d}"${attrs} />`),
+    output: icon(element),
+    errors: [
+      {
+        messageId: 'shape',
+        data: { shape: element.startsWith('<circle') ? 'circle' : 'rectangle', element },
+        line: 7,
+        column: 3,
+        endColumn: 8,
+      },
+    ],
+  });
+
+  ruleTester.run('prefer-shapes', svg.rules['prefer-shapes'], {
+    valid: [
+      heart,
+      icon('<path d="M8 2v3" />'),
+      // Only part of a circle or rect, or more than one.
+      icon('<path d="M12 2a10 10 0 0 1 0 20" />'),
+      icon('<path d="M3 3h18v18H3zh18" />'),
+      icon(
+        '<path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20 10 10 0 0 1 0 20 10 10 0 0 1 0-20" />',
+      ),
+      // Shapes that only look like one.
+      icon('<path d="M3 3h18v9h-9v9H3z" />'),
+      icon('<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 0-2-2V5a2 2 0 0 1 2-2" />'),
+      icon('<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2" />'),
+      // Curves, even when they come close.
+      icon('<path d="M2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10S2 17.5 2 12" />'),
+    ],
+    invalid: [
+      // A dot gets filled, like the other dots.
+      shape(
+        'M16.5 17a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1',
+        '<circle cx="16.5" cy="16.5" r=".5" fill="currentColor" />',
+      ),
+      shape('M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0', '<circle cx="12" cy="12" r="10" />'),
+      shape(
+        'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2',
+        '<rect width="18" height="18" x="3" y="3" rx="2" />',
+      ),
+      // Counterclockwise, and without rounded corners.
+      shape('M3 3v18h18V3z', '<rect width="18" height="18" x="3" y="3" />'),
+      // Half circles at the ends of a pill shape.
+      shape(
+        'M8 2h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8',
+        '<rect width="16" height="8" x="4" y="2" rx="4" />',
+      ),
+      // Lines between all four corners, as `M x y` with more pairs after it.
+      shape('M3 3 21 3 21 21 3 21z', '<rect width="18" height="18" x="3" y="3" />'),
+      // Other attributes go along, but the dot's own fill wins.
+      shape(
+        'M12 12.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1',
+        '<circle cx="12" cy="12" r=".5" fill="currentColor" stroke="red" />',
+        ' fill="none" stroke="red"',
+      ),
     ],
   });
 }

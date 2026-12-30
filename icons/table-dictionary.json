@@ -1,0 +1,29 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "colebemis",
+    "zenoamaro",
+    "ericfennis",
+    "csandman",
+    "mittalyashu",
+    "michaelsogos"
+  ],
+  "use-cases": [
+    "Managing lookup tables in reference-data settings",
+    "Editing dictionary entries in localization tools"
+  ],
+  "tags": [
+    "$extends:table",
+    "lookup",
+    "key-value",
+    "vocabulary",
+    "taxonomy",
+    "glossary",
+    "lexicon",
+    "mapping"
+  ],
+  "categories": [
+    "$extends:table",
+    "development"
+  ]
+}
