@@ -3,7 +3,7 @@ import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vu
 import FigmaAppIcon from './FigmaAppIcon.vue';
 import FigmaPill from './FigmaPill.vue';
 import FigmaPluginPreview from './FigmaPluginPreview.vue';
-import { FIGMA_PLUGIN_URL } from './links';
+import { FIGMA_FILE_URL, FIGMA_PLUGIN_URL } from './links';
 
 const apps = [
   { id: 'figma', name: 'Figma' },
@@ -30,7 +30,7 @@ const apps = [
             text="Install Plugin"
           />
           <VPButton
-            href="#file"
+            :href="FIGMA_FILE_URL"
             text="Get the Figma file"
             theme="alt"
           />

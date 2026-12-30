@@ -72,7 +72,6 @@ const assets = [
         <template #before><FigmaPill class="pill">Figma file</FigmaPill></template>
 
         <VPButton
-          v-if="FIGMA_FILE_URL"
           class="get-file"
           :href="FIGMA_FILE_URL"
           text="Get the Figma file"
