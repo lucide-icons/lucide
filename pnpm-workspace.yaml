@@ -103,7 +103,7 @@ catalog:
   '@vueuse/integrations': ^15.1.0
   ajv: ^8.20.0
   angular-eslint: 22.9.0
-  astro: ^7.5.2
+  astro: ^7.5.3
   botid: ^1.5.17
   cpy-cli: ^7.0.0
   cspell: ^10.7.0
