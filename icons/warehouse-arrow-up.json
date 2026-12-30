@@ -1,0 +1,25 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "guibi-dev"
+  ],
+  "use-cases": [
+    "Opening a garage door from smart home controls",
+    "Indicating a loading dock door is opening",
+    "Uploading records to a data warehouse"
+  ],
+  "tags": [
+    "$extends:warehouse",
+    "$group:direction-up",
+    "open",
+    "raise",
+    "upload",
+    "garage door",
+    "loading dock"
+  ],
+  "categories": [
+    "$extends:warehouse",
+    "home"
+  ]
+}
