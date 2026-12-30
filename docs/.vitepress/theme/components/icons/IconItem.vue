@@ -5,6 +5,7 @@ import { useMediaQuery } from '@vueuse/core';
 import { useRouter } from 'vitepress';
 import { toast } from 'vue-sonner';
 import getSVGIcon from '../../utils/getSVGIcon';
+import writeToClipboard from '../../utils/writeToClipboard';
 import useConfetti from '../../composables/useConfetti';
 import Tooltip from '../base/Tooltip.vue';
 import { diamond } from '../../../data/iconNodes';
@@ -44,7 +45,7 @@ const href = computed(() =>
 
 // The toast says what was copied, since the name and the SVG are copied the same way
 async function copyToClipboard(text: string, confettiMessage: string, toastMessage: string) {
-  await navigator.clipboard.writeText(text);
+  if (!(await writeToClipboard(text))) return;
 
   confettiText.value = confettiMessage;
   confetti();
