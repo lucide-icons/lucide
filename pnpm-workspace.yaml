@@ -88,8 +88,8 @@ catalog:
   '@types/react-dom': 19.3.0
   '@types/semver': ^7.8.0
   '@types/yargs': ^17.0.35
-  '@typescript-eslint/eslint-plugin': ^8.74.0
-  '@typescript-eslint/parser': ^8.74.0
+  '@typescript-eslint/eslint-plugin': ^8.77.0
+  '@typescript-eslint/parser': ^8.77.0
   '@vercel/blob': ^3.0.1
   '@vitejs/plugin-react': ^6.4.0
   '@vitejs/plugin-vue': ^6.1.2
@@ -110,9 +110,9 @@ catalog:
   dotenv: ^18.0.10
   element-to-path: ^1.2.1
   esbuild: ^0.28.2
-  eslint: ^10.16.0
-  eslint-config-prettier: ^10.1.9
-  eslint-plugin-import-x: ^4.19.0
+  eslint: ^10.17.0
+  eslint-config-prettier: ^10.2.0
+  eslint-plugin-import-x: ^4.20.4
   filesystem-routing: 0.5.0
   fs-extra: ^11.4.0
   fuse.js: ^7.5.0
@@ -125,7 +125,7 @@ catalog:
   jsonc-eslint-parser: ^3.3.2
   jszip: ^3.10.1
   linkedom: ^0.18.14
-  lint-staged: ^17.6.3
+  lint-staged: ^17.7.1
   lodash-es: ^4.18.1
   markdown-it: ^15.2.1
   markdown-it-container: ^4.0.0
@@ -141,7 +141,7 @@ catalog:
   p-memoize: ^9.0.0
   playwright: 1.66.1
   preact: ^11.3.0
-  prettier: 3.10.2
+  prettier: 3.10.3
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
   react-dom: 19.3.1
