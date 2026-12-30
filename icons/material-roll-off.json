@@ -10,12 +10,12 @@
     "Indicating textile material is unavailable as an upholstery option in design tools"
   ],
   "tags": [
-    "$extends:fabric-roll",
+    "$extends:material-roll",
     "$group:off",
     "non-textile",
     "fiber-free"
   ],
   "categories": [
-    "$extends:fabric-roll"
+    "$extends:material-roll"
   ]
 }
