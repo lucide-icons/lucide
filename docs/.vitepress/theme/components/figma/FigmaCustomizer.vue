@@ -176,7 +176,7 @@ function getNumber(event: Event, current: number, { min, max }: { min: number; m
 .tab {
   padding: 4px 8px;
   border-radius: 5px;
-  color: #ccc;
+  color: var(--figma-ui-text-2);
 }
 
 .tab.active {
@@ -241,7 +241,9 @@ function getNumber(event: Event, current: number, { min, max }: { min: number; m
 }
 
 .slider {
-  --thumb-shadow: inset 0 0 0 4.5px #fff, inset 0 0 0 8px var(--vp-c-brand-3);
+  --thumb-shadow:
+    inset 0 0 0 4.5px #fff, inset 0 0 0 8px var(--vp-c-brand-3), 0 0 0 0.5px rgb(0 0 0 / 0.2),
+    0 1px 3px rgb(0 0 0 / 0.2);
 
   appearance: none;
   width: 100%;
@@ -309,7 +311,7 @@ function getNumber(event: Event, current: number, { min, max }: { min: number; m
   width: 32px;
   height: 16px;
   border-radius: 8px;
-  background-color: var(--figma-ui-border);
+  background-color: var(--figma-ui-switch);
 }
 
 .switch::after {
@@ -335,7 +337,7 @@ function getNumber(event: Event, current: number, { min, max }: { min: number; m
 .reset {
   height: 24px;
   margin-top: 12px;
-  border: 1px solid #555;
+  border: 1px solid var(--figma-ui-control-border);
   border-radius: 5px;
 }
 

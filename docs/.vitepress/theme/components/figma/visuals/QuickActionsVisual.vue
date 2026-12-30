@@ -39,13 +39,28 @@ const options = [
 
 <style scoped>
 .quick-actions {
+  --menu-bg: #fff;
+  --menu-border: #e6e6e6;
+  --menu-chip: #f0f0f0;
+  --menu-text: #333;
+
   overflow: hidden;
   border-radius: 10px;
-  background-color: #1e1e1e;
-  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.67);
+  outline: 1px solid var(--menu-border);
+  background-color: var(--menu-bg);
+  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.4);
   font-size: 13px;
   line-height: 21px;
-  color: #e6e6e6;
+  color: var(--menu-text);
+}
+
+html.dark .quick-actions {
+  --menu-bg: #1e1e1e;
+  --menu-border: transparent;
+  --menu-chip: #3a3a3a;
+  --menu-text: #e6e6e6;
+
+  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.67);
 }
 
 .input {
@@ -53,13 +68,13 @@ const options = [
   align-items: center;
   gap: 8px;
   padding: 12px 14px;
-  border-bottom: 1px solid #3a3a3a;
+  border-bottom: 1px solid var(--menu-chip);
 }
 
 .chip {
   padding: 2px 6px;
   border-radius: 4px;
-  background-color: #3a3a3a;
+  background-color: var(--menu-chip);
 }
 
 .caret {
@@ -95,6 +110,7 @@ const options = [
   height: 24px;
   border-radius: 3px;
   background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
   color: #191919;
 }
 </style>

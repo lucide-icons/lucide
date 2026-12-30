@@ -14,8 +14,7 @@ const apps = [
 </script>
 
 <template>
-  <!-- The hero is a dark Figma canvas in both themes, so it always uses the dark theme's colors. -->
-  <section class="hero dark">
+  <section class="hero">
     <div class="inner">
       <div class="intro">
         <FigmaPill>Figma plugin</FigmaPill>
@@ -60,26 +59,39 @@ const apps = [
 </template>
 
 <style scoped>
+/* A Figma canvas, in the editor's light or dark colors. */
 .hero {
+  --canvas: #f0f0f0;
+  --canvas-dot: rgb(0 0 0 / 0.1);
+
   position: relative;
   overflow: clip;
-  height: 960px;
   padding-top: 40px;
-  border-bottom: 1px solid #2e2e32;
-  background-color: #1e1e21;
-  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  border-bottom: 1px solid var(--vp-c-divider);
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--vp-c-text-1);
 
-  /* These are resolved on the root element, so the `dark` class doesn't change them. */
-  --vp-button-alt-border: #3a3a40;
+  --vp-button-alt-border: #d9d9dc;
   --vp-button-alt-text: var(--vp-c-text-1);
+  --vp-button-alt-bg: #fff;
+  --vp-button-alt-hover-border: #929295;
+  --vp-button-alt-hover-text: var(--vp-c-text-1);
+  --vp-button-alt-hover-bg: #fff;
+  --vp-button-alt-active-border: #929295;
+  --vp-button-alt-active-text: var(--vp-c-text-1);
+  --vp-button-alt-active-bg: #f6f6f7;
+}
+
+html.dark .hero {
+  --canvas: #1e1e21;
+  --canvas-dot: rgb(255 255 255 / 0.08);
+  --vp-button-alt-border: #3a3a40;
   --vp-button-alt-bg: #2a2a30;
   --vp-button-alt-hover-border: #6a6a71;
-  --vp-button-alt-hover-text: var(--vp-c-text-1);
   --vp-button-alt-hover-bg: #2a2a30;
   --vp-button-alt-active-border: #6a6a71;
-  --vp-button-alt-active-text: var(--vp-c-text-1);
   --vp-button-alt-active-bg: #323238;
 }
 
@@ -89,7 +101,12 @@ const apps = [
   position: absolute;
   inset: auto 0 0;
   height: 200px;
-  background: linear-gradient(to bottom, rgb(30 30 33 / 0), rgb(30 30 33 / 0.8) 60%, #1e1e21);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--canvas) 80%, transparent) 60%,
+    var(--canvas)
+  );
   pointer-events: none;
 }
 
@@ -118,6 +135,10 @@ const apps = [
 }
 
 .accent {
+  color: var(--vp-c-brand-3);
+}
+
+html.dark .accent {
   color: var(--vp-c-brand-1);
 }
 

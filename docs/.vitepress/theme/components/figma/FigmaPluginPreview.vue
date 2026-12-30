@@ -279,9 +279,10 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
 </template>
 
 <style scoped>
+/* Shorter than its content, which runs on behind the bottom edge of the hero. */
 .preview {
   position: relative;
-  height: 700px;
+  height: 460px;
 }
 
 .canvas {
@@ -292,7 +293,7 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   height: 22px;
   font-size: 10px;
   line-height: 16px;
-  color: #8a8a8a;
+  color: var(--vp-c-text-2);
 }
 
 .frame {
@@ -305,8 +306,14 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   overflow: hidden;
   padding: 16px;
   border-radius: 6px 6px 0 0;
-  background-color: #f5f4ee;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
   color: #1b1b1f;
+}
+
+html.dark .frame {
+  background-color: #f5f4ee;
+  box-shadow: none;
 }
 
 .canvas-icon {
@@ -337,6 +344,10 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   width: min(300px, 100%);
   height: 560px;
   border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+html.dark .plugin {
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
 }
 
@@ -441,7 +452,7 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   height: 32px;
   padding: 0 12px 0 14px;
   border-top: 1px solid var(--figma-ui-border);
-  color: rgb(255 255 255 / 0.4);
+  color: var(--figma-ui-text-2);
 }
 
 .version {
@@ -471,6 +482,10 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
 }
 
 @media (min-width: 45rem) {
+  .preview {
+    height: 560px;
+  }
+
   .canvas {
     width: 86%;
     margin-right: 0;

@@ -1,12 +1,14 @@
-/* The plugin's own dark UI, shared by every preview of it on the page. It looks the same in the
-   light and dark theme, like the real plugin next to a dark Figma editor. */
+/* The plugin's own UI, shared by every preview of it on the page. It follows the site's theme, like
+   the real plugin follows the theme of the Figma editor. */
 .figma-ui {
-  --figma-ui-bg: #2c2c2c;
-  --figma-ui-field: #383838;
-  --figma-ui-border: #444;
-  --figma-ui-text: #fff;
-  --figma-ui-text-2: rgb(255 255 255 / 0.7);
-  --figma-ui-hover: rgb(255 255 255 / 0.1);
+  --figma-ui-bg: #fff;
+  --figma-ui-field: #f5f5f5;
+  --figma-ui-border: #e6e6e6;
+  --figma-ui-control-border: #d4d4d4;
+  --figma-ui-switch: #b3b3b3;
+  --figma-ui-text: rgb(0 0 0 / 0.9);
+  --figma-ui-text-2: rgb(0 0 0 / 0.6);
+  --figma-ui-hover: rgb(0 0 0 / 0.06);
   --figma-ui-selection: #0d99ff;
 
   overflow: hidden;
@@ -15,7 +17,17 @@
   font-size: 11px;
   line-height: 16px;
   color: var(--figma-ui-text);
-  color-scheme: dark;
+}
+
+.dark .figma-ui {
+  --figma-ui-bg: #2c2c2c;
+  --figma-ui-field: #383838;
+  --figma-ui-border: #444;
+  --figma-ui-control-border: #555;
+  --figma-ui-switch: #444;
+  --figma-ui-text: #fff;
+  --figma-ui-text-2: rgb(255 255 255 / 0.7);
+  --figma-ui-hover: rgb(255 255 255 / 0.1);
 }
 
 .figma-ui-toolbar {

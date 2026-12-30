@@ -111,6 +111,10 @@ const style = ref({ ...DEFAULTS });
 
 .window {
   border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+}
+
+html.dark .window {
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
 }
 
