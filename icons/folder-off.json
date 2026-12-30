@@ -17,8 +17,7 @@
     "ignore",
     "ungrouped",
     "unassigned",
-    "unfiled",
-    "folderless"
+    "unfiled"
   ],
   "categories": [
     "$extends:folder"
