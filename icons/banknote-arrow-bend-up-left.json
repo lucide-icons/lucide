@@ -11,9 +11,8 @@
     "$extends:banknote",
     "$group:direction-up-left",
     "refund",
-    "banknote",
+    "cashback",
     "transfer",
-    "arrow",
     "reimbursement",
     "reversal",
     "money back"
