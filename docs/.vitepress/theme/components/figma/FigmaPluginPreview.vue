@@ -296,12 +296,15 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   color: var(--vp-c-text-2);
 }
 
+/* The gap and icon size are fixed, only the number of columns follows the width. */
 .frame {
+  --canvas-icon-size: 20px;
+
   display: grid;
-  grid-template-columns: repeat(8, 20px);
+  grid-template-columns: repeat(auto-fill, var(--canvas-icon-size));
   gap: 12px;
   align-content: start;
-  justify-content: space-between;
+  justify-content: center;
   height: 700px;
   overflow: hidden;
   padding: 16px;
@@ -317,8 +320,8 @@ html.dark .frame {
 }
 
 .canvas-icon {
-  width: 20px;
-  height: 20px;
+  width: var(--canvas-icon-size);
+  height: var(--canvas-icon-size);
 }
 
 .canvas-icon.selected {
@@ -491,17 +494,6 @@ html.dark .plugin {
     margin-right: 0;
   }
 
-  .frame {
-    grid-template-columns: repeat(22, 13px);
-    row-gap: 12px;
-    padding: 25px;
-  }
-
-  .canvas-icon {
-    width: 13px;
-    height: 13px;
-  }
-
   .plugin {
     top: 146px;
     width: 606px;
@@ -523,6 +515,15 @@ html.dark .plugin {
 
   .toast {
     top: 106px;
+  }
+}
+
+/* Next to the text, where the frame is narrower. */
+@media (min-width: 75rem) {
+  .frame {
+    --canvas-icon-size: 13px;
+
+    padding: 25px;
   }
 }
 </style>
