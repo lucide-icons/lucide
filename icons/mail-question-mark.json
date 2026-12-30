@@ -5,14 +5,13 @@
   ],
   "use-cases": [],
   "tags": [
-    "email",
-    "message",
-    "letter",
+    "$extends:mail",
+    "$group:question-mark",
     "delivery",
     "undelivered"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ],
   "aliases": [
     {

@@ -4,14 +4,14 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Exporting folder contents to another location"
+  ],
   "tags": [
-    "directory",
-    "import",
-    "export"
+    "$extends:folder",
+    "$group:exit"
   ],
   "categories": [
-    "files",
-    "arrows"
+    "$extends:folder"
   ]
 }

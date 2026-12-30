@@ -8,10 +8,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "document"
+    "$extends:file",
+    "$group:enter"
   ],
   "categories": [
-    "files",
-    "arrows"
+    "$extends:file"
   ]
 }

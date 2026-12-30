@@ -1,0 +1,34 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:house",
+    "akinshaywai"
+  ],
+  "use-cases": [
+    "Representing home healthcare services",
+    "Identifying a medical clinic or doctor's office in a home",
+    "Booking home visits from healthcare professionals",
+    "Accessing telemedicine or remote care from home"
+  ],
+  "tags": [
+    "$extends:house",
+    "$group:plus",
+    "$group:position-center",
+    "house",
+    "medical",
+    "health",
+    "clinic",
+    "healthcare",
+    "cross",
+    "first aid",
+    "doctor",
+    "home care",
+    "home visit",
+    "telemedicine",
+    "remote care"
+  ],
+  "categories": [
+    "$extends:house",
+    "medical"
+  ]
+}

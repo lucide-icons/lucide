@@ -1,0 +1,36 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Identifying services for blind and visually impaired people",
+    "Marking pedestrian routes with tactile guidance on maps",
+    "Representing orientation and mobility training in accessibility resources"
+  ],
+  "tags": [
+    "$group:person",
+    "white cane",
+    "blind",
+    "blindness",
+    "low vision",
+    "visual impairment",
+    "accessibility",
+    "orientation",
+    "mobility",
+    "independence",
+    "pedestrian",
+    "tactile",
+    "guidance",
+    "mobility aid",
+    "wayfinding",
+    "vision loss",
+    "visually impaired"
+  ],
+  "categories": [
+    "people",
+    "accessibility",
+    "transportation"
+  ]
+}

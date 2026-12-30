@@ -13,8 +13,6 @@
     "ring"
   ],
   "categories": [
-    "connectivity",
-    "devices",
-    "communication"
+    "$extends:phone"
   ]
 }

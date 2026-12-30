@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue';
 
 const MAX_VISIBLE_TAGS = 5;
 
@@ -30,7 +31,13 @@ watch(tags, () => {
       :key="tag"
       class="tag"
     >
-      {{ tag }}
+      <VPLink
+        class="tag-link"
+        :href="`/icons/?search=${encodeURIComponent(tag)}`"
+        :no-icon="true"
+      >
+        {{ tag }}
+      </VPLink>
     </li>
     <li
       v-if="!showAll"
@@ -53,7 +60,6 @@ watch(tags, () => {
   font-size: 16px;
   color: var(--vp-c-text-2);
   font-weight: 500;
-  line-height: 28px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -71,6 +77,15 @@ watch(tags, () => {
   padding-right: 12px;
   list-style-position: outside;
   white-space: nowrap;
+}
+
+.tag-link {
+  color: inherit;
+  transition: color 0.25s;
+}
+
+.tag-link:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .tag:first-child {

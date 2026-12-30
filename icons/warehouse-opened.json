@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "guibi-dev"
+  ],
+  "use-cases": [
+    "Showing a garage door is open in smart home dashboards",
+    "Alerting users that a garage door was left open",
+    "Indicating a loading dock is ready to receive deliveries",
+    "Monitoring open warehouse entrances in facility management"
+  ],
+  "tags": [
+    "$extends:warehouse",
+    "open",
+    "garage door",
+    "loading dock",
+    "entrance",
+    "accessible",
+    "loading bay",
+    "bay door",
+    "roll-up door"
+  ],
+  "categories": [
+    "$extends:warehouse",
+    "home"
+  ]
+}

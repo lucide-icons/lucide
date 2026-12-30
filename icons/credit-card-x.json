@@ -12,30 +12,14 @@
     "Canceling a card payment before submission"
   ],
   "tags": [
-    "debit",
-    "payment",
-    "banking",
-    "finance",
-    "transaction",
-    "wallet",
-    "purchase",
-    "checkout",
-    "billing",
-    "account",
-    "cardholder",
+    "$extends:credit-card",
+    "$group:x",
     "declined",
     "rejected",
-    "failed",
-    "invalid",
-    "canceled",
-    "error",
-    "cancel",
-    "bank",
-    "cc"
+    "invalid"
   ],
   "categories": [
-    "account",
-    "finance",
+    "$extends:credit-card",
     "shopping"
   ]
 }

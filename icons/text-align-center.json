@@ -7,9 +7,9 @@
   ],
   "use-cases": [],
   "tags": [
-    "text",
+    "$group:text",
     "alignment",
-    "center"
+    "$group:position-center"
   ],
   "categories": [
     "text"

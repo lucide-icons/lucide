@@ -9,10 +9,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "call"
+    "call",
+    "telephone"
   ],
   "categories": [
-    "text",
     "connectivity",
     "devices",
     "communication"

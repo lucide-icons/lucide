@@ -6,14 +6,15 @@
   ],
   "use-cases": [],
   "tags": [
+    "$extends:pin",
+    "$group:off",
     "unpin",
-    "map",
     "unlock",
     "unfix",
     "unsave",
     "remove"
   ],
   "categories": [
-    "navigation"
+    "$extends:pin"
   ]
 }

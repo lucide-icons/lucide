@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ScarletBytesDev",
+    "ericfennis"
+  ],
+  "use-cases": [
+    "Indicating a removed or revoked badge on a user profile",
+    "Showing an unverified account status",
+    "Marking a badge or achievement as unavailable to earn"
+  ],
+  "tags": [
+    "$extends:badge",
+    "$group:off",
+    "unverified",
+    "revoked",
+    "removed"
+  ],
+  "categories": [
+    "$extends:badge"
+  ]
+}

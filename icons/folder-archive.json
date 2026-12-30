@@ -4,13 +4,14 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Compressing a folder into a downloadable ZIP file"
+  ],
   "tags": [
-    "archive",
-    "zip",
-    "package"
+    "$extends:folder",
+    "$group:archive"
   ],
   "categories": [
-    "files"
+    "$extends:folder"
   ]
 }

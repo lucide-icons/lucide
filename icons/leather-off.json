@@ -1,0 +1,27 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "ScarletBytesDev"
+  ],
+  "use-cases": [
+    "Indicating a product is free of leather or animal hide materials",
+    "Filtering out leather products in shopping catalogs",
+    "Indicating leather is unavailable as an upholstery option in design tools",
+    "Marking vegan or leather-free material choices in product customization"
+  ],
+  "tags": [
+    "$extends:leather",
+    "$group:off",
+    "animal-free",
+    "cruelty-free",
+    "vegan",
+    "vegan leather",
+    "faux leather",
+    "synthetic leather",
+    "imitation leather"
+  ],
+  "categories": [
+    "$extends:leather"
+  ]
+}

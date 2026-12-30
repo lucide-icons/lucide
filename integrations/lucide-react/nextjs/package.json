@@ -11,18 +11,18 @@
   },
   "dependencies": {
     "lucide-react": "workspace:*",
-    "next": "16.3.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "^4.7.0",
-    "@vitest/browser-playwright": "4.1.10",
-    "typescript": "^6.0.3",
-    "vite": "^7.3.6",
-    "vitest": "4.1.11",
-    "vitest-browser-react": "2.2.0"
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
   }
 }

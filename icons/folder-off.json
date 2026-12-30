@@ -1,0 +1,25 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:folder",
+    "cr7pt0gr4ph7"
+  ],
+  "use-cases": [
+    "Indicating a directory is unavailable or inaccessible",
+    "Excluding a directory from search, sync, or backups",
+    "Showing that an item is not assigned to any directory",
+    "Hiding a directory column in file lists"
+  ],
+  "tags": [
+    "$extends:folder",
+    "$group:off",
+    "exclude",
+    "ignore",
+    "ungrouped",
+    "unassigned",
+    "unfiled"
+  ],
+  "categories": [
+    "$extends:folder"
+  ]
+}

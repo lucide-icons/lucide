@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { Category, IconEntity } from '../theme/types';
+import type { Category, IconEntity } from '../theme/types.ts';
 
 const directory = path.join(process.cwd(), '../categories');
 
@@ -16,6 +16,7 @@ export function getAllCategoryFiles(): Omit<Category, 'iconCount'>[] {
     return {
       name,
       title: parsedFileContent.title,
+      description: parsedFileContent.description,
     };
   });
 }

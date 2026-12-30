@@ -9,12 +9,11 @@
   ],
   "use-cases": [],
   "tags": [
-    "call",
+    "$extends:phone",
+    "$group:off",
     "mute"
   ],
   "categories": [
-    "connectivity",
-    "devices",
-    "communication"
+    "$extends:phone"
   ]
 }

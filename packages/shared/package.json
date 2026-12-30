@@ -21,7 +21,7 @@
     }
   },
   "devDependencies": {
-    "@types/node": "^26.4.1",
-    "vite": "^7.3.6"
+    "@types/node": "catalog:",
+    "vite": "catalog:"
   }
 }

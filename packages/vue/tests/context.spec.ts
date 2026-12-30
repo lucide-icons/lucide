@@ -1,6 +1,6 @@
 import { render } from '@testing-library/vue';
 import { describe, expect, it } from 'vitest';
-import { defineComponent } from 'vue';
+import { defineComponent, h } from 'vue';
 import { House, setLucideProps } from '../src/lucide-vue';
 // @ts-ignore
 import ContextWrapper from './ContextWrapper.vue';
@@ -86,5 +86,31 @@ describe('Using lucide icon context', () => {
       'class',
       'lucide lucide-house lucide-home provider-class icon-class',
     );
+  });
+
+  it('should let an explicit false on the icon override nonScalingStroke from the provider', () => {
+    const wrapper = defineComponent({
+      setup() {
+        setLucideProps({ nonScalingStroke: true });
+        return () => h(House, { nonScalingStroke: false });
+      },
+    });
+
+    const { container } = render(wrapper);
+
+    expect(container.firstElementChild?.firstElementChild).not.toHaveAttribute('vector-effect');
+  });
+
+  it('should let an explicit false on the icon override absoluteStrokeWidth from the provider', () => {
+    const wrapper = defineComponent({
+      setup() {
+        setLucideProps({ absoluteStrokeWidth: true });
+        return () => h(House, { size: 48, absoluteStrokeWidth: false });
+      },
+    });
+
+    const { container } = render(wrapper);
+
+    expect(container.firstElementChild).toHaveAttribute('stroke-width', '2');
   });
 });

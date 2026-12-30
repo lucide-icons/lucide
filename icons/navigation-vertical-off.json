@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "ericfennis"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:navigation-vertical",
+    "$group:off"
+  ],
+  "categories": [
+    "$extends:navigation-vertical"
+  ],
+  "aliases": [
+    {
+      "name": "navigation-2-off",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

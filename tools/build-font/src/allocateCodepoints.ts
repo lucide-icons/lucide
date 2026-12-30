@@ -42,7 +42,10 @@ export async function allocateCodePoints({
     for (const alias of aliases) {
       if (alias in latestCodePoints) {
         if (codePoint && codePoint !== latestCodePoints[alias]) {
-          if (codePointMap.has(latestCodePoints[alias])) {
+          if (codePointMap.get(latestCodePoints[alias]) === iconName) {
+            // Legacy codepoint already claimed by another alias of this same icon (e.g. after merging duplicates).
+            newCodePoints[alias] = latestCodePoints[alias];
+          } else if (codePointMap.has(latestCodePoints[alias])) {
             if (allowFixes) {
               console.warn(
                 `The code point for alias '${alias}' for '${iconName}' is already allocated to: '${codePointMap.get(latestCodePoints[alias])}', we're simply not adding this custom alias codepoint.`,

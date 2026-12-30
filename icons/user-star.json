@@ -8,18 +8,22 @@
     "jguddas",
     "MArtytraM99"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Indicating an admin or super user",
+    "Marking a favorite contact or person",
+    "Highlighting the best user in a category"
+  ],
   "tags": [
-    "person",
-    "account",
-    "favorite",
-    "contact",
-    "like",
-    "review",
-    "rating",
-    "admin"
+    "$extends:user",
+    "$group:star",
+    "admin",
+    "moderator",
+    "verified",
+    "badge",
+    "champion",
+    "avatar"
   ],
   "categories": [
-    "account"
+    "$extends:user"
   ]
 }

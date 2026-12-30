@@ -7,27 +7,28 @@
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc --noEmit",
     "test:browser": "vitest run",
-    "check": "pnpm build && pnpm typecheck && pnpm test:browser"
+    "test:node": "node --test tests/exports.node.test.ts",
+    "check": "pnpm build && pnpm typecheck && pnpm test:node && pnpm test:browser"
   },
   "dependencies": {
-    "@react-router/node": "8.3.1",
-    "@react-router/serve": "8.3.1",
-    "isbot": "5.2.2",
+    "@react-router/node": "catalog:",
+    "@react-router/serve": "catalog:",
+    "isbot": "catalog:",
     "lucide-react": "workspace:*",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "react-router": "8.3.1"
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:"
   },
   "devDependencies": {
-    "@react-router/dev": "8.3.1",
-    "@types/node": "^26.1.1",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "^4.7.0",
-    "@vitest/browser-playwright": "4.1.10",
-    "typescript": "^6.0.3",
-    "vite": "^7.3.6",
-    "vitest": "4.1.11",
-    "vitest-browser-react": "2.2.0"
+    "@react-router/dev": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
   }
 }

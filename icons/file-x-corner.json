@@ -6,13 +6,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "lost",
-    "delete",
-    "remove",
-    "document"
+    "$extends:file-x"
   ],
   "categories": [
-    "files"
+    "$extends:file-x"
   ],
   "aliases": [
     {

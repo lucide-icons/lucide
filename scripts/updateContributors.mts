@@ -57,7 +57,7 @@ const getContributors = async (file: string, includeCoAuthors?: boolean) => {
       }
       if (includeCoAuthors) {
         const matches = commit.body.matchAll(
-          /(^Author:|^Co-authored-by:)\s+(?<author>[^<]+)\s+<(?<email>[^>]+)>/gm,
+          /(^Author:|^Co-authored-by:)\s(?<author>[^<]+)\s<(?<email>[^>]+)>/gm,
         );
          
         for (const match of matches) {

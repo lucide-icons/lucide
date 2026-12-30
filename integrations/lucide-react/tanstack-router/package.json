@@ -10,20 +10,20 @@
     "check": "pnpm build && pnpm typecheck && pnpm test:browser"
   },
   "dependencies": {
-    "@tanstack/react-router": "1.170.32",
+    "@tanstack/react-router": "catalog:",
     "lucide-react": "workspace:*",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@tanstack/router-plugin": "1.168.35",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "^4.7.0",
-    "@vitest/browser-playwright": "4.1.10",
-    "typescript": "^6.0.3",
-    "vite": "^7.3.6",
-    "vitest": "4.1.11",
-    "vitest-browser-react": "2.2.0"
+    "@tanstack/router-plugin": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
   }
 }

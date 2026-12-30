@@ -51,17 +51,17 @@
     "@lucide/build-icons": "workspace:*",
     "@lucide/rollup-plugins": "workspace:*",
     "@lucide/shared": "workspace:*",
-    "@preact/preset-vite": "^2.10.6",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/preact": "^3.2.4",
-    "jest-serializer-html": "^7.1.0",
-    "preact": "^10.29.8",
-    "rollup": "^4.63.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "typescript": "^6.0.3",
-    "vite": "^7.3.6"
+    "@preact/preset-vite": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/preact": "catalog:",
+    "jest-serializer-html": "catalog:",
+    "preact": "catalog:",
+    "rollup": "catalog:",
+    "rollup-plugin-dts": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "peerDependencies": {
-    "preact": "^10.27.2"
+    "preact": "^10.27.2 || ^11.0.0-0"
   }
 }

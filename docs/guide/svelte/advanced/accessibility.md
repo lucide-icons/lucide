@@ -23,13 +23,13 @@ Only if an icon **conveys essential meaning on its own** should it be made acces
 
 ## Making an icon accessible
 
-To expose an icon to assistive technologies, provide an accessible name by passing a `title` element as a child or passing the `aria-label` prop to the icon component.
+To expose an icon to assistive technologies, provide an accessible name by passing the `aria-label` prop to the icon component, or by passing a `title` element as a child and referencing it with `role="img"` and `aria-labelledby`.
 
-This removes the `aria-hidden` attribute and makes the icon visible to screen readers.
+Passing an `aria-*`, `role` or `title` prop removes the `aria-hidden` attribute and makes the icon visible to screen readers. A `title` child on its own does not: without those props the icon stays hidden.
 
 ```svelte
-<House>
-  <title>This is my house</title>
+<House role="img" aria-labelledby="house-title">
+  <title id="house-title">This is my house</title>
 </House>
 
 // or

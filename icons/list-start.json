@@ -5,6 +5,7 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "queue",
     "top",
     "start",
@@ -12,7 +13,7 @@
     "playlist"
   ],
   "categories": [
-    "multimedia",
-    "text"
+    "$extends:list",
+    "multimedia"
   ]
 }

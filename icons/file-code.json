@@ -7,16 +7,18 @@
   ],
   "use-cases": [],
   "tags": [
+    "$extends:file",
+    "$group:code",
     "script",
-    "document",
     "gist",
     "html",
     "xml",
     "property list",
-    "plist"
+    "plist",
+    "source"
   ],
   "categories": [
-    "files",
+    "$extends:file",
     "development"
   ]
 }

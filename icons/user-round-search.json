@@ -4,19 +4,13 @@
     "jmsv",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-search"
+  ],
   "tags": [
-    "person",
-    "account",
-    "contact",
-    "find",
-    "scan",
-    "magnifier",
-    "magnifying glass",
-    "lens"
+    "$extends:user-search"
   ],
   "categories": [
-    "account",
-    "social"
+    "$extends:user-search"
   ]
 }

@@ -6,16 +6,13 @@
     "csandman",
     "ericfennis"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-pen"
+  ],
   "tags": [
-    "person",
-    "account",
-    "contact",
-    "profile",
-    "edit",
-    "change"
+    "$extends:user-pen"
   ],
   "categories": [
-    "account"
+    "$extends:user-pen"
   ]
 }

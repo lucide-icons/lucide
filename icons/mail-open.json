@@ -6,12 +6,10 @@
   ],
   "use-cases": [],
   "tags": [
-    "email",
-    "message",
-    "letter",
+    "$extends:mail",
     "read"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ]
 }

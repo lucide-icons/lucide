@@ -1,0 +1,32 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "rrod497",
+    "kemie"
+  ],
+  "use-cases": [
+    "Representing rubber duck debugging in coding tools",
+    "Representing duck typing in programming documentation",
+    "Identifying waterfowl in birdwatching and wildlife apps"
+  ],
+  "tags": [
+    "waterfowl",
+    "quack",
+    "feather",
+    "swan",
+    "mallard",
+    "duvet",
+    "nature",
+    "ducky",
+    "rubber duck",
+    "wildlife",
+    "animal",
+    "bird",
+    "fowl",
+    "avian"
+  ],
+  "categories": [
+    "animals",
+    "development"
+  ]
+}

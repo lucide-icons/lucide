@@ -7,14 +7,12 @@
   ],
   "use-cases": [],
   "tags": [
+    "$group:text",
     "words",
-    "lines",
-    "break",
-    "paragraph"
+    "break"
   ],
   "categories": [
-    "text",
-    "arrows"
+    "text"
   ],
   "aliases": [
     {

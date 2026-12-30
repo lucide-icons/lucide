@@ -1,7 +1,7 @@
 const base64SVG = (svgContents: string) =>
   Buffer.from(
     svgContents
-      .replace('\n', '')
+      .replaceAll('\n', '')
       .replace(
         'stroke="currentColor"',
         'stroke="#000" style="background-color: #fff; border-radius: 2px"',

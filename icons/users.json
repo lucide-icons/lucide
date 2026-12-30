@@ -7,12 +7,23 @@
     "karsa-mistmere",
     "jguddas"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Displaying a list of users or contacts",
+    "Representing teams and user groups",
+    "Managing community members and group permissions",
+    "Showing participants in a shared workspace"
+  ],
   "tags": [
+    "$group:user",
     "group",
-    "people"
+    "members",
+    "membership",
+    "community",
+    "audience",
+    "collection"
   ],
   "categories": [
-    "account"
+    "account",
+    "people"
   ]
 }

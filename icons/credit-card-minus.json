@@ -13,30 +13,15 @@
     "Indicating a declined or canceled card payment"
   ],
   "tags": [
-    "debit",
-    "payment",
-    "remove",
-    "delete",
+    "$extends:credit-card",
+    "$group:minus",
     "unlink",
     "revoke",
     "decline",
-    "canceled",
-    "banking",
-    "finance",
-    "wallet",
-    "transaction",
-    "billing",
-    "account",
-    "purchase",
-    "checkout",
-    "subtract",
-    "minus",
-    "bank",
-    "cc"
+    "canceled"
   ],
   "categories": [
-    "account",
-    "finance",
+    "$extends:credit-card",
     "shopping"
   ]
 }

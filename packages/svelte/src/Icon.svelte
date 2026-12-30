@@ -26,9 +26,7 @@
     ...props
   }: IconProps = $props();
 
-  const hasAccessibleProp = $derived(
-    Boolean(children) || hasA11yProp(props as Record<string, any>),
-  );
+  const hasAccessibleProp = $derived(hasA11yProp(props as Record<string, any>));
 
   const [, svgAttributes, builtIconNode = []] = $derived(
     buildLucideIconNode(

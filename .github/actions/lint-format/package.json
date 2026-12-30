@@ -1,0 +1,16 @@
+{
+  "name": "@lucide/lint-format-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub action that reports unformatted code as inline pull request annotations",
+  "scripts": {
+    "start": "node ./lintFormat.mts"
+  },
+  "dependencies": {
+    "prettier": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

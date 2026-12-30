@@ -7,8 +7,9 @@
   ],
   "use-cases": [],
   "tags": [
+    "$extends:panel-top",
+    "$group:dashed",
     "menu bar",
-    "drawer",
     "show",
     "reveal",
     "padding",
@@ -18,7 +19,7 @@
     "bleed"
   ],
   "categories": [
-    "layout"
+    "$extends:panel-top"
   ],
   "aliases": [
     {
