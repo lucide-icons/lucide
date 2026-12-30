@@ -15,7 +15,6 @@
     "table cell"
   ],
   "categories": [
-    "text",
-    "layout"
+    "$extends:square-text"
   ]
 }
