@@ -5,10 +5,11 @@
     "karsa-mistmere"
   ],
   "use-cases": [
-    "Representing bolts of cloth or textile material in shopping catalogs",
-    "Selecting textile material for upholstery in furniture design tools",
-    "Indicating yardage available for sewing and tailoring projects",
-    "Tracking textile stock in inventory management tools"
+    "Browsing fabric, vinyl, or carpet sold by the meter in an online store",
+    "Selecting an upholstery or covering material in a furniture design tool",
+    "Calculating the yardage needed for a sewing or tailoring project",
+    "Tracking remaining rolls of raw material in a warehouse inventory",
+    "Choosing the media loaded into a large-format printer or vinyl cutter"
   ],
   "tags": [
     "fabric",
@@ -23,7 +24,14 @@
     "drapery",
     "inventory",
     "stock",
-    "supply"
+    "supply",
+    "vinyl",
+    "carpet",
+    "flooring",
+    "wallpaper",
+    "leather",
+    "foil",
+    "media"
   ],
   "categories": [
     "design",
