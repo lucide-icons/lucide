@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:trash",
+    "michaelsogos"
+  ],
+  "use-cases": [
+    "Restoring deleted files or records from a trash bin",
+    "Recovering emails deleted by mistake"
+  ],
+  "tags": [
+    "$extends:trash",
+    "restore",
+    "undelete",
+    "recover",
+    "retrieve",
+    "undo"
+  ],
+  "categories": [
+    "$extends:trash"
+  ]
+}

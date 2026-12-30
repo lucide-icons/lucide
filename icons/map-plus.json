@@ -12,7 +12,6 @@
     "$group:plus"
   ],
   "categories": [
-    "navigation",
-    "travel"
+    "$extends:map"
   ]
 }

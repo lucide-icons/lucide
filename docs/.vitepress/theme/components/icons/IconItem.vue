@@ -9,6 +9,8 @@ import useConfetti from '../../composables/useConfetti';
 import Tooltip from '../base/Tooltip.vue';
 import { diamond } from '../../../data/iconNodes';
 import { setLibraryParams } from '../../composables/useExternalLibs';
+import { DRAWER_MEDIA_QUERY } from '../../composables/useIconDrawer';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 
 const downloadText = 'Download!';
 const copiedText = 'Copied!';
@@ -28,7 +30,7 @@ const props = defineProps<{
 const emit = defineEmits(['setActiveIcon']);
 
 const { go } = useRouter();
-const showOverlay = useMediaQuery('(min-width: 53.75rem)');
+const showOverlay = useMediaQuery(DRAWER_MEDIA_QUERY);
 const { animate, confetti, confettiText } = useConfetti();
 
 const icon = computed(() => {
@@ -77,17 +79,12 @@ async function navigateToIcon(event) {
   if (props.overlayMode && showOverlay.value) {
     event.preventDefault();
 
+    const url = new URL(href.value, window.location.origin);
+    url.searchParams.set(SELECTED_PARAM, '');
     // Keep ?library= so the selection survives opening and closing the drawer.
-    const url = setLibraryParams(
-      new URL(
-        props.externalLibrary
-          ? `/icons/${props.externalLibrary}/${props.name}`
-          : `/icons/${props.name}`,
-        window.location.origin,
-      ),
-    );
+    setLibraryParams(url);
 
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', toHref(url));
     emit(
       'setActiveIcon',
       props.externalLibrary ? `${props.externalLibrary}:${props.name}` : props.name,

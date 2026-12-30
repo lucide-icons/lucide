@@ -4,13 +4,14 @@
     "karsa-mistmere",
     "UsamaKhan"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-cog"
+  ],
   "tags": [
-    "$extends:user-round",
-    "$group:cog"
+    "$extends:user-cog"
   ],
   "categories": [
-    "$extends:user-round"
+    "$extends:user-cog"
   ],
   "aliases": [
     {

@@ -14,6 +14,8 @@ import useFetchCategories from '../../composables/useFetchCategories';
 import useScrollToCategory from '../../composables/useScrollToCategory';
 import { useCategoryView } from '../../composables/useCategoryView';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
+import useIconDrawer from '../../composables/useIconDrawer';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 
 // Icons rendered on the server and in the first client render, before the grid has measured itself.
@@ -25,7 +27,7 @@ const props = defineProps<{
   iconCategories: Record<string, string[]>;
 }>();
 
-const activeIconName = ref(null);
+const { activeIconName } = useIconDrawer();
 const { searchInput, searchQuery, searchQueryDebounced } = useSearchInput();
 const { selectedCategory } = useCategoryView();
 const isSearching = computed(() => !!searchQuery.value);
@@ -179,6 +181,7 @@ function handleCloseDrawer() {
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/categories';
+  url.searchParams.delete(SELECTED_PARAM);
 
   if (searchQueryDebounced.value) {
     url.searchParams.set('search', searchQueryDebounced.value);
@@ -188,7 +191,7 @@ function handleCloseDrawer() {
     url.hash = selectedCategory.value;
   }
 
-  window.history.pushState({}, '', url);
+  window.history.pushState({}, '', toHref(url));
 }
 </script>
 

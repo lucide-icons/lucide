@@ -11,7 +11,9 @@
     "Indicating short-form video clips in media browsing interfaces",
     "Representing preview or teaser playback for video thumbnails",
     "Providing an entry point for stories, reels, or shorts in social apps",
-    "Marking auto-generated clips from live streams or long recordings"
+    "Marking auto-generated clips from live streams or long recordings",
+    "Distinguishing live photos from still photos in a gallery or photo library",
+    "Notifying viewers that a photo will play a short video when opened or pressed"
   ],
   "tags": [
     "$group:play",
@@ -26,10 +28,15 @@
     "teaser",
     "clip",
     "short form",
-    "vertical video"
+    "vertical video",
+    "live photo",
+    "motion photo",
+    "moving photo",
+    "photo"
   ],
   "categories": [
     "multimedia",
-    "social"
+    "social",
+    "photography"
   ]
 }

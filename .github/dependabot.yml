@@ -12,6 +12,17 @@ updates:
       # Keeps the solid1 catalog on @solidjs/testing-library 0.x. Dependabot can't scope an ignore to one catalog, so this blocks majors only and solid2 (1.x) still gets updates
       - dependency-name: '@solidjs/testing-library'
         update-types: ['version-update:semver-major']
+      # Keeps the solid1 catalog on the Solid 1 lines of @solidjs/meta (0.x) and @solidjs/router (1.x), their 2.x releases need solid-js 2. This also holds solid2's @solidjs/meta on 1.x until it's moved to 2.x by hand
+      - dependency-name: '@solidjs/meta'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@solidjs/router'
+        update-types: ['version-update:semver-major']
+      # The docs API runs on nitropack 2, which is built on h3 1.x. h3 2.x needs nitro 3
+      - dependency-name: 'h3'
+        update-types: ['version-update:semver-major']
+      # @sveltejs/package 4 emits to dist/src and dist/types, but the exports of @lucide/svelte point at dist
+      - dependency-name: '@sveltejs/package'
+        update-types: ['version-update:semver-major']
     groups:
       react-deps:
         patterns:
