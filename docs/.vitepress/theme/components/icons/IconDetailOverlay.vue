@@ -22,20 +22,25 @@ const { externalIconNodes } = useExternalLibs();
 
 const goToIconPage = useIconPageNavigation();
 
-const icon = computedAsync<IconEntity | null>(async () => {
-  if (props.iconName) {
+const icon = computedAsync<IconEntity | null>(async (onCancel) => {
+  // The drawer can close or switch to another icon while this one loads
+  const { iconName } = props;
+  let isCancelled = false;
+  onCancel(() => (isCancelled = true));
+
+  if (iconName) {
     try {
-      if (props.iconName.includes(':')) {
-        const [library, name] = props.iconName.split(':');
+      if (iconName.includes(':')) {
+        const [library, name] = iconName.split(':');
 
         return externalIconNodes.value[library].find((icon) => icon.name === name);
       } else {
-        return (await import(`../../../data/iconDetails/${props.iconName}.ts`))
+        return (await import(`../../../data/iconDetails/${iconName}.ts`))
           .default as IconEntity;
       }
     } catch (err) {
-      if (!props.iconName.includes(':')) {
-        goToIconPage(`/icons/${props.iconName}`);
+      if (!isCancelled && !iconName.includes(':')) {
+        goToIconPage(`/icons/${iconName}`);
       }
     }
   }
