@@ -285,7 +285,9 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   height: 460px;
 }
 
+/* The frame's size container. */
 .canvas {
+  container-type: inline-size;
   margin-right: 60px;
 }
 
@@ -296,32 +298,29 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
   color: var(--vp-c-text-2);
 }
 
-/* The gap and icon size are fixed, only the number of columns follows the width. */
+/* A scaled copy of the "Icons overview" frame in the Lucide Figma file: 24px icons with 24px gaps,
+   48px padding and a 24px corner radius. So everything is a multiple of the icon size, and that
+   follows from the width: n icons, n - 1 gaps and 4 for the padding. */
 .frame {
-  --canvas-icon-size: 20px;
+  --columns: 8;
+  --unit: calc(100cqw / (2 * var(--columns) + 3));
 
   display: grid;
-  grid-template-columns: repeat(auto-fill, var(--canvas-icon-size));
-  gap: 12px;
+  grid-template-columns: repeat(var(--columns), var(--unit));
+  gap: var(--unit);
   align-content: start;
-  justify-content: center;
   height: 700px;
   overflow: hidden;
-  padding: 16px;
-  border-radius: 6px 6px 0 0;
-  background-color: #fff;
+  padding: calc(2 * var(--unit));
+  border-radius: var(--unit) var(--unit) 0 0;
+  background-color: #f7f7ed;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
   color: #1b1b1f;
 }
 
-html.dark .frame {
-  background-color: #f5f4ee;
-  box-shadow: none;
-}
-
 .canvas-icon {
-  width: var(--canvas-icon-size);
-  height: var(--canvas-icon-size);
+  width: var(--unit);
+  height: var(--unit);
 }
 
 .canvas-icon.selected {
@@ -484,7 +483,17 @@ html.dark .plugin {
   opacity: 1;
 }
 
+@media (min-width: 30rem) {
+  .frame {
+    --columns: 14;
+  }
+}
+
 @media (min-width: 45rem) {
+  .frame {
+    --columns: 22;
+  }
+
   .preview {
     height: 560px;
   }
@@ -515,15 +524,6 @@ html.dark .plugin {
 
   .toast {
     top: 106px;
-  }
-}
-
-/* Next to the text, where the frame is narrower. */
-@media (min-width: 75rem) {
-  .frame {
-    --canvas-icon-size: 13px;
-
-    padding: 25px;
   }
 }
 </style>

@@ -3,8 +3,8 @@ import * as iconDetails from '../../../data/iconDetails/index.ts';
 import { getReleasedIconCount, isVisibleIcon } from '../../../lib/releasedIcons.ts';
 import type { IconNode } from '../../types.ts';
 
-/** Fills the visible part of the canvas frame behind the plugin, also where it is at its widest. */
-const CANVAS_ICON_COUNT = 510;
+/** Fills the visible part of the canvas frame behind the plugin: 24 rows of 22 icons. */
+const CANVAS_ICON_COUNT = 24 * 22;
 
 const pluginCategories = [
   {
