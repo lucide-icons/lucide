@@ -1,5 +1,5 @@
 ---
-title: Typescript - Vue
+title: TypeScript - Vue
 description: Learn about the different types exported by the `@lucide/vue` package and how to use them in your Vue application.
 ---
 
@@ -51,11 +51,7 @@ defineProps<LucideProps>();
 
 ## `LucideIcon`
 
-Type for individual icon components, this is use full when you want to type a variable or prop that holds an icon component.
-
-```ts
-type LucideIcon = React.FC<LucideProps>;
-```
+`LucideIcon` is the type of an individual icon component. In Vue, it is defined as `FunctionalComponent<LucideProps>`.
 
 ### Using `LucideIcon`
 
@@ -65,8 +61,7 @@ You can use the `LucideIcon` type when you need to work with icon components dir
 
 ```vue [IconButton.vue]
 <script lang="ts" setup>
-import { type LucideProps } from '@lucide/vue';
-import { Camera } from '@lucide/vue';
+import type { LucideIcon } from '@lucide/vue';
 
 defineProps<{
   icon: LucideIcon;
