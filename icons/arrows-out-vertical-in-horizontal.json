@@ -7,9 +7,15 @@
   "use-cases": [
     "Representing a network router or gateway in infrastructure diagrams and cloud consoles",
     "Showing incoming traffic redirected to other destinations",
-    "Indicating a routing or switching component in a network topology"
+    "Indicating a routing or switching component in a network topology",
+    "Collapsing columns while expanding rows in a spreadsheet or data grid",
+    "Making a panel narrower and taller in a split editor layout"
   ],
   "tags": [
+    "$group:collapse",
+    "$group:expand",
+    "$group:enter",
+    "$group:exit",
     "router",
     "routing",
     "network",
@@ -20,8 +26,11 @@
     "redirect",
     "forwarding",
     "junction",
-    "fold",
-    "unfold"
+    "switch",
+    "resize",
+    "column",
+    "row",
+    "panel"
   ],
   "categories": [
     "arrows",
