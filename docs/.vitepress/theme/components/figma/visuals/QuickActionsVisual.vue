@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import Icon from '@lucide/vue/src/Icon';
 import { search, sparkles, star } from '../../../../data/iconNodes';
-import FigmaPanel from '../FigmaPanel.vue';
+import Card from '../../base/Card.vue';
+import '../figma.css';
 
 const options = [
   { name: 'search', iconNode: search },
@@ -11,7 +12,10 @@ const options = [
 </script>
 
 <template>
-  <FigmaPanel aria-hidden="true">
+  <Card
+    class="figma-visual"
+    aria-hidden="true"
+  >
     <div class="quick-actions">
       <div class="input">
         <span class="chip">Lucide Icons</span>
@@ -34,7 +38,7 @@ const options = [
         {{ option.name }}
       </div>
     </div>
-  </FigmaPanel>
+  </Card>
 </template>
 
 <style scoped>

@@ -1,5 +1,9 @@
+<script setup lang="ts">
+import Badge from '../base/Badge.vue';
+</script>
+
 <template>
-  <span class="pill">
+  <Badge class="pill">
     <!-- Lucide has no brand icons, so the Figma logo is inlined. -->
     <svg
       viewBox="0 0 24 24"
@@ -19,7 +23,7 @@
       <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
     </svg>
     <slot />
-  </span>
+  </Badge>
 </template>
 
 <style scoped>
@@ -27,12 +31,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background-color: var(--vp-c-bg-soft);
+  border-color: var(--vp-c-divider);
   font-size: 13px;
-  line-height: 24px;
   font-weight: 500;
   color: var(--vp-c-text-2);
 }

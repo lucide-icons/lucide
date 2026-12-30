@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Icon from '@lucide/vue/src/Icon';
+import SponsorSectionHeader from '../sponsor/SponsorSectionHeader.vue';
 import { check } from '../../../data/iconNodes';
 
 defineProps<{
@@ -18,8 +19,10 @@ defineProps<{
   >
     <div class="text">
       <slot name="before" />
-      <h2 class="title">{{ title }}</h2>
-      <p class="description">{{ description }}</p>
+      <SponsorSectionHeader
+        :title="title"
+        :description="description"
+      />
       <ul
         v-if="features"
         class="features"
@@ -46,36 +49,13 @@ defineProps<{
 
 <style scoped>
 .story {
-  --figma-accent: var(--vp-c-brand-5);
-
   display: grid;
   gap: 24px;
   align-items: center;
 }
 
-html.dark .story {
-  --figma-accent: var(--vp-c-brand-1);
-}
-
 .story > * {
   min-width: 0;
-}
-
-.title {
-  margin: 0 0 12px;
-  font-size: 32px;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  color: var(--vp-c-text-1);
-}
-
-.description {
-  margin: 0;
-  font-size: 16px;
-  line-height: 25.6px;
-  color: var(--vp-c-text-2);
 }
 
 .features {
@@ -96,17 +76,13 @@ html.dark .story {
 .check {
   flex: none;
   margin-top: 3px;
-  color: var(--figma-accent);
+  color: var(--sponsor-accent);
 }
 
 @media (min-width: 48rem) {
   .story {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px;
-  }
-
-  .title {
-    line-height: 1.15;
   }
 
   .story.flip .text {

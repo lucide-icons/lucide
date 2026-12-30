@@ -1,144 +1,24 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
-import { useDebounce, useFetch } from '@vueuse/core';
 import Icon from '@lucide/vue/src/Icon';
-import {
-  arrowDownUp,
-  chevronDown,
-  info,
-  panelLeft,
-  search,
-  slidersHorizontal,
-  x,
-} from '../../../data/iconNodes';
-import type { IconNode } from '../../types';
-import useFetchTags from '../../composables/useFetchTags';
-import useSearch from '../../composables/useSearch';
-import getBaseUrl from '../../utils/getBaseUrl';
+import { info, panelLeft, slidersHorizontal, x } from '../../../data/iconNodes';
 import { data as release } from '../home/HomeHeroInfoBefore.data';
 import FigmaCustomizer from './FigmaCustomizer.vue';
-import { data, type NamedIcon } from './figma.data';
+import FigmaToolbar from './FigmaToolbar.vue';
+import { data } from './figma.data';
 import './figma.css';
-
-const MAX_RESULTS = 96;
-const TOAST_DURATION = 1600;
-
-// The full set is only downloaded once someone starts searching.
-const {
-  execute: fetchIconNodes,
-  data: allIconNodes,
-  error: iconNodesError,
-} = useFetch<Record<string, IconNode>>(`${getBaseUrl()}/api/icon-nodes`, {
-  immediate: false,
-}).json();
-const { execute: fetchTags, data: allTags } = useFetchTags();
-
-let isSearchLoaded = false;
-function loadSearch() {
-  if (isSearchLoaded) return;
-  isSearchLoaded = true;
-  fetchIconNodes();
-  fetchTags();
-}
-
-const bundledIcons = [
-  ...new Map(
-    data.pluginCategories.flatMap(({ icons }) => icons).map((icon) => [icon.name, icon]),
-  ).values(),
-];
-
-const searchableIcons = computed(() => {
-  const icons: NamedIcon[] = allIconNodes.value
-    ? Object.entries(allIconNodes.value as Record<string, IconNode>).map(([name, iconNode]) => ({
-        name,
-        iconNode,
-      }))
-    : bundledIcons;
-
-  return icons.map((icon) => ({ ...icon, tags: allTags.value?.[icon.name] ?? [] }));
-});
-
-const query = ref('');
-const debouncedQuery = useDebounce(query, 150);
-const matches = useSearch(debouncedQuery, searchableIcons, [
-  { name: 'name', weight: 3 },
-  { name: 'tags', weight: 2 },
-]);
-
-/** Icons named after the whole query first, then icons with every term in their name, then the rest. */
-const rankedMatches = computed(() => {
-  const terms = debouncedQuery.value
-    .toLowerCase()
-    .split(/[\s-]+/)
-    .filter(Boolean);
-  const fullName = terms.join('-');
-  const rank = ({ name }: NamedIcon) => {
-    if (name === fullName) return 0;
-    return terms.every((term) => name.includes(term)) ? 1 : 2;
-  };
-
-  return [...matches.value].sort((a, b) => rank(a) - rank(b));
-});
-
-const isSearching = computed(() => debouncedQuery.value.trim() !== '');
-const isLoading = computed(() => !allIconNodes.value && !iconNodesError.value);
-
-const sections = computed(() =>
-  isSearching.value
-    ? [{ title: 'Best matches', icons: rankedMatches.value.slice(0, MAX_RESULTS) }]
-    : data.pluginCategories,
-);
-
-// Inserted icons land at the start of the canvas, where they stay in view next to the plugin.
-const insertedIcons = ref<(NamedIcon & { id: number })[]>([]);
-const canvasIcons = computed(() =>
-  data.canvasIcons.slice(0, data.canvasIcons.length - insertedIcons.value.length),
-);
-
-const toast = ref('');
-const isToastVisible = ref(false);
-let toastTimer: ReturnType<typeof setTimeout> | undefined;
-let nextId = 0;
-
-function insertIcon({ name, iconNode }: NamedIcon) {
-  insertedIcons.value = [{ id: nextId++, name, iconNode }, ...insertedIcons.value].slice(
-    0,
-    MAX_RESULTS,
-  );
-
-  toast.value = `Inserted ${name}`;
-  isToastVisible.value = true;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    isToastVisible.value = false;
-  }, TOAST_DURATION);
-}
-
-onBeforeUnmount(() => clearTimeout(toastTimer));
 </script>
 
 <template>
   <div
     class="preview"
-    role="group"
-    aria-label="Interactive preview of the plugin"
+    aria-hidden="true"
+    inert
   >
-    <div
-      class="canvas"
-      aria-hidden="true"
-    >
+    <div class="canvas">
       <div class="frame-label">Icons</div>
       <div class="frame">
         <Icon
-          v-for="(icon, index) in insertedIcons"
-          :key="icon.id"
-          :iconNode="icon.iconNode"
-          :name="icon.name"
-          class="canvas-icon"
-          :class="{ selected: index === 0 }"
-        />
-        <Icon
-          v-for="icon in canvasIcons"
+          v-for="icon in data.canvasIcons"
           :key="icon.name"
           :iconNode="icon.iconNode"
           :name="icon.name"
@@ -167,83 +47,35 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
       </div>
 
       <div class="columns">
-        <!-- Only for show here, the working one is further down the page. -->
-        <FigmaCustomizer
-          class="customizer"
-          inert
-        />
+        <FigmaCustomizer class="customizer" />
 
         <div class="browser">
-          <div class="figma-ui-toolbar">
+          <FigmaToolbar :placeholder="`Search ${data.iconsCount} icons`">
             <Icon
               :iconNode="panelLeft"
               name="panel-left"
               :size="16"
               class="panel-toggle"
             />
-            <label class="figma-ui-field search">
-              <Icon
-                :iconNode="search"
-                name="search"
-                :size="12"
-              />
-              <input
-                v-model="query"
-                type="search"
-                :placeholder="`Search ${data.iconsCount} icons`"
-                aria-label="Search icons"
-                autocomplete="off"
-                @focus="loadSearch"
-                @input="loadSearch"
-              />
-            </label>
-            <span
-              class="figma-ui-sort"
-              aria-hidden="true"
-            >
-              <Icon
-                :iconNode="arrowDownUp"
-                name="arrow-down-up"
-                :size="12"
-              />
-              <span class="sort-label">Relevance</span>
-              <Icon
-                :iconNode="chevronDown"
-                name="chevron-down"
-                :size="12"
-              />
-            </span>
-          </div>
+          </FigmaToolbar>
 
           <div class="results">
             <div
-              v-for="section in sections"
-              :key="section.title"
+              v-for="category in data.pluginCategories"
+              :key="category.title"
               class="figma-ui-grid section"
             >
-              <div class="figma-ui-heading">{{ section.title }}</div>
-              <!-- Out of the tab order, so keyboard users don't have to pass every icon of a demo. -->
-              <button
-                v-for="icon in section.icons"
+              <div class="figma-ui-heading">{{ category.title }}</div>
+              <span
+                v-for="icon in category.icons"
                 :key="icon.name"
-                type="button"
-                tabindex="-1"
                 class="figma-ui-icon"
-                :title="icon.name"
-                :aria-label="`Insert ${icon.name}`"
-                @click="insertIcon(icon)"
               >
                 <Icon
                   :iconNode="icon.iconNode"
                   :name="icon.name"
                 />
-              </button>
-              <p
-                v-if="section.icons.length === 0"
-                class="empty"
-              >
-                {{ isLoading ? 'Searching…' : `No icons found for “${debouncedQuery}”` }}
-              </p>
+              </span>
             </div>
           </div>
         </div>
@@ -266,14 +98,6 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
           :size="16"
         />
       </div>
-    </div>
-
-    <div
-      class="toast"
-      :class="{ visible: isToastVisible }"
-      role="status"
-    >
-      {{ toast }}
     </div>
   </div>
 </template>
@@ -321,20 +145,6 @@ onBeforeUnmount(() => clearTimeout(toastTimer));
 .canvas-icon {
   width: var(--unit);
   height: var(--unit);
-}
-
-.canvas-icon.selected {
-  outline: 1.5px solid #0d99ff;
-  outline-offset: 3px;
-  border-radius: 1px;
-  animation: pop 0.25s ease-out;
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
 }
 
 .plugin {
@@ -402,32 +212,11 @@ html.dark .plugin {
   margin: 0 4px;
 }
 
-.search {
-  flex: 1;
-}
-
-/* iOS zooms in on inputs with a font size below 16px, so it is scaled down instead. */
-.search input {
-  flex: none;
-  width: calc((100% - 18px) / 0.6875);
-  font-size: 16px;
-  transform: scale(0.6875);
-  transform-origin: left;
-}
-
-.sort-label {
-  overflow: hidden;
-  max-width: 28px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .results {
   flex: 1;
-  overflow-y: auto;
-  /* Room to scroll the last rows out of the fade at the bottom of the hero. */
-  padding: 8px 8px 200px;
-  scrollbar-width: none;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px;
 }
 
 .section {
@@ -436,14 +225,6 @@ html.dark .plugin {
 
 .section + .section {
   margin-top: 8px;
-}
-
-.empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 24px 10px;
-  text-align: center;
-  color: var(--figma-ui-text-2);
 }
 
 .footer {
@@ -461,26 +242,6 @@ html.dark .plugin {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.toast {
-  position: absolute;
-  top: 72px;
-  right: 0;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background-color: #1e1e1e;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
-  font-size: 12px;
-  line-height: 18px;
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none;
-}
-
-.toast.visible {
-  opacity: 1;
 }
 
 @media (min-width: 30rem) {
@@ -516,14 +277,6 @@ html.dark .plugin {
 
   .panel-toggle {
     display: none;
-  }
-
-  .sort-label {
-    max-width: none;
-  }
-
-  .toast {
-    top: 106px;
   }
 }
 </style>

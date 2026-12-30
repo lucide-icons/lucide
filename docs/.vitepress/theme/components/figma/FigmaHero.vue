@@ -4,6 +4,7 @@ import FigmaAppIcon from './FigmaAppIcon.vue';
 import FigmaPill from './FigmaPill.vue';
 import FigmaPluginPreview from './FigmaPluginPreview.vue';
 import { FIGMA_FILE_URL, FIGMA_PLUGIN_URL } from './links';
+import './figma.css';
 
 const apps = [
   { id: 'figma', name: 'Figma' },
@@ -25,7 +26,7 @@ const apps = [
         </p>
         <div class="actions">
           <VPButton
-            class="install"
+            class="figma-button"
             :href="FIGMA_PLUGIN_URL"
             text="Install Plugin"
           />
@@ -154,17 +155,6 @@ html.dark .accent {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.actions .VPButton {
-  height: 44px;
-  border-radius: 22px;
-}
-
-.install {
-  --vp-button-brand-bg: var(--vp-c-brand-5);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-4);
-  --vp-button-brand-active-bg: var(--vp-c-brand-5);
 }
 
 .apps {

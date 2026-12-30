@@ -4,12 +4,9 @@
   --figma-ui-bg: #fff;
   --figma-ui-field: #f5f5f5;
   --figma-ui-border: #e6e6e6;
-  --figma-ui-control-border: #d4d4d4;
-  --figma-ui-switch: #b3b3b3;
   --figma-ui-text: rgb(0 0 0 / 0.9);
   --figma-ui-text-2: rgb(0 0 0 / 0.6);
   --figma-ui-hover: rgb(0 0 0 / 0.06);
-  --figma-ui-selection: #0d99ff;
 
   overflow: hidden;
   border: 1px solid var(--figma-ui-border);
@@ -23,8 +20,6 @@
   --figma-ui-bg: #2c2c2c;
   --figma-ui-field: #383838;
   --figma-ui-border: #444;
-  --figma-ui-control-border: #555;
-  --figma-ui-switch: #444;
   --figma-ui-text: #fff;
   --figma-ui-text-2: rgb(255 255 255 / 0.7);
   --figma-ui-hover: rgb(255 255 255 / 0.1);
@@ -37,50 +32,6 @@
   height: 40px;
   padding: 0 8px;
   border-bottom: 1px solid var(--figma-ui-border);
-}
-
-.figma-ui-field {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  height: 24px;
-  padding: 0 6px;
-  border-radius: 5px;
-  background-color: var(--figma-ui-field);
-}
-
-.figma-ui-field:focus-within {
-  box-shadow: 0 0 0 1.5px var(--figma-ui-selection);
-}
-
-.figma-ui-field svg {
-  flex: none;
-  color: var(--figma-ui-text-2);
-}
-
-.figma-ui-field input {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  outline: none;
-  color: inherit;
-}
-
-.figma-ui-field input::placeholder {
-  color: var(--figma-ui-text-2);
-}
-
-.figma-ui-sort {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid var(--figma-ui-border);
-  border-radius: 5px;
-  font-weight: 500;
 }
 
 .figma-ui-heading {
@@ -108,7 +59,19 @@
   border-radius: 2px;
 }
 
-.figma-ui-icon.active,
-button.figma-ui-icon:hover {
+.figma-ui-icon.active {
   background-color: var(--figma-ui-hover);
+}
+
+/* The card around every visual next to a story. */
+.figma-visual {
+  position: relative;
+  justify-content: center;
+  min-height: 260px;
+}
+
+.figma-button {
+  --vp-button-brand-bg: var(--vp-c-brand-5);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-4);
+  --vp-button-brand-active-bg: var(--vp-c-brand-5);
 }

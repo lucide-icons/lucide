@@ -11,7 +11,8 @@ import {
   star,
   sun,
 } from '../../../../data/iconNodes';
-import FigmaPanel from '../FigmaPanel.vue';
+import Card from '../../base/Card.vue';
+import '../figma.css';
 
 const DRAGGED = 'rocket';
 
@@ -29,8 +30,8 @@ const icons = [
 </script>
 
 <template>
-  <FigmaPanel
-    class="drag-visual"
+  <Card
+    class="figma-visual drag-visual"
     aria-hidden="true"
   >
     <div class="frame">
@@ -82,11 +83,11 @@ const icons = [
         />
       </svg>
     </div>
-  </FigmaPanel>
+  </Card>
 </template>
 
 <style scoped>
-.drag-visual {
+.drag-visual.card {
   --loop: 4s;
 
   container-type: inline-size;

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import Icon from '@lucide/vue/src/Icon';
 import { calendar, heart, lightbulb, rocket, sparkles, trophy } from '../../../../data/iconNodes';
-import FigmaPanel from '../FigmaPanel.vue';
+import Card from '../../base/Card.vue';
+import '../figma.css';
 
 const slideItems = [
   { name: 'rocket', iconNode: rocket },
@@ -16,7 +17,10 @@ const stickies = [
 </script>
 
 <template>
-  <FigmaPanel aria-hidden="true">
+  <Card
+    class="figma-visual"
+    aria-hidden="true"
+  >
     <div class="editors">
       <div class="slides">
         <span class="editor-label">Slides</span>
@@ -71,7 +75,7 @@ const stickies = [
         </div>
       </div>
     </div>
-  </FigmaPanel>
+  </Card>
 </template>
 
 <style scoped>
@@ -126,7 +130,7 @@ html.dark .slide {
 }
 
 .slide-icon {
-  color: var(--figma-accent);
+  color: var(--sponsor-accent);
 }
 
 .stickies {

@@ -25,9 +25,12 @@ import {
   search,
 } from '../../../data/iconNodes';
 import { data as release } from '../home/HomeHeroInfoBefore.data';
-import FigmaPanel from './FigmaPanel.vue';
+import Badge from '../base/Badge.vue';
+import Card from '../base/Card.vue';
+import SponsorSection from '../sponsor/SponsorSection.vue';
 import FigmaPill from './FigmaPill.vue';
 import FigmaStory from './FigmaStory.vue';
+import './figma.css';
 import { data } from './figma.data';
 import { FIGMA_FILE_URL } from './links';
 
@@ -54,116 +57,94 @@ const assets = [
 </script>
 
 <template>
-  <section
-    id="file"
-    class="library"
-  >
-    <div class="inner">
-      <FigmaStory
-        flip
-        title="The Lucide Figma library"
-        description="Prefer components? Our Figma file has every Lucide icon as a component, ready to publish as a library for your team. Swap icons from the instance menu and search them in the Assets panel."
-        :features="[
-          'Updated automatically with every Lucide release',
-          'Same names as the code packages, so design and code match',
-          '24 px grid, 2 px stroke, exactly like the SVGs',
-        ]"
-      >
-        <template #before><FigmaPill class="pill">Figma file</FigmaPill></template>
+  <SponsorSection id="file">
+    <FigmaStory
+      flip
+      title="The Lucide Figma library"
+      description="Prefer components? Our Figma file has every Lucide icon as a component, ready to publish as a library for your team. Swap icons from the instance menu and search them in the Assets panel."
+      :features="[
+        'Updated automatically with every Lucide release',
+        'Same names as the code packages, so design and code match',
+        '24 px grid, 2 px stroke, exactly like the SVGs',
+      ]"
+    >
+      <template #before><FigmaPill class="pill">Figma file</FigmaPill></template>
 
-        <VPButton
-          class="get-file"
-          :href="FIGMA_FILE_URL"
-          text="Get the Figma file"
-        />
+      <VPButton
+        class="figma-button get-file"
+        :href="FIGMA_FILE_URL"
+        text="Get the Figma file"
+      />
 
-        <template #visual>
-          <FigmaPanel
-            class="visual"
-            aria-hidden="true"
-          >
-            <div class="assets">
-              <div class="assets-header">
-                Assets
-                <span
-                  v-if="release.version"
-                  class="version"
-                  >v{{ release.version }}</span
-                >
-              </div>
-              <div class="assets-search">
-                <Icon
-                  :iconNode="search"
-                  name="search"
-                  :size="16"
-                />
-                Search Lucide Icons
-              </div>
-              <div class="assets-library">
-                <Icon
-                  :iconNode="layers"
-                  name="layers"
-                  :size="16"
-                />
-                Lucide Icons
-                <span class="count">{{ data.iconsCount.toLocaleString('en-US') }} components</span>
-              </div>
-              <div class="assets-grid">
-                <span
-                  v-for="asset in assets"
-                  :key="asset.name"
-                  class="asset"
-                >
-                  <Icon
-                    :iconNode="asset.iconNode"
-                    :name="asset.name"
-                    :size="20"
-                  />
-                </span>
-              </div>
+      <template #visual>
+        <Card
+          class="figma-visual visual"
+          aria-hidden="true"
+        >
+          <div class="assets">
+            <div class="assets-header">
+              Assets
+              <Badge
+                v-if="release.version"
+                class="version"
+                >v{{ release.version }}</Badge
+              >
             </div>
-            <div
-              v-if="release.version"
-              class="synced"
-            >
+            <div class="assets-search">
               <Icon
-                :iconNode="refreshCw"
-                name="refresh-cw"
+                :iconNode="search"
+                name="search"
                 :size="16"
               />
-              Synced with Lucide {{ release.version }}
+              Search Lucide Icons
             </div>
-          </FigmaPanel>
-        </template>
-      </FigmaStory>
-    </div>
-  </section>
+            <div class="assets-library">
+              <Icon
+                :iconNode="layers"
+                name="layers"
+                :size="16"
+              />
+              Lucide Icons
+              <span class="count">{{ data.iconsCount.toLocaleString('en-US') }} components</span>
+            </div>
+            <div class="assets-grid">
+              <span
+                v-for="asset in assets"
+                :key="asset.name"
+                class="asset"
+              >
+                <Icon
+                  :iconNode="asset.iconNode"
+                  :name="asset.name"
+                  :size="20"
+                />
+              </span>
+            </div>
+          </div>
+          <div
+            v-if="release.version"
+            class="synced"
+          >
+            <Icon
+              :iconNode="refreshCw"
+              name="refresh-cw"
+              :size="16"
+            />
+            Synced with Lucide {{ release.version }}
+          </div>
+        </Card>
+      </template>
+    </FigmaStory>
+  </SponsorSection>
 </template>
 
 <style scoped>
-.library {
-  padding: 44px 0;
-  scroll-margin-top: var(--vp-nav-height);
-}
-
-.inner {
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
 .pill {
   margin-bottom: 16px;
 }
 
 .get-file {
-  --vp-button-brand-bg: var(--vp-c-brand-5);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-4);
-  --vp-button-brand-active-bg: var(--vp-c-brand-5);
-
-  height: 44px;
   margin-top: 24px;
-  border-radius: 22px;
 }
 
 .visual {
@@ -200,7 +181,6 @@ html.dark .assets {
 
 .version {
   padding: 1px 6px;
-  border-radius: 5px;
   background-color: var(--vp-c-green-soft);
   font-size: 11px;
   line-height: 18px;
@@ -260,11 +240,5 @@ html.dark .asset {
   font-size: 13px;
   line-height: 21px;
   color: var(--vp-c-text-2);
-}
-
-@media (min-width: 40rem) {
-  .library {
-    padding: 64px 0;
-  }
 }
 </style>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import Icon from '@lucide/vue/src/Icon';
 import {
   bell,
@@ -15,10 +14,10 @@ import {
   star,
   sun,
 } from '../../../../data/iconNodes';
+import { useIconStyle } from '../../../composables/useIconStyle';
 import FigmaCustomizer from '../FigmaCustomizer.vue';
-import FigmaPanel from '../FigmaPanel.vue';
-
-const DEFAULTS = { color: '#f67373', strokeWidth: 2, size: 32, nonScalingStroke: false };
+import Card from '../../base/Card.vue';
+import '../figma.css';
 
 const icons = [
   { name: 'heart', iconNode: heart },
@@ -35,16 +34,18 @@ const icons = [
   { name: 'sun', iconNode: sun },
 ];
 
-const style = ref({ ...DEFAULTS });
+const { color, strokeWidth, size, nonScalingStroke, isCustomized, resetStyle } = useIconStyle();
+color.value = '#f67373';
+size.value = 32;
 </script>
 
 <template>
-  <FigmaPanel class="customizer-visual">
-    <div class="card">
-      <span class="card-label">Card</span>
+  <Card class="figma-visual customizer-visual">
+    <div class="canvas">
+      <span class="canvas-label">Card</span>
       <div
         class="icons"
-        :style="{ color: style.color || undefined }"
+        :style="{ color }"
       >
         <span
           v-for="(icon, index) in icons"
@@ -55,23 +56,24 @@ const style = ref({ ...DEFAULTS });
           <Icon
             :iconNode="icon.iconNode"
             :name="icon.name"
-            :size="style.size"
-            :strokeWidth="style.strokeWidth"
-            :nonScalingStroke="style.nonScalingStroke"
+            :size="size"
+            :strokeWidth="strokeWidth"
+            :nonScalingStroke="nonScalingStroke"
           />
         </span>
       </div>
     </div>
 
     <FigmaCustomizer
-      v-model:color="style.color"
-      v-model:strokeWidth="style.strokeWidth"
-      v-model:size="style.size"
-      v-model:nonScalingStroke="style.nonScalingStroke"
+      v-model:color="color"
+      v-model:strokeWidth="strokeWidth"
+      v-model:size="size"
+      v-model:nonScalingStroke="nonScalingStroke"
       class="figma-ui window"
-      @reset="style = { ...DEFAULTS }"
+      :isCustomized="isCustomized"
+      @reset="resetStyle"
     />
-  </FigmaPanel>
+  </Card>
 </template>
 
 <style scoped>
@@ -79,13 +81,13 @@ const style = ref({ ...DEFAULTS });
   gap: 16px;
 }
 
-.card {
+.canvas {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.card-label {
+.canvas-label {
   font-size: 11px;
   line-height: 18px;
   color: var(--vp-c-text-2);
@@ -121,25 +123,18 @@ html.dark .window {
 /* Stacked wherever the panel is too narrow for both, which includes the two column layout on tablets. */
 @media (min-width: 40rem) and (max-width: 47.9988rem), (min-width: 64rem) {
   .customizer-visual {
-    height: 340px;
-    overflow: clip;
+    min-height: 430px;
   }
 
-  .card {
+  .canvas {
     width: 58%;
   }
 
   .window {
     position: absolute;
-    top: 28px;
+    top: 24px;
     right: 20px;
     width: 212px;
-  }
-
-  /* The panel cuts these off, so keep them out of the tab order as well. */
-  .window :deep(.toggle),
-  .window :deep(.reset) {
-    visibility: hidden;
   }
 }
 </style>
