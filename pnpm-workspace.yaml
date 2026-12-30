@@ -14,6 +14,8 @@ overrides:
   tar@<8.0.2: ^8.0.2
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   glob@<=14.0.5: ^14.0.6
+  domutils@>=1.0.0 <=4.0.2: ^4.1.0
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
 
 allowBuilds:
   '@parcel/watcher': false
@@ -88,8 +90,8 @@ catalog:
   '@types/react-dom': 19.3.0
   '@types/semver': ^7.8.0
   '@types/yargs': ^17.0.35
-  '@typescript-eslint/eslint-plugin': ^8.74.0
-  '@typescript-eslint/parser': ^8.74.0
+  '@typescript-eslint/eslint-plugin': ^8.79.0
+  '@typescript-eslint/parser': ^8.79.0
   '@vercel/blob': ^3.0.1
   '@vitejs/plugin-react': ^6.4.0
   '@vitejs/plugin-vue': ^6.1.2
@@ -110,9 +112,9 @@ catalog:
   dotenv: ^18.0.10
   element-to-path: ^1.2.1
   esbuild: ^0.28.2
-  eslint: ^10.16.0
-  eslint-config-prettier: ^10.1.9
-  eslint-plugin-import-x: ^4.19.0
+  eslint: ^10.17.0
+  eslint-config-prettier: ^10.2.0
+  eslint-plugin-import-x: ^4.20.5
   filesystem-routing: 0.5.0
   fs-extra: ^11.4.0
   fuse.js: ^7.5.0
@@ -125,7 +127,7 @@ catalog:
   jsonc-eslint-parser: ^3.3.2
   jszip: ^3.10.1
   linkedom: ^0.18.14
-  lint-staged: ^17.6.3
+  lint-staged: ^17.7.1
   lodash-es: ^4.18.1
   markdown-it: ^15.2.1
   markdown-it-container: ^4.0.0
@@ -174,7 +176,7 @@ catalog:
   svgtofont: ^6.5.3
   tslib: ^2.8.1
   typescript: ^6.0.3
-  typescript-eslint: ^8.77.0
+  typescript-eslint: ^8.79.0
   vike: 0.5.1
   vike-vue: 0.9.18
   vite: ^8.4.6
