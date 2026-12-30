@@ -3,10 +3,21 @@ import { render } from '@testing-library/vue';
 import { defineComponent } from 'vue';
 
 import { airVent } from './testIconNodes';
-import { Icon } from '../src/lucide-vue';
+import { Icon, Search } from '../src/lucide-vue';
 
 describe('Using Icon Component', () => {
   const airVentIcon = { name: 'air-vent', node: airVent, size: 24 };
+
+  it('forwards SVG name on a named icon without changing its class', () => {
+    const { container } = render(Search, { attrs: { name: 'search-field' } });
+    expect(container.firstChild).toHaveAttribute('name', 'search-field');
+    expect(container.firstChild).toHaveClass('lucide-search');
+  });
+
+  it.each([undefined, null, false])('handles a forwarded aria-hidden value of %s', (hidden) => {
+    const { container } = render(Search, { attrs: { 'aria-hidden': hidden } });
+    expect(container.firstChild).toHaveAttribute('aria-hidden', String(hidden ?? true));
+  });
 
   it('should render icon based on an icon node', async () => {
     const { container } = render(Icon, {

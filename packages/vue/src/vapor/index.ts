@@ -1,0 +1,10 @@
+export * from './generated/icons';
+export * as icons from './generated/icons';
+export * from './generated/aliases/aliases';
+export * from './generated/aliases/prefixed';
+export * from './generated/aliases/suffixed';
+export type { LucideProps } from '../types';
+export type { LucideIconData, LucideIconNode, IconNode } from './types';
+export * from '../context';
+export { default as createLucideIcon, type LucideIcon } from './createLucideIcon';
+export { default as Icon } from './Icon.vue';

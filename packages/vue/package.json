@@ -25,6 +25,36 @@
   "main": "dist/cjs/lucide-vue.js",
   "module": "dist/esm/lucide-vue.mjs",
   "typings": "dist/lucide-vue.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lucide-vue.d.ts",
+      "module": "./dist/esm/lucide-vue.mjs",
+      "node": "./dist/cjs/lucide-vue.js",
+      "import": "./dist/esm/lucide-vue.mjs",
+      "default": "./dist/cjs/lucide-vue.js"
+    },
+    "./experimental/vapor": {
+      "types": "./dist/vapor.d.ts",
+      "browser": "./dist/esm/vapor/index.mjs",
+      "node": "./dist/cjs/lucide-vue.js",
+      "default": "./dist/esm/vapor/index.mjs"
+    },
+    "./dist/lucide-vue": {
+      "types": "./dist/lucide-vue.d.ts"
+    },
+    "./dist/lucide-vue.prefixed": {
+      "types": "./dist/lucide-vue.prefixed.d.ts"
+    },
+    "./dist/lucide-vue.suffixed": {
+      "types": "./dist/lucide-vue.suffixed.d.ts"
+    },
+    "./dist/esm/icons": "./dist/esm/icons/index.mjs",
+    "./dist/esm/*.mjs": "./dist/esm/*.mjs",
+    "./dist/esm/*.map": "./dist/esm/*.map",
+    "./dist/esm/*": "./dist/esm/*.mjs",
+    "./dist/cjs/lucide-vue": "./dist/cjs/lucide-vue.js",
+    "./*": "./*"
+  },
   "sideEffects": false,
   "files": [
     "dist"
@@ -32,8 +62,9 @@
   "scripts": {
     "build": "pnpm clean && pnpm copy:license && pnpm build:icons && pnpm build:bundles",
     "copy:license": "cp ../../LICENSE ./LICENSE",
-    "clean": "rm -rf dist && rm -rf ./src/icons/*.ts",
-    "build:icons": "build-icons --output=./src --templateSrc=./scripts/exportTemplate.mts --renderUniqueKey --withAliases --aliasesFileExtension=.ts --iconFileExtension=.ts --exportFileName=index.ts",
+    "clean": "rm -rf dist src/vapor/generated && rm -rf ./src/icons/*.ts",
+    "build:icons": "build-icons --output=./src --templateSrc=./scripts/exportTemplate.mts --renderUniqueKey --withAliases --aliasesFileExtension=.ts --iconFileExtension=.ts --exportFileName=index.ts && pnpm build:vapor",
+    "build:vapor": "build-icons --output=./src/vapor/generated --templateSrc=./scripts/vaporTemplate.mts --withAliases --aliasesFileExtension=.ts --iconFileExtension=.vue --aliasImportFileExtension=.vue --importImportFileExtension=.vue --exportFileName=index.ts --pretty=false",
     "build:bundles": "rollup -c ./rollup.config.mjs",
     "typecheck": "pnpm build:icons && tsc",
     "typecheck:watch": "tsc -w",
@@ -52,9 +83,10 @@
     "rollup-plugin-dts": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vue": "catalog:"
+    "vue": "catalog:",
+    "vue-vapor": "npm:vue@3.6.0-rc.21"
   },
   "peerDependencies": {
-    "vue": ">=3.0.1"
+    "vue": ">=3.0.1 || ^3.6.0-0"
   }
 }

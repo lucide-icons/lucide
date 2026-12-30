@@ -47,6 +47,40 @@ yarn add @lucide/vue
 bun add @lucide/vue
 ```
 
+## Vue 3.6 Vapor Mode (experimental)
+
+In a browser app using `createVaporApp()`, import icons from `@lucide/vue/experimental/vapor`.
+Built-in icons ship as precompiled JavaScript with static SVG shapes. You don't
+need `vaporInteropPlugin` or an extra compiler for Lucide. The entry is built
+and tested with Vue `3.6.0-rc.21`. Native Node imports of the same subpath use
+Lucide's VDOM components for server rendering because Vue's Node build does not
+include the Vapor runtime.
+
+For icon data supplied at runtime, import `Icon` or `createLucideIcon` from the
+same entry. These accept a flat list of Lucide shapes: `path`, `line`, `polygon`,
+`polyline`, `circle`, `ellipse`, and `rect`. They don't render arbitrary SVG tags
+or nested groups. Named imports such as `Search` don't need the dynamic renderer.
+
+```vue
+<script setup vapor>
+import { Search } from '@lucide/vue/experimental/vapor';
+</script>
+
+<template>
+  <Search :size="32" color="currentColor" aria-label="Search" />
+</template>
+```
+
+Keep using `@lucide/vue` for VDOM components. In an entirely Vapor app you can
+keep existing imports by adding an exact-match Vite `resolve.alias` entry:
+`{ find: /^@lucide\/vue$/, replacement: '@lucide/vue/experimental/vapor' }`. Use the subpath
+explicitly if you mix renderers or need the Vapor-specific TypeScript types.
+
+As with the VDOM icons, slot content alone does not remove `aria-hidden`. Use
+`aria-label` or `aria-labelledby` for meaningful icons. Vue 3.6 RC compiles a
+bare `<title>` in the caller's slot in the HTML namespace, so don't rely on it
+for a native SVG tooltip.
+
 ## Documentation
 
 For full documentation, visit [lucide.dev](https://lucide.dev/guide/packages/lucide-vue)

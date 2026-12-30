@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "paths": { "vue": ["./node_modules/vue"] },
+    "types": ["vite/client"]
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}
