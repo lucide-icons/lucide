@@ -20,6 +20,9 @@ updates:
       # The docs API runs on nitropack 2, which is built on h3 1.x. h3 2.x needs nitro 3
       - dependency-name: 'h3'
         update-types: ['version-update:semver-major']
+      # @sveltejs/package 4 emits to dist/src and dist/types, but the exports of @lucide/svelte point at dist
+      - dependency-name: '@sveltejs/package'
+        update-types: ['version-update:semver-major']
     groups:
       react-deps:
         patterns:
