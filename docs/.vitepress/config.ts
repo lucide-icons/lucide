@@ -121,7 +121,7 @@ export default defineConfig({
       },
       { text: 'Packages', link: '/packages' },
       { text: 'Showcase', link: '/showcase' },
-      { text: 'Figma <span class="nav-badge new">NEW</span>', link: '/figma' },
+      { text: 'Figma', link: '/figma' },
       { text: 'MCP <span class="nav-badge">SOON</span>', link: '/mcp' },
       { text: 'Merch', link: 'https://merch.lucide.dev/' },
     ],
