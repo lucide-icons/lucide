@@ -45,6 +45,8 @@ const plugin = {
             },
           ],
           js2svg: {
+            // SVGO defaults to the OS line ending, which would fail the check on Windows.
+            eol: 'lf',
             indent: 2,
             pretty: true,
             useShortTags: true,

@@ -1,0 +1,2 @@
+# Check out text files with LF on every OS, as .editorconfig and Prettier expect.
+* text=auto eol=lf
