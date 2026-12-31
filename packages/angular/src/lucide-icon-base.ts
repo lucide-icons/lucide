@@ -14,7 +14,7 @@ import { hasA11yProp } from './utils/hasA11yProp';
   template: lucideIconTemplate,
   host: {
     ...defaultAttributes,
-    '[attr.class]': 'computedClass()',
+    '[class]': 'computedClass()',
     '[attr.width]': 'computedWidth()',
     '[attr.height]': 'computedHeight()',
     '[attr.viewBox]': 'computedViewbox()',

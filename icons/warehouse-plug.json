@@ -1,0 +1,33 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "guibi-dev"
+  ],
+  "use-cases": [
+    "Connecting a data warehouse as an integration",
+    "Monitoring the energy use of a storage facility",
+    "Managing electric vehicle charging in a home garage"
+  ],
+  "tags": [
+    "$extends:warehouse",
+    "autarky",
+    "energy",
+    "electricity",
+    "power",
+    "charger",
+    "garage",
+    "integration",
+    "data warehouse",
+    "socket",
+    "outlet",
+    "electrical",
+    "charging",
+    "electric vehicle"
+  ],
+  "categories": [
+    "$extends:warehouse",
+    "home",
+    "sustainability"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "kamaslau"
+  ],
+  "use-cases": [
+    "Representing a refund action",
+    "Indicating a money-back operation"
+  ],
+  "tags": [
+    "$extends:banknote",
+    "$group:direction-up-left",
+    "refund",
+    "cashback",
+    "transfer",
+    "reimbursement",
+    "reversal",
+    "money back"
+  ],
+  "categories": [
+    "$extends:banknote"
+  ]
+}

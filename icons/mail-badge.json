@@ -28,7 +28,7 @@
     "delivery"
   ],
   "categories": [
-    "mail",
+    "$extends:mail",
     "communication",
     "security"
   ]

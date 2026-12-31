@@ -7,16 +7,13 @@
     "mittalyashu",
     "karsa-mistmere"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "$extends:user-key"
+  ],
   "tags": [
-    "$extends:user-round",
-    "$group:key",
-    "login",
-    "roles",
-    "permissions"
+    "$extends:user-key"
   ],
   "categories": [
-    "$extends:user-round",
-    "security"
+    "$extends:user-key"
   ]
 }

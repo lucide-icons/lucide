@@ -1,0 +1,9 @@
+{
+  "$schema": "../group.schema.json",
+  "description": "Subject: files bundled into an archive",
+  "tags": [
+    "archive",
+    "zip",
+    "package"
+  ]
+}

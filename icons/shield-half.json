@@ -22,9 +22,6 @@
     "ranking"
   ],
   "categories": [
-    "account",
-    "security",
-    "development",
-    "gaming"
+    "$extends:shield"
   ]
 }

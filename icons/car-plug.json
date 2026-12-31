@@ -1,0 +1,30 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:car"
+  ],
+  "use-cases": [
+    "Indicating an electric car is plugged into a charger",
+    "Showing the charging cable connection status in EV companion apps",
+    "Representing plug-in electric and hybrid vehicles in vehicle listings",
+    "Marking home or destination charging for electric cars",
+    "Tracking EV charging energy use in energy dashboards"
+  ],
+  "tags": [
+    "$extends:car",
+    "electric",
+    "ev",
+    "hybrid",
+    "charging",
+    "charge",
+    "charger",
+    "cable",
+    "connector",
+    "power",
+    "electricity",
+    "energy"
+  ],
+  "categories": [
+    "$extends:car"
+  ]
+}
