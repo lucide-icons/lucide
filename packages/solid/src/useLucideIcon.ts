@@ -2,7 +2,7 @@ import { createMemo, useContext } from 'solid-js';
 import { defaultAttributes, getIconClassNames, mergeClasses } from '@lucide/shared';
 import type { LucideIconData, LucideProps } from './types';
 import { LucideContext } from './context';
-import { getIconBuildParams, getIconClass, omitLocalProps } from './iconProps';
+import { getIconBuildParams, omitLocalProps } from './iconProps';
 
 /** An icon's name, size and aliases. Its elements are compiled into the icon component. */
 export type LucideIconMetadata = Omit<LucideIconData, 'node'>;
@@ -19,7 +19,7 @@ export default function useLucideIcon(props: LucideProps, icon: LucideIconMetada
   const globalProps = useContext(LucideContext);
 
   // These depend on the icon only, so they are computed once per component instance.
-  const iconClass = mergeClasses(...getIconClassNames(icon), 'lucide-icon');
+  const iconClasses = getIconClassNames(icon);
   const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes.width;
   const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes.height;
   const viewBox = `0 0 ${viewBoxWidth} ${viewBoxHeight}`;
@@ -33,7 +33,7 @@ export default function useLucideIcon(props: LucideProps, icon: LucideIconMetada
       ...(params.width != null && { width: params.width }),
       ...(params.height != null && { height: params.height }),
       'stroke-width': params.strokeWidth ?? defaultAttributes['stroke-width'],
-      class: getIconClass(iconClass, props, globalProps),
+      class: [iconClasses, globalProps.class, props.class],
       viewBox,
       ...(!params.hasA11yProp && { 'aria-hidden': 'true' as const }),
       ...params.attributes,

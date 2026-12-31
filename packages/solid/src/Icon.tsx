@@ -3,7 +3,7 @@ import { Dynamic } from '@solidjs/web';
 import { buildLucideIconNode } from '@lucide/shared';
 import { LucideIconData, LucideIconNode, LucideProps } from './types';
 import { LucideContext } from './context';
-import { getIconBuildParams, getIconClass, omitLocalProps } from './iconProps';
+import { getIconBuildParams, omitLocalProps } from './iconProps';
 
 type IconProps =
   | {
@@ -41,7 +41,7 @@ const Icon = (props: LucideProps & IconProps) => {
   const attributes = createMemo(() => {
     const built = builtIcon()[1];
 
-    return { ...built, class: getIconClass(String(built.class ?? ''), props, globalProps) };
+    return { ...built, class: [String(built.class ?? ''), globalProps.class, props.class] };
   });
 
   const paths = (

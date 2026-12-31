@@ -7,6 +7,7 @@
  */
 export const getIconClassNames = (icon: { name?: string; aliases?: string[] }): string[] => [
   'lucide',
+  'lucide-icon',
   ...[icon.name, ...(icon.aliases ?? [])]
     .filter((name): name is string => typeof name === 'string' && name.trim() !== '')
     .map((name) => `lucide-${name}`),
