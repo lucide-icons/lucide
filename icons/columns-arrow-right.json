@@ -1,0 +1,33 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "mrgwd"
+  ],
+  "use-cases": [
+    "Setting how many grid columns an element spans",
+    "Adjusting horizontal cell spanning in a layout inspector",
+    "Moving or extending content rightward across adjacent columns"
+  ],
+  "tags": [
+    "$group:direction-right",
+    "span",
+    "colspan",
+    "grid",
+    "css grid",
+    "grid item",
+    "merge",
+    "extend",
+    "cells",
+    "tracks",
+    "width",
+    "css",
+    "layout",
+    "table",
+    "inspector"
+  ],
+  "categories": [
+    "layout",
+    "design",
+    "development"
+  ]
+}
