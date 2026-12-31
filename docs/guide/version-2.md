@@ -24,6 +24,7 @@ Lucide Version 2 is still in development. The changes listed here are planned an
 - `createLucideIcon` is removed from `lucide-react` and `@lucide/vue`.
 - The deprecated `absoluteStrokeWidth` prop is removed from all framework packages.
 - Animations in `lucide-react`.
+- New `defaultClass` prop to replace the default `lucide` class on icons.
 - Many bug fixes and improvements.
 
 ## Upgrading to Version 2
@@ -40,6 +41,7 @@ Migration guides for the other frameworks will be added here before the release.
 
 ### All framework packages
 
+- New `defaultClass` prop that replaces the default `lucide` class on icons. You can also set it globally, for example with `setLucideProps`. Every icon still gets its `lucide-<icon-name>` class. This is available in `lucide`, `lucide-react`, `lucide-react-native`, `lucide-preact`, `@lucide/vue`, `@lucide/svelte`, `lucide-solid`, `@lucide/solid`, `@lucide/angular`, `@lucide/astro` and `@lucide/hono`.
 - The deprecated `absoluteStrokeWidth` prop is removed ([#5193](https://github.com/lucide-icons/lucide/pull/5193)). This affects `lucide-react`, `lucide-react-native`, `lucide-preact`, `@lucide/vue`, `@lucide/svelte`, `lucide-solid`, `@lucide/solid`, `@lucide/angular`, `@lucide/astro` and `@lucide/icons`.
 
 ### `lucide`
