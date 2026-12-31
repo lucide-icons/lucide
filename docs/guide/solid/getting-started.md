@@ -63,7 +63,7 @@ bun add @lucide/solid
 Both packages export the same icon components with the same props, so the rest of this guide applies unchanged — only the import specifier differs:
 
 ```jsx
-import { Camera } from '@lucide/solid';
+import Camera from '@lucide/solid/icons/camera';
 ```
 
 What does differ is Solid itself. The changes most likely to affect the code you write around Lucide:
@@ -89,7 +89,7 @@ Lucide is built with ES Modules, so it's completely tree-shakable.
 Each icon can be imported as a Solid component, which renders an inline SVG element. This way, only the icons that are imported into your project are included in the final bundle. The rest of the icons are tree-shaken away.
 
 ```jsx
-import { Camera } from 'lucide-solid';
+import Camera from 'lucide-solid/icons/camera';
 
 // Usage
 const App = () => {
@@ -98,6 +98,16 @@ const App = () => {
 
 export default App;
 ```
+
+### Importing from the package root
+
+Icons can also be imported by name from the package root:
+
+```jsx
+import { Camera } from 'lucide-solid';
+```
+
+The production bundle is the same, but this is much slower with Vite. Solid packages ship JSX that your app compiles, so `vite-plugin-solid` leaves them out of dependency pre-bundling. Importing from the root then compiles every icon in the package on each dev server start and each build, not just the ones you use.
 
 ## Props
 
