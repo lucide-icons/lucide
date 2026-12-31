@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "11yke"
+  ],
+  "use-cases": [
+    "Showing immunity test results in patient portals",
+    "Marking immunology assays in laboratory software",
+    "Identifying biologic therapies in drug development pipelines",
+    "Illustrating immune response in biology lessons"
+  ],
+  "tags": [
+    "immunoglobulin",
+    "immune",
+    "immunity",
+    "immunology",
+    "serology",
+    "protein",
+    "vaccine",
+    "monoclonal",
+    "immunotherapy",
+    "assay",
+    "biologic",
+    "biology",
+    "health"
+  ],
+  "categories": [
+    "medical",
+    "science"
+  ]
+}

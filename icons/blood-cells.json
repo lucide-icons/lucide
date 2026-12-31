@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "11yke"
+  ],
+  "use-cases": [
+    "Showing complete blood count results in lab reports",
+    "Marking hematology tests in laboratory information systems",
+    "Tracking anemia and other blood disorders in patient records",
+    "Illustrating oxygen transport in biology lessons"
+  ],
+  "tags": [
+    "erythrocyte",
+    "rbc",
+    "hematology",
+    "hemoglobin",
+    "anemia",
+    "corpuscle",
+    "cbc",
+    "biology",
+    "lab",
+    "health"
+  ],
+  "categories": [
+    "medical",
+    "science"
+  ]
+}
