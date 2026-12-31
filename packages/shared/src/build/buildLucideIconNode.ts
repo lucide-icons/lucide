@@ -43,6 +43,10 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
     if (Number.isFinite(scaled)) calculatedStrokeWidth = scaled;
   }
 
+  const definedAttributes: SVGProps = Object.fromEntries(
+    Object.entries(params.attributes ?? {}).filter(([, value]) => isDefined(value)),
+  );
+
   const attributes = {
     ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
       attrs[getAttributeName(attrName)] = value;
@@ -75,7 +79,7 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
           [getAttributeName('aria-hidden')]: 'true',
         }
       : {}),
-    ...('attributes' in params && params.attributes),
+    ...definedAttributes,
   };
 
   return [
