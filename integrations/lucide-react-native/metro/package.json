@@ -1,0 +1,39 @@
+{
+  "name": "@lucide/integration-react-native-metro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:android": "metro build src/index.ts --config metro.config.js --platform android --out dist/android.js",
+    "build:ios": "metro build src/index.ts --config metro.config.js --platform ios --out dist/ios.js",
+    "build": "mkdir -p dist && pnpm run '/^build:/'",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "vitest run",
+    "test:node": "node --test tests/exports.node.test.ts",
+    "check": "pnpm build && pnpm typecheck && pnpm test:node && pnpm test:browser"
+  },
+  "dependencies": {
+    "lucide-react-native": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:",
+    "react-native-svg": "catalog:",
+    "react-native-web": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "catalog:react-native",
+    "@react-native/babel-preset": "catalog:",
+    "@react-native/metro-config": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "metro": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
+  }
+}
