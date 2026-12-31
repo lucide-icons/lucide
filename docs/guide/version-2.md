@@ -56,6 +56,7 @@ Migration guides for the other frameworks will be added here before the release.
 - Icons no longer use React context, so they render in Server Components without a client boundary.
 - `createLucideIcon` is removed. Use `Icon` for custom icons.
 - The `__iconData` and `__iconNode` exports of the icon files are removed. Use `@lucide/icons` for icon data.
+- The files behind `lucide-react/dynamic` and `lucide-react/dynamicIconImports` moved to `dist`. The import paths stay the same, but your tools need to support the `exports` field of `package.json`. See the [migration guide](./react/migration-v2.md#dynamic-imports-need-exports-support).
 - Support for animations: the new `renderShape` prop animates, replaces, wraps or hides a single shape of an icon. See [Animations](./react/advanced/animations.md).
 
 ### `@lucide/vue`

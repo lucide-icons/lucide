@@ -23,39 +23,16 @@ const bundles = [
   },
   {
     format: 'esm',
-    inputs,
+    inputs: [
+      ...inputs,
+      'src/dynamic.ts',
+      'src/dynamicIconImports.ts',
+      'src/DynamicIcon.ts',
+      ...aliasesEntries,
+    ],
     outputDir: 'dist/esm',
     preserveModules: true,
     extension: 'mjs',
-  },
-  {
-    format: 'esm',
-    inputs: ['src/dynamicIconImports.ts', 'src/DynamicIcon.ts', ...aliasesEntries],
-    outputDir: 'dist/esm',
-    external: [/src/],
-    preserveModules: true,
-    extension: 'mjs',
-    paths: (id) => {
-      if (id.match(/src/)) {
-        const [, modulePath] = id.match(/src\/(.*)\.tsx?$/);
-
-        return `./${modulePath}.mjs`;
-      }
-    },
-  },
-  {
-    format: 'esm',
-    inputs: ['src/dynamic.ts'],
-    outputFile: 'dynamic.mjs',
-    external: [/src/],
-    extension: 'mjs',
-    paths: (id) => {
-      if (id.match(/src/)) {
-        const [, modulePath] = id.match(/src\/(.*)\.tsx?$/);
-
-        return `dist/esm/${modulePath}.mjs`;
-      }
-    },
   },
 ];
 
@@ -65,102 +42,70 @@ const bundles = [
 const licenseModuleMatcher = /[/\\]src[/\\]getIconProps\.ts$/;
 const isNotLicenseChunk = (chunk) => !licenseModuleMatcher.test(chunk.facadeModuleId ?? '');
 
-const configs = bundles
-  .map(
-    ({
-      inputs,
-      outputDir,
-      outputFile,
+const configs = bundles.map(
+  ({ inputs, outputDir, format, minify, preserveModules, entryFileNames, extension = 'js' }) => ({
+    input: inputs,
+    plugins: [
+      ...plugins({
+        pkg,
+        minify,
+        // The icons are written as JSX. The classic transform keeps `react/jsx-runtime` out
+        // of the output, which React 16 doesn't have. The tsconfig is left out because its
+        // `jsx: react-jsx`, used for the tests, would override these options.
+        esbuildOptions: { tsconfig: false, jsx: 'transform', jsxFactory: 'createElement' },
+        licenseBannerExclude: format === 'esm' ? isNotLicenseChunk : undefined,
+      }),
+      // Make sure we emit "use client" directive to make it compatible with Next.js
+      preserveDirectives({
+        include: ['src/lucide-react.ts', 'src/DynamicIcon.ts'],
+        suppressPreserveModulesWarning: true,
+      }),
+    ],
+    external: ['react', 'prop-types'],
+    output: {
+      name: packageName,
+      ...(preserveModules
+        ? {
+            dir: outputDir,
+            entryFileNames: entryFileNames ?? `[name].${extension}`,
+          }
+        : {
+            file: `${outputDir}/${outputFileName}.${extension}`,
+          }),
       format,
-      minify,
+      sourcemap: true,
       preserveModules,
-      entryFileNames,
-      extension = 'js',
-      external = [],
-      paths,
-    }) =>
-      inputs.map((input) => ({
-        input,
-        plugins: [
-          ...plugins({
-            pkg,
-            minify,
-            // The icons are written as JSX. The classic transform keeps `react/jsx-runtime` out
-            // of the output, which React 16 doesn't have. The tsconfig is left out because its
-            // `jsx: react-jsx`, used for the tests, would override these options.
-            esbuildOptions: { tsconfig: false, jsx: 'transform', jsxFactory: 'createElement' },
-            licenseBannerExclude: format === 'esm' ? isNotLicenseChunk : undefined,
-          }),
-          // Make sure we emit "use client" directive to make it compatible with Next.js
-          preserveDirectives({
-            include: ['src/lucide-react.ts', 'src/DynamicIcon.ts'],
-            suppressPreserveModulesWarning: true,
-          }),
-        ],
-        external: ['react', 'prop-types', ...external],
-        output: {
-          name: packageName,
-          ...(preserveModules
-            ? {
-                dir: outputDir,
-                entryFileNames: entryFileNames ?? `[name].${extension}`,
-              }
-            : {
-                file: outputFile ?? `${outputDir}/${outputFileName}.${extension}`,
-              }),
-          paths,
-          format,
-          sourcemap: true,
-          preserveModules,
-          preserveModulesRoot: 'src',
-          globals: {
-            react: 'react',
-            'prop-types': 'PropTypes',
-          },
-        },
-      })),
-  )
-  .flat();
+      preserveModulesRoot: 'src',
+      globals: {
+        react: 'react',
+        'prop-types': 'PropTypes',
+      },
+    },
+  }),
+);
 
 export default [
   {
     input: 'src/types.ts',
-    output: { file: 'dist/lucide-types.d.ts', format: 'es' },
+    output: { file: 'dist/types.d.ts', format: 'es' },
     plugins: [dts(dtsOptions)],
   },
+  // These entries only exist as ES modules, so their types are `.d.mts`. Built together, they share
+  // the icon map and the common types instead of each including a copy. Every declaration file is
+  // named after its source module. The types are an entry too: they end up in the declarations of
+  // other libraries, so their file name can't contain a hash.
   {
-    input: 'src/lucide-icon.d.ts',
-    output: { file: 'dist/lucide-icon.d.mts', format: 'es' },
-    plugins: [dts(dtsOptions)],
-  },
-  {
-    input: 'src/dynamicIconImports.ts',
-    output: [
-      {
-        file: `dynamicIconImports.d.ts`,
-        format: 'es',
-      },
-      // Extra declaration file with .d.mts extension for better compatibility with ESM environments
-      {
-        file: `dynamicIconImports.d.mts`,
-        format: 'es',
-      },
-    ],
-    plugins: [dts(dtsOptions)],
-  },
-  {
-    input: 'src/dynamic.ts',
-    output: [
-      {
-        file: `dynamic.d.ts`,
-        format: 'es',
-      },
-      // Extra declaration file with .d.mts extension for better compatibility with ESM environments
-      {
-        file: `dynamic.d.mts`,
-        format: 'es',
-      },
-    ],
+    input: {
+      dynamic: 'src/dynamic.ts',
+      dynamicIconImports: 'src/dynamicIconImports.ts',
+      'lucide-icon': 'src/lucide-icon.d.ts',
+      types: 'src/types.ts',
+    },
+    output: {
+      dir: 'dist',
+      format: 'es',
+      entryFileNames: '[name].d.mts',
+    },
     plugins: [dts(dtsOptions)],
   },
   {

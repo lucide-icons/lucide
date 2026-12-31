@@ -82,6 +82,12 @@ const App = () => <Icon icon={Camera} />;
 
 `Camera.node` holds what `__iconNode` did.
 
+## Dynamic imports need `exports` support
+
+`lucide-react/dynamic` and `lucide-react/dynamicIconImports` keep their import paths, but their files moved from the package root to `dist`. They now resolve only through the `exports` field in `package.json`.
+
+Current bundlers and Node.js support this. In TypeScript, set `moduleResolution` to `bundler`, `node16` or `nodenext`. The older `node` (`node10`) setting ignores `exports` and no longer finds these two entries.
+
 ## New in v2
 
 - `renderShape` animates, replaces, wraps or hides a single shape of an icon. See [Animations](./advanced/animations.md).

@@ -35,12 +35,14 @@ test('a single icon resolves to its ESM module', () => {
 });
 
 test('the dynamic entries resolve with and without an extension', () => {
-  assert.equal(resolveImport('lucide-react/dynamic'), 'dynamic.mjs');
-  assert.equal(resolveRequire('lucide-react/dynamic'), 'dynamic.js');
-  assert.equal(resolveImport('lucide-react/dynamic.mjs'), 'dynamic.mjs');
-  assert.equal(resolveImport('lucide-react/dynamic.js'), 'dynamic.js');
-  assert.equal(resolveImport('lucide-react/dynamicIconImports'), 'dynamicIconImports.mjs');
-  assert.equal(resolveImport('lucide-react/dynamicIconImports.mjs'), 'dynamicIconImports.mjs');
+  for (const resolve of [resolveImport, resolveRequire]) {
+    for (const specifier of ['dynamic', 'dynamic.mjs', 'dynamic.js']) {
+      assert.equal(resolve(`lucide-react/${specifier}`), 'dist/esm/dynamic.mjs');
+    }
+    for (const specifier of ['dynamicIconImports', 'dynamicIconImports.mjs']) {
+      assert.equal(resolve(`lucide-react/${specifier}`), 'dist/esm/dynamicIconImports.mjs');
+    }
+  }
 });
 
 test('deep imports into dist and package.json keep resolving', () => {
