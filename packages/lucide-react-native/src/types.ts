@@ -20,6 +20,8 @@ export interface LucideProps extends SvgProps {
   height?: string | number;
   className?: string;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
   'data-testid'?: string;
 }
 

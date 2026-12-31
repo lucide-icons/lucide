@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createIcons, icons } from '../src/lucide';
 import { getOriginalSvg } from './helpers';
 
@@ -184,5 +184,44 @@ describe('createIcons', () => {
 
     const hasSvg = !!fragment.querySelector('svg.lucide-volume-2');
     expect(hasSvg).toBeTruthy();
+  });
+
+  it('should replace the lucide class with defaultClass', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2" class="own"></i>`;
+
+    createIcons({ icons, defaultClass: 'icon' });
+
+    expect(document.querySelector('svg')).toHaveAttribute('class', 'icon lucide-volume-2 own');
+
+    // The new `<svg>` keeps `data-lucide`, so a later call replaces it again.
+    createIcons({ icons, defaultClass: 'icon' });
+
+    expect([...document.querySelector('svg')!.classList].sort()).toEqual([
+      'icon',
+      'lucide-volume-2',
+      'own',
+    ]);
+  });
+
+  it('should leave out the lucide class when defaultClass is empty', () => {
+    document.body.innerHTML = `<i data-lucide="volume-2"></i>`;
+
+    createIcons({ icons, defaultClass: '' });
+
+    expect(document.querySelector('svg')).toHaveAttribute('class', 'lucide-volume-2');
+  });
+
+  it('should apply defaultClass inside templates and to the deprecated icon-name attribute', () => {
+    document.body.innerHTML = `<template><i data-lucide="house"></i></template><i icon-name="sun"></i>`;
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    createIcons({ icons, inTemplates: true, defaultClass: 'icon' });
+
+    const template = document.querySelector('template')!;
+
+    expect(template.content.querySelector('svg')?.getAttribute('class')).toBe('icon lucide-house');
+    expect(document.querySelector('svg')).toHaveAttribute('class', 'icon lucide-sun');
+
+    warn.mockRestore();
   });
 });

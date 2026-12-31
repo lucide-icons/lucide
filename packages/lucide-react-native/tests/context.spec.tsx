@@ -78,4 +78,38 @@ describe('Using LucideProvider', () => {
       'lucide lucide-house lucide-home provider-class icon-class',
     );
   });
+
+  it('should replace the lucide class with defaultClass', () => {
+    const { container } = render(
+      <div>
+        <House
+          defaultClass="icon"
+          className="own"
+        />
+        <House defaultClass="" />
+      </div>,
+    );
+    const icons = [...container.querySelectorAll('svg')];
+
+    expect(icons.map((icon) => icon.getAttribute('class'))).toEqual([
+      'icon lucide-house lucide-home own',
+      'lucide-house lucide-home',
+    ]);
+    expect(icons[0]).not.toHaveAttribute('defaultclass');
+  });
+
+  it('should use defaultClass from the provider unless the icon sets it', () => {
+    const { container } = render(
+      <LucideProvider defaultClass="provider-icon">
+        <House />
+        <House defaultClass="icon" />
+      </LucideProvider>,
+    );
+    const icons = [...container.querySelectorAll('svg')];
+
+    expect(icons.map((icon) => icon.getAttribute('class'))).toEqual([
+      'provider-icon lucide-house lucide-home',
+      'icon lucide-house lucide-home',
+    ]);
+  });
 });

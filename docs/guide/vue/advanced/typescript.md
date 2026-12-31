@@ -18,6 +18,7 @@ interface LucideProps {
   color?: string;
   strokeWidth?: number;
   nonScalingStroke?: boolean;
+  defaultClass?: string;
   [key: string]: any; // Any other SVG attributes
 }
 ```

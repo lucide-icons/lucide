@@ -8,6 +8,8 @@ export interface LucideGlobalContext {
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   class?: string;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
 }
 
 export const setLucideProps = (globalProps: LucideGlobalContext) =>

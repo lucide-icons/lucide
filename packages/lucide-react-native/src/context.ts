@@ -6,6 +6,7 @@ const LucideContext = createContext<{
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   className?: string;
+  defaultClass?: string;
 }>({
   size: 24,
   color: 'currentColor',
@@ -21,6 +22,7 @@ interface LucideProviderProps {
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   className?: string;
+  defaultClass?: string;
 }
 
 export function LucideProvider({
@@ -30,6 +32,7 @@ export function LucideProvider({
   strokeWidth,
   nonScalingStroke,
   className,
+  defaultClass,
 }: LucideProviderProps) {
   const value = useMemo(
     () => ({
@@ -38,8 +41,9 @@ export function LucideProvider({
       strokeWidth,
       nonScalingStroke,
       className,
+      defaultClass,
     }),
-    [size, color, strokeWidth, nonScalingStroke, className],
+    [size, color, strokeWidth, nonScalingStroke, className, defaultClass],
   );
 
   return createElement(LucideContext.Provider, { value }, children);

@@ -1,7 +1,7 @@
 import createElement from './createElement';
 import defaultAttributes from './defaultAttributes';
 import { Icons, SVGProps } from './types';
-import { hasA11yProp, mergeClasses, toPascalCase } from '@lucide/shared';
+import { getIconClassNames, hasA11yProp, mergeClasses, toPascalCase } from '@lucide/shared';
 
 export type CustomAttrs = { [attr: string]: unknown };
 
@@ -39,15 +39,19 @@ interface ReplaceElementOptions {
   nameAttr: string;
   icons: Icons;
   attrs: SVGProps;
+  defaultClass?: string;
 }
 
 /**
  * ReplaceElement, replaces the given element with the created icon.
  * @param {HTMLElement} element
- * @param {{ nameAttr: string, icons: object, attrs: object }} options: { nameAttr, icons, attrs }
+ * @param {{ nameAttr: string, icons: object, attrs: object, defaultClass?: string }} options: { nameAttr, icons, attrs, defaultClass }
  * @returns {Function}
  */
-const replaceElement = (element: Element, { nameAttr, icons, attrs }: ReplaceElementOptions) => {
+const replaceElement = (
+  element: Element,
+  { nameAttr, icons, attrs, defaultClass }: ReplaceElementOptions,
+) => {
   const iconName = element.getAttribute(nameAttr);
 
   if (iconName == null) return;
@@ -79,8 +83,7 @@ const replaceElement = (element: Element, { nameAttr, icons, attrs }: ReplaceEle
   const className = getClassNames(attrs);
 
   const classNames = mergeClasses(
-    'lucide',
-    `lucide-${iconName}`,
+    ...getIconClassNames({ name: iconName }, defaultClass),
     ...elementClassNames,
     ...className,
   );

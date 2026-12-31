@@ -8,6 +8,8 @@ interface LucideIconsContext {
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   class?: string;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
 }
 
 export function setLucideProps(props: LucideIconsContext) {

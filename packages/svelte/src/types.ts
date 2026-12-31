@@ -23,6 +23,8 @@ export type LucideProps = Attrs & {
   size?: number | string;
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
   children?: Snippet;
   title?: string;
 };

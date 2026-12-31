@@ -1,7 +1,7 @@
 import { render } from '@solidjs/testing-library';
 import { createSignal, flush } from 'solid-js';
 import { describe, expect, it } from 'vitest';
-import { House, LucideProvider } from '../src/lucide-solid';
+import { House, Icon, LucideProvider } from '../src/lucide-solid';
 
 describe('Using LucideProvider', () => {
   it('should render the icon with LucideProvider', () => {
@@ -99,7 +99,49 @@ describe('Using LucideProvider', () => {
 
     expect(IconComponent).toHaveAttribute(
       'class',
-      'lucide lucide-house lucide-home lucide-icon provider-class icon-class',
+      'lucide lucide-house lucide-home provider-class icon-class',
     );
+  });
+
+  it('should replace the lucide class with defaultClass', () => {
+    const [defaultClass, setDefaultClass] = createSignal<string | undefined>('icon');
+    const { container } = render(() => (
+      <House
+        defaultClass={defaultClass()}
+        class="own"
+      />
+    ));
+
+    expect(container.firstChild).toHaveAttribute('class', 'icon lucide-house lucide-home own');
+    expect(container.firstChild).not.toHaveAttribute('defaultclass');
+
+    // Solid adds and removes single classes on updates, so the order can change.
+    const getClasses = () => [...container.firstElementChild!.classList].sort();
+
+    setDefaultClass('');
+    flush();
+
+    expect(getClasses()).toEqual(['lucide-home', 'lucide-house', 'own']);
+
+    setDefaultClass(undefined);
+    flush();
+
+    expect(getClasses()).toEqual(['lucide', 'lucide-home', 'lucide-house', 'own']);
+  });
+
+  it('should use defaultClass from the provider unless the icon sets it', () => {
+    const { container } = render(() => (
+      <LucideProvider defaultClass="provider-icon">
+        <House />
+        <House defaultClass="icon" />
+        <Icon icon={{ name: 'custom', node: [] }} />
+      </LucideProvider>
+    ));
+
+    expect([...container.children].map((icon) => icon.getAttribute('class'))).toEqual([
+      'provider-icon lucide-house lucide-home',
+      'icon lucide-house lucide-home',
+      'provider-icon lucide-custom',
+    ]);
   });
 });

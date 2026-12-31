@@ -29,6 +29,12 @@ describe('Using Icon Component', () => {
 
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it('should render an icon without a name when defaultClass is empty', () => {
+    const { container } = render(Icon, { props: { iconNode: airVent, defaultClass: '' } });
+
+    expect(container.querySelector('svg')?.classList).toHaveLength(0);
+  });
 });
 
 describe('Icon Component Accessibility', () => {

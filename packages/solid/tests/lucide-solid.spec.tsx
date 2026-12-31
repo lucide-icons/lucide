@@ -77,13 +77,7 @@ describe('Using lucide icon components', () => {
     ));
     const svg = container.firstElementChild as SVGSVGElement;
 
-    expect([...svg.classList]).toEqual([
-      'lucide',
-      'lucide-droplet',
-      'lucide-icon',
-      'base',
-      'nested',
-    ]);
+    expect([...svg.classList]).toEqual(['lucide', 'lucide-droplet', 'base', 'nested']);
 
     setIsOpen(true);
     flush();

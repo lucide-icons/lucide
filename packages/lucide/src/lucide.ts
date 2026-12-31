@@ -8,6 +8,8 @@ export interface CreateIconsOptions {
   attrs?: SVGProps;
   root?: Element | Document | DocumentFragment;
   inTemplates?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` class is kept. */
+  defaultClass?: string;
 }
 
 /**
@@ -20,6 +22,7 @@ const createIcons = ({
   attrs = {},
   root = document,
   inTemplates,
+  defaultClass,
 }: CreateIconsOptions = {}) => {
   if (!Object.values(icons).length) {
     throw new Error(
@@ -33,7 +36,9 @@ const createIcons = ({
 
   const elementsToReplace = Array.from(root.querySelectorAll(`[${nameAttr}]`));
 
-  elementsToReplace.forEach((element) => replaceElement(element, { nameAttr, icons, attrs }));
+  elementsToReplace.forEach((element) =>
+    replaceElement(element, { nameAttr, icons, attrs, defaultClass }),
+  );
 
   if (inTemplates) {
     const templates = Array.from(root.querySelectorAll('template'));
@@ -45,6 +50,7 @@ const createIcons = ({
         attrs,
         root: template.content,
         inTemplates,
+        defaultClass,
       }),
     );
   }
@@ -57,7 +63,7 @@ const createIcons = ({
         '[Lucide] Some icons were found with the now deprecated icon-name attribute. These will still be replaced for backwards compatibility, but will no longer be supported in v1.0 and you should switch to data-lucide',
       );
       Array.from(deprecatedElements).forEach((element) =>
-        replaceElement(element, { nameAttr: 'icon-name', icons, attrs }),
+        replaceElement(element, { nameAttr: 'icon-name', icons, attrs, defaultClass }),
       );
     }
   }

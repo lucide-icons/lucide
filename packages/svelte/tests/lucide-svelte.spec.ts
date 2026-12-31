@@ -1,10 +1,11 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/svelte';
-import { Smile, Pen, Edit2 } from '../src/lucide-svelte.js';
+import { House, Smile, Pen, Edit2 } from '../src/lucide-svelte.js';
 import { __iconData, __iconNode } from '../src/icons/face-slightly-smiling.svelte';
 import TestSlots from './TestSlots.svelte';
 import TestSlotsTitle from './TestSlotsTitle.svelte';
 import ContextWrapper from './ContextWrapper.svelte';
+import DefaultClassWrapper from './DefaultClassWrapper.svelte';
 
 describe('Using lucide icon components', () => {
   afterEach(() => cleanup());
@@ -95,6 +96,28 @@ describe('Using lucide icon components', () => {
     expect(IconComponent).toHaveAttribute('height', '32');
     expect(IconComponent).toHaveAttribute('stroke', 'red');
     expect(IconComponent).toHaveAttribute('stroke-width', '1');
+  });
+
+  it('should replace the lucide class with defaultClass', async () => {
+    const { container, rerender } = render(House, { defaultClass: 'icon', class: 'own' });
+
+    expect(container.firstElementChild).toHaveAttribute(
+      'class',
+      'icon lucide-house lucide-home own',
+    );
+    expect(container.firstElementChild).not.toHaveAttribute('defaultclass');
+
+    await rerender({ defaultClass: '' });
+    expect(container.firstElementChild).toHaveAttribute('class', 'lucide-house lucide-home own');
+  });
+
+  it('should use defaultClass from the global props unless the icon sets it', () => {
+    const { container } = render(DefaultClassWrapper);
+
+    expect([...container.children].map((icon) => icon.getAttribute('class'))).toEqual([
+      'global-icon lucide-house lucide-home',
+      'icon lucide-house lucide-home',
+    ]);
   });
 });
 

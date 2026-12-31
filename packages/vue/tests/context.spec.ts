@@ -90,4 +90,39 @@ describe('Using lucide icon context', () => {
 
     expect(container.firstElementChild?.firstElementChild).not.toHaveAttribute('vector-effect');
   });
+
+  it.each(['defaultClass', 'default-class'])('should replace the lucide class with %s', (prop) => {
+    const { container } = render(House, { props: { [prop]: 'icon', class: 'own' } });
+
+    expect(container.firstElementChild).toHaveAttribute(
+      'class',
+      'icon lucide-house lucide-home own',
+    );
+    expect(container.firstElementChild).not.toHaveAttribute(prop);
+  });
+
+  it('should leave out the lucide class when defaultClass is empty', () => {
+    const { container } = render(House, { props: { defaultClass: '' } });
+
+    expect(container.firstElementChild).toHaveAttribute('class', 'lucide-house lucide-home');
+  });
+
+  it('should use defaultClass from the global props unless the icon sets it', () => {
+    const wrapper = defineComponent({
+      setup() {
+        setLucideProps({ defaultClass: 'global-icon' });
+        return () => h('div', [h(House), h(House, { defaultClass: 'icon' })]);
+      },
+    });
+
+    const { container } = render(wrapper);
+    const classNames = [...container.querySelectorAll('svg')].map((icon) =>
+      icon.getAttribute('class'),
+    );
+
+    expect(classNames).toEqual([
+      'global-icon lucide-house lucide-home',
+      'icon lucide-house lucide-home',
+    ]);
+  });
 });

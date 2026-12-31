@@ -87,6 +87,13 @@ export abstract class LucideIconBase {
   readonly nonScalingStroke = input(this.iconConfig.nonScalingStroke, {
     transform: (value: Nullable<boolean>) => value ?? this.iconConfig.nonScalingStroke,
   });
+  /**
+   * Replaces the `lucide` class. The `lucide-<name>` classes are kept.
+   * @default lucide
+   */
+  readonly defaultClass = input(this.iconConfig.defaultClass, {
+    transform: (value: Nullable<string>) => value ?? this.iconConfig.defaultClass,
+  });
 
   /**
    * @internal
@@ -101,6 +108,7 @@ export abstract class LucideIconBase {
           strokeWidth: this.strokeWidth(),
           nonScalingStroke: this.nonScalingStroke(),
           className: this.class() ?? undefined,
+          defaultClass: this.defaultClass(),
         })
       : null;
   });
@@ -177,6 +185,6 @@ export abstract class LucideIconBase {
    * @internal
    */
   protected readonly computedClass = computed(
-    () => this.computedAttributes()?.['class'] ?? 'lucide',
+    () => this.computedAttributes()?.['class'] ?? this.defaultClass(),
   );
 }

@@ -7,6 +7,7 @@ export interface LucideContextValue {
   strokeWidth?: number;
   nonScalingStroke?: boolean;
   class?: JSX.ClassValue;
+  defaultClass?: string;
 }
 
 export const LucideContext = createContext<LucideContextValue>({
@@ -24,6 +25,7 @@ interface LucideProviderProps {
   strokeWidth?: number;
   nonScalingStroke?: boolean;
   class?: JSX.ClassValue;
+  defaultClass?: string;
 }
 
 export function LucideProvider(props: LucideProviderProps) {

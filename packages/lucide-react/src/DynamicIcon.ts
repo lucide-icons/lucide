@@ -39,6 +39,7 @@ async function loadIcon(name: IconName) {
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {boolean} props.nonScalingStroke - Whether to use non scaling strokes
  * @param {string} props.className - The class name of the icon
+ * @param {string} props.defaultClass - Replaces the `lucide` class of the icon
  * @param {LucideShapeRenderer} props.renderShape - Animates, replaces, wraps or hides a shape
  * @param {ReactNode} props.children - Extra content, rendered after the shapes of the icon
  *

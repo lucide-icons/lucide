@@ -190,6 +190,37 @@ describe('LucideIconBase', () => {
       expect(svg.classList.contains('rotate-180')).toBe(false);
       expect(svg.classList.contains('active')).toBe(false);
     });
+    it('should replace the lucide class with defaultClass', () => {
+      const defaultClass = signal<string | null>('icon');
+      const iconFixture = TestBed.createComponent(LucideCircleCheck, {
+        inferTagName: true,
+        bindings: [inputBinding('defaultClass', defaultClass)],
+      });
+      const getClasses = () => [...iconFixture.nativeElement.classList].sort();
+      const iconClasses = ['lucide-check-circle-2', 'lucide-circle-check'];
+
+      iconFixture.detectChanges();
+      expect(getClasses()).toEqual(['icon', ...iconClasses]);
+
+      defaultClass.set('');
+      iconFixture.detectChanges();
+      expect(getClasses()).toEqual(iconClasses);
+
+      defaultClass.set(null);
+      iconFixture.detectChanges();
+      expect(getClasses()).toEqual(['lucide', ...iconClasses]);
+    });
+    it('should use defaultClass from the config', () => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [provideLucideConfig({ defaultClass: 'global-icon' })],
+      });
+      const hostFixture = TestBed.createComponent(ClassHostComponent);
+      hostFixture.detectChanges();
+      const svg = hostFixture.nativeElement.querySelector('svg');
+      expectSvgClasses(['global-icon', 'custom-icon', 'lucide-circle-check'], svg);
+      expect(svg.classList.contains('lucide')).toBe(false);
+    });
   });
 
   describe('color', () => {

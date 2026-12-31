@@ -12,6 +12,7 @@ export const LOCAL_PROP_KEYS = [
   'strokeWidth',
   'children',
   'class',
+  'defaultClass',
   'icon',
   'iconNode',
   'nonScalingStroke',
@@ -37,6 +38,7 @@ export const getIconBuildParams = (
   height: props.height ?? props.size ?? globalProps.size,
   strokeWidth: props.strokeWidth ?? globalProps.strokeWidth,
   nonScalingStroke: props.nonScalingStroke ?? globalProps.nonScalingStroke,
+  defaultClass: props.defaultClass ?? globalProps.defaultClass,
   hasA11yProp: hasA11yProp(rest),
   attributes: rest,
 });

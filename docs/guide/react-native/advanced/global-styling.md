@@ -25,4 +25,4 @@ const App = () => (
 );
 ```
 
-This will apply the `color`, `size` and `strokeWidth` props to all icons that are children of the `LucideProvider`.
+This will apply the `color`, `size` and `strokeWidth` props to all icons that are children of the `LucideProvider`. You can also set `nonScalingStroke`, `className` and `defaultClass`.

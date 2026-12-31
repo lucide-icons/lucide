@@ -11,7 +11,8 @@ import type { LucideProps, SVGAttributes } from './types';
  * Components.
  *
  * @param props The props passed to the icon, without `ref`.
- * @param iconClassName The class names of the icon itself, such as `lucide lucide-camera`.
+ * @param iconClassName The class names of the icon itself, such as `lucide lucide-camera`. It
+ * always starts with `lucide`, which `defaultClass` replaces.
  * @param viewBox The view box of the icon.
  */
 export default function getIconProps(
@@ -23,6 +24,7 @@ export default function getIconProps(
     strokeWidth,
     nonScalingStroke,
     className,
+    defaultClass,
     renderShape,
     children,
     ...rest
@@ -32,6 +34,11 @@ export default function getIconProps(
 ) {
   const defaults = getLucideProps();
   const defaultSize = defaults.size ?? defaultAttributes.width;
+  const baseClass = defaultClass ?? defaults.defaultClass;
+  const ownClassName =
+    baseClass == null
+      ? iconClassName
+      : mergeClasses(baseClass, iconClassName.slice('lucide'.length)) || undefined;
 
   const attributes: SVGAttributes = {
     ...defaultAttributes,
@@ -42,8 +49,8 @@ export default function getIconProps(
     strokeWidth: strokeWidth ?? defaults.strokeWidth ?? defaultAttributes.strokeWidth,
     className:
       className || defaults.className
-        ? mergeClasses(iconClassName, defaults.className, className)
-        : iconClassName,
+        ? mergeClasses(ownClassName, defaults.className, className)
+        : ownClassName,
     ...(!hasA11yProp(rest) && { 'aria-hidden': 'true' }),
     ...rest,
   };

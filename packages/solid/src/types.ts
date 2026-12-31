@@ -24,6 +24,8 @@ export interface LucideProps extends SVGAttributes {
   color?: string;
   strokeWidth?: string | number;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
 }
 
 export type LucideIcon = (props: LucideProps) => JSX.Element;

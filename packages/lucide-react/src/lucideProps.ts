@@ -5,6 +5,8 @@ export type LucideGlobalProps = {
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   className?: string;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
 };
 
 // The defaults live on `globalThis`, not in this module. A runtime can load this module more than

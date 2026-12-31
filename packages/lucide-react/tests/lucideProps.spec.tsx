@@ -85,6 +85,52 @@ describe('Using setLucideProps', () => {
     );
   });
 
+  it('should replace the lucide class with defaultClass', () => {
+    const { container } = render(
+      <House
+        defaultClass="icon"
+        className="own"
+      />,
+    );
+
+    expect(container.firstChild).toHaveAttribute('class', 'icon lucide-house lucide-home own');
+    expect(container.firstChild).not.toHaveAttribute('defaultclass');
+  });
+
+  it('should use defaultClass from the global props unless the icon sets it', () => {
+    setLucideProps({ defaultClass: 'global-icon' });
+
+    const { container, rerender } = render(<House />);
+    expect(container.firstChild).toHaveAttribute('class', 'global-icon lucide-house lucide-home');
+
+    rerender(<House defaultClass="icon" />);
+    expect(container.firstChild).toHaveAttribute('class', 'icon lucide-house lucide-home');
+  });
+
+  it('should leave out the lucide class when defaultClass is empty', () => {
+    const { container, rerender } = render(<House defaultClass="" />);
+    expect(container.firstChild).toHaveAttribute('class', 'lucide-house lucide-home');
+
+    rerender(
+      <Icon
+        iconNode={airVent}
+        defaultClass=""
+      />,
+    );
+    expect(container.firstChild).not.toHaveAttribute('class');
+  });
+
+  it('should apply defaultClass to the Icon component', () => {
+    const { container } = render(
+      <Icon
+        icon={{ name: 'air-vent', node: airVent }}
+        defaultClass="icon"
+      />,
+    );
+
+    expect(container.firstChild).toHaveAttribute('class', 'icon lucide-air-vent');
+  });
+
   it('should apply the global props to the Icon component', () => {
     setLucideProps({ size: 48, color: 'red', nonScalingStroke: true });
 

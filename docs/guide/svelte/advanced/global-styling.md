@@ -34,6 +34,8 @@ setLucideProps({
 });
 ```
 
+You can also set `nonScalingStroke`, `class` and `defaultClass`.
+
 ## Style by using CSS
 
 Styling icons is easy to accomplish using CSS.

@@ -19,7 +19,7 @@ We recommend using CSS for global styling, as it is the most straightforward app
 
 Lucide Angular provides the `provideLucideConfig` provider to set default properties for all icons.
 
-You can define global defaults (such as `size`, `color`, or `strokeWidth`) while still allowing individual icons to override them through inputs.
+You can define global defaults (such as `size`, `color`, `strokeWidth`, or `defaultClass`) while still allowing individual icons to override them through inputs.
 
 Register the provider in your application configuration or in a top-level component:
 

@@ -262,6 +262,17 @@ describe('LucideDynamicIcon', () => {
       expectSvgClasses(['lucide']);
       expect(fixture.nativeElement.classList.contains('lucide-demo')).toBe(false);
     });
+    it('should keep defaultClass when there is no icon', () => {
+      const iconFixture = TestBed.createComponent(LucideDynamicIcon, {
+        inferTagName: true,
+        bindings: [
+          inputBinding('lucideIcon', () => null),
+          inputBinding('defaultClass', () => 'icon'),
+        ],
+      });
+      iconFixture.detectChanges();
+      expect([...iconFixture.nativeElement.classList]).toEqual(['icon']);
+    });
   });
 
   describe('content projection', () => {

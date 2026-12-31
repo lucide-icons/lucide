@@ -62,7 +62,9 @@ To customize the appearance of an icon, you can use the following props:
 | `color`            | _string_  | currentColor |
 | `stroke-width`     | _number_  | 2            |
 | `nonScalingStroke` | _boolean_ | false        |
-| `default-class`    | _string_  | lucide-icon  |
+| `defaultClass`     | _string_  | lucide       |
+
+Every icon has the `lucide` class and a `lucide-<icon-name>` class, which you can use to style icons with CSS. `defaultClass` replaces the `lucide` class.
 
 ### Applying props
 

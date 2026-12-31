@@ -47,6 +47,8 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     'non-scaling-stroke': nonScalingStrokeKebabCase,
     strokeWidth,
     'stroke-width': strokeWidthKebabCase,
+    defaultClass,
+    'default-class': defaultClassKebabCase,
     size,
     width = size,
     height = size,
@@ -61,6 +63,7 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     strokeWidth: contextStrokeWidth = 2,
     nonScalingStroke: contextNonScalingStroke = false,
     class: contextClass = '',
+    defaultClass: contextDefaultClass,
   } = useLucideProps();
 
   const isNonScalingStroke = resolveBooleanProp(
@@ -80,6 +83,7 @@ const Icon: FunctionalComponent<LucideProps & IconProps> = (
     strokeWidth: strokeWidth ?? strokeWidthKebabCase ?? contextStrokeWidth,
     nonScalingStroke: isNonScalingStroke,
     className: contextClass,
+    defaultClass: defaultClass ?? defaultClassKebabCase ?? contextDefaultClass,
     hasA11yProp: hasA11yProp(props),
     attributes: props,
   });

@@ -6,6 +6,7 @@ const LucideContext = createContext<{
   strokeWidth?: number;
   nonScalingStroke?: boolean;
   class?: string;
+  defaultClass?: string;
 }>({
   size: 24,
   color: 'currentColor',
@@ -21,6 +22,7 @@ interface LucideProviderProps {
   strokeWidth?: number;
   nonScalingStroke?: boolean;
   class?: string;
+  defaultClass?: string;
 }
 
 export function LucideProvider({
@@ -30,6 +32,7 @@ export function LucideProvider({
   strokeWidth,
   nonScalingStroke,
   class: className,
+  defaultClass,
 }: LucideProviderProps) {
   const value = {
     size,
@@ -37,6 +40,7 @@ export function LucideProvider({
     strokeWidth,
     nonScalingStroke,
     class: className,
+    defaultClass,
   };
 
   return <LucideContext.Provider value={value}>{children}</LucideContext.Provider>;

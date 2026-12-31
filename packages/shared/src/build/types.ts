@@ -47,6 +47,12 @@ export type LucideBuildParams<TProps extends Record<string, unknown> = SVGProps>
    */
   className?: string;
   /**
+   * Replaces the `lucide` class on the SVG element. The `lucide-<name>` classes are kept.
+   *
+   * @default 'lucide'
+   */
+  defaultClass?: string;
+  /**
    * Include default Lucide classes on the SVG element.
    *
    * @default true

@@ -45,6 +45,7 @@ const toNativeSvgAttributes = (attributes: Record<string, unknown>) => {
  * @param {number} props.size - The size of the icon
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {string} props.className - The class name of the icon
+ * @param {string} props.defaultClass - Replaces the `lucide` class of the icon
  * @param {LucideIconNode[]} props.children - The children of the icon
  * @param {LucideIconNode[]} props.iconNode - The icon node of the icon
  *
@@ -59,6 +60,7 @@ const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
       height = size,
       strokeWidth,
       nonScalingStroke,
+      defaultClass,
       children,
       iconNode = [],
       icon = {
@@ -77,6 +79,7 @@ const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
       nonScalingStroke: contextNonScalingStroke = false,
       color: contextColor = 'currentColor',
       className: contextClass = '',
+      defaultClass: contextDefaultClass,
     } = useLucideContext() ?? {};
 
     const hasAccessibleProp = hasA11yProp(rest);
@@ -87,6 +90,7 @@ const Icon = forwardRef<SVGSVGElement, IconComponentProps>(
       height: height ?? size ?? contextSize,
       strokeWidth: strokeWidth ?? contextStrokeWidth,
       nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
+      defaultClass: defaultClass ?? contextDefaultClass,
       className: mergeClasses(contextClass, className),
       hasA11yProp: hasAccessibleProp,
       attributes: rest,

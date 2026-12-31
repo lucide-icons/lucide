@@ -10,6 +10,7 @@ const {
   height,
   'stroke-width': strokeWidth = 2,
   nonScalingStroke = false,
+  defaultClass,
   iconNode = [],
   icon = {
     node: iconNode,
@@ -27,6 +28,7 @@ const [, builtIconAttributes, builtIconNode = []] = buildLucideIconNode(icon, {
   strokeWidth,
   nonScalingStroke,
   ...(className !== undefined && { className }),
+  ...(defaultClass !== undefined && { defaultClass }),
   hasA11yProp: hasA11yProp(rest),
 });
 

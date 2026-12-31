@@ -32,6 +32,11 @@ export interface LucideConfig {
    * ```
    */
   nonScalingStroke: boolean;
+  /**
+   * Replaces the `lucide` class. The `lucide-<name>` classes are kept.
+   * @default lucide
+   */
+  defaultClass: string;
 }
 
 /**
@@ -42,6 +47,7 @@ export const lucideDefaultConfig: LucideConfig = {
   size: 24,
   strokeWidth: 2,
   nonScalingStroke: false,
+  defaultClass: 'lucide',
 };
 
 /**

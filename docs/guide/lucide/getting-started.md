@@ -90,6 +90,7 @@ In the `createIcons` function you can pass some extra parameters:
 - you can pass `attrs` to pass additional custom attributes, for instance CSS classes or stroke options.
 - you can pass `root` to provide a custom DOM element the icons should be replaced in (useful when manipulating small sections of a large DOM or elements in the shadow DOM)
 - you can pass `inTemplates: true` to also replace icons inside `<template>` tags.
+- you can pass `defaultClass` to replace the `lucide` class that every icon gets (default is `lucide`). The `lucide-<icon-name>` class is kept.
 
 Here is a full example:
 
@@ -104,7 +105,8 @@ createIcons({
   },
   nameAttr: 'data-lucide', // attribute for the icon name.
   root: element, // DOM element to replace icons in.
-  inTemplates: true // Also replace icons inside <template> tags.
+  inTemplates: true, // Also replace icons inside <template> tags.
+  defaultClass: 'icon' // Replaces the `lucide` class.
 });
 ```
 

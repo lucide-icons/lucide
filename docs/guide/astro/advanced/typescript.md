@@ -19,6 +19,7 @@ interface LucideProps extends SVGAttributes<SVGSVGElement> {
   size?: number | string;
   'stroke-width'?: number | string;
   nonScalingStroke?: boolean;
+  defaultClass?: string;
   [key: string]: any; // Any other SVG attributes
 }
 ```

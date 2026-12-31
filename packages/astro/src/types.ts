@@ -12,6 +12,8 @@ export type LucideProps = SVGAttributes & {
   size?: number | string;
   'stroke-width'?: number | string;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
   class?: string;
   title?: string;
 };

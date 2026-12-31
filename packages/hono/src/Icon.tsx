@@ -25,6 +25,7 @@ type IconComponentProps = LucideProps &
  * @param {number} props.strokeWidth - The stroke width of the icon
  * @param {boolean} props.nonScalingStroke - Whether to use non scaling strokes
  * @param {string} props.class - The class name of the icon
+ * @param {string} props.defaultClass - Replaces the `lucide` class of the icon
  * @param {LucideIconNode[]} props.children - The children of the icon
  * @param {LucideIconNode[]} props.iconNode - The icon node of the icon
  *
@@ -37,6 +38,7 @@ const Icon = ({
   height,
   strokeWidth,
   nonScalingStroke,
+  defaultClass,
   children,
   iconNode = [],
   icon = {
@@ -53,6 +55,7 @@ const Icon = ({
     nonScalingStroke: contextNonScalingStroke = false,
     color: contextColor = 'currentColor',
     class: contextClass = '',
+    defaultClass: contextDefaultClass,
   } = useLucideContext() ?? {};
 
   const [name, svgAttributes, builtIconNode = []] = buildLucideIconNode(icon, {
@@ -61,6 +64,7 @@ const Icon = ({
     height: height ?? size ?? contextSize,
     strokeWidth: strokeWidth ?? contextStrokeWidth,
     nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
+    defaultClass: defaultClass ?? contextDefaultClass,
     className: mergeClasses(contextClass, typeof classes === 'string' ? classes : ''),
     hasA11yProp: hasA11yProp(rest),
     attributes: rest,

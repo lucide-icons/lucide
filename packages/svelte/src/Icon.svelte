@@ -3,7 +3,6 @@
   import type {IconProps} from './types.js';
   import {hasA11yProp} from './utils/hasA11yProp.js';
   import {getLucideContext} from './context.js';
-  import {mergeClasses} from './utils/mergeClasses.js';
 
   const globalProps = getLucideContext() ?? {};
 
@@ -14,6 +13,7 @@
     height = size,
     strokeWidth = globalProps.strokeWidth ?? 2,
     nonScalingStroke = globalProps.nonScalingStroke ?? false,
+    defaultClass = globalProps.defaultClass,
     iconNode = [],
     icon = {
       node: iconNode,
@@ -36,8 +36,8 @@
         height,
         strokeWidth,
         nonScalingStroke,
-        // @TODO: maybe drop the extra `lucide-icon` class altogether.
-        className: mergeClasses('lucide-icon', globalProps.class),
+        className: globalProps.class,
+        defaultClass,
         hasA11yProp: hasAccessibleProp,
         attributes: props,
       },
@@ -46,7 +46,7 @@
 
   const iconAttributes = $derived({
     ...svgAttributes,
-    class: [...svgAttributes.class.split(' '), propsClass],
+    class: [svgAttributes.class, propsClass],
   });
 </script>
 

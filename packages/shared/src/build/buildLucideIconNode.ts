@@ -24,7 +24,7 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
   const className =
     params.includeDefaultClasses === false
       ? mergeClasses(...classNamesFromClassName)
-      : mergeClasses(...getIconClassNames(icon), ...classNamesFromClassName);
+      : mergeClasses(...getIconClassNames(icon, params.defaultClass), ...classNamesFromClassName);
 
   const attributes = {
     ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {

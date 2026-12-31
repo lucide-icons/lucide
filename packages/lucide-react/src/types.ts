@@ -88,6 +88,8 @@ type ElementAttributes = RefAttributes<SVGSVGElement> & SVGAttributes;
 export interface LucideProps extends ElementAttributes {
   size?: string | number;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
   /**
    * Called for every shape of the icon, to animate, replace, wrap or hide it. The `children` of the
    * icon are not passed to it.

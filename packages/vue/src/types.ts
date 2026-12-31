@@ -9,6 +9,9 @@ export interface LucideProps extends Partial<SVGAttributes> {
   strokeWidth?: number | string;
   nonScalingStroke?: boolean;
   'non-scaling-stroke'?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
+  'default-class'?: string;
 }
 
 export type LucideIconNode = SharedLucideIconNode;

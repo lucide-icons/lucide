@@ -71,6 +71,9 @@ To customize the appearance of an icon, you can use the following props:
 | `color`            | *string*  | currentColor |
 | `strokeWidth`      | *number*  | 2            |
 | `nonScalingStroke` | *boolean* | false        |
+| `defaultClass`     | *string*  | lucide       |
+
+Every icon has the `lucide` class and a `lucide-<icon-name>` class, which you can use to style icons with CSS. `defaultClass` replaces the `lucide` class.
 
 Because icons render as SVG elements, all standard SVG attributes can also be applied as props. See the list of SVG Presentation Attributes on [MDN](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/Presentation).
 

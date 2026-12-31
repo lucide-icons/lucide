@@ -20,6 +20,8 @@ export interface LucideProps extends Partial<Omit<SVGAttributes, 'ref' | 'size'>
   height?: string | number;
   strokeWidth?: string | number;
   nonScalingStroke?: boolean;
+  /** Replaces the `lucide` class. The `lucide-<name>` classes are kept. */
+  defaultClass?: string;
 }
 
 export type LucideIcon = FunctionComponent<LucideProps>;

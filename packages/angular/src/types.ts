@@ -21,6 +21,7 @@ interface LucideIconProps {
   color: Signal<Nullable<string>>;
   strokeWidth: Signal<Nullable<number | string>>;
   nonScalingStroke: Signal<Nullable<boolean>>;
+  defaultClass: Signal<Nullable<string>>;
 }
 
 /**

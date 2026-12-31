@@ -139,4 +139,17 @@ describe('Using lucide icon components', () => {
 
     expect(container.innerHTML).toMatchSnapshot();
   });
+
+  it('should replace the lucide class with defaultClass', async () => {
+    const { container } = await render(Pen, {
+      props: { defaultClass: 'icon', class: 'own' },
+    });
+    const { container: emptyContainer } = await render(Pen, { props: { defaultClass: '' } });
+
+    expect(container.firstElementChild).toHaveClass('icon', 'lucide-pen', 'own');
+    expect(container.firstElementChild).not.toHaveClass('lucide');
+    expect(container.firstElementChild).not.toHaveAttribute('defaultclass');
+    expect(emptyContainer.firstElementChild).toHaveClass('lucide-pen');
+    expect(emptyContainer.firstElementChild).not.toHaveClass('lucide');
+  });
 });

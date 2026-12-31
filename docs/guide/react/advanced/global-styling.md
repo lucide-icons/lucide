@@ -35,7 +35,7 @@ setLucideProps({
 const App = () => <Home />;
 ```
 
-This will apply the `color`, `size` and `strokeWidth` props to all icons. You can also set `nonScalingStroke` and `className`.
+This will apply the `color`, `size` and `strokeWidth` props to all icons. You can also set `nonScalingStroke`, `className` and `defaultClass`.
 
 Props that are passed to an icon override the global props.
 
