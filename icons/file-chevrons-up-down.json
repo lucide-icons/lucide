@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:file",
+    "AeonSake"
+  ],
+  "use-cases": [
+    "Decompressing a file",
+    "Extracting the contents of a zip file"
+  ],
+  "tags": [
+    "$extends:file",
+    "$group:expand",
+    "decompress",
+    "uncompress",
+    "unzip",
+    "unpack",
+    "extract",
+    "inflate"
+  ],
+  "categories": [
+    "$extends:file"
+  ]
+}
