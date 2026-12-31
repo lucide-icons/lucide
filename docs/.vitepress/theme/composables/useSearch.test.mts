@@ -103,3 +103,25 @@ test('keeps separate search instances independent', () => {
   assert.deepEqual(secondResults.value, second.value);
   assert.deepEqual(firstResults.value, first.value);
 });
+
+test('puts the exact icon name before metadata matches and preserves their order', () => {
+  const icons = shallowRef([
+    { name: 'save-plus', tags: [] },
+    { name: 'save-check', tags: ['save', 'save-check', 'saved', 'save-success'] },
+    { name: 'save', tags: ['floppy disk'] },
+  ]);
+  const query = ref('save');
+  const results = useSearch(query, icons, [
+    { name: 'name', weight: 3 },
+    { name: 'aliases', weight: 8 },
+    { name: 'tags', weight: 2 },
+    { name: 'categories', weight: 1 },
+  ]);
+
+  const names = () => results.value.map((icon) => icon.name);
+  assert.deepEqual(names(), ['save', 'save-check', 'save-plus']);
+  query.value = '  SAVE  ';
+  assert.deepEqual(names(), ['save', 'save-check', 'save-plus']);
+  query.value = 'sav';
+  assert.deepEqual(names(), ['save-check', 'save-plus', 'save']);
+});

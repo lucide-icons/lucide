@@ -7,16 +7,11 @@
   "tags": [
     "$extends:file",
     "$extends:sliders-horizontal",
-    "cogged",
-    "gear",
-    "mechanical",
-    "machinery",
     "configuration",
     "preferences",
     "system",
     "admin",
-    "edit",
-    "executable"
+    "edit"
   ],
   "categories": [
     "$extends:file",

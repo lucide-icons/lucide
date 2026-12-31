@@ -23,6 +23,6 @@
     "bleed"
   ],
   "categories": [
-    "layout"
+    "$extends:panel-top"
   ]
 }

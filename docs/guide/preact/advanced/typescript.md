@@ -1,12 +1,12 @@
 ---
-title: Typescript - Preact
+title: TypeScript - Preact
 description: Learn about the different types exported by the `lucide-preact` package and how to use them in your Preact application.
 ---
 
 # TypeScript
 
 List of exported types from the `lucide-preact` package.
-These can be used to type your components when using Lucide icons in a TypeScript React project
+These can be used to type your components when using Lucide icons in a TypeScript Preact project.
 
 ## `LucideProps`
 
@@ -43,11 +43,7 @@ export default WrapIcon;
 
 ## `LucideIcon`
 
-Type for individual icon components.
-
-```ts
-type LucideIcon = React.FC<LucideProps>;
-```
+`LucideIcon` is the type of an individual icon component. In Preact, it is defined as `FunctionComponent<LucideProps>`.
 
 ### Using `LucideIcon`
 

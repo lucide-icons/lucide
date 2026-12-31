@@ -14,8 +14,6 @@
     "mute"
   ],
   "categories": [
-    "connectivity",
-    "devices",
-    "communication"
+    "$extends:phone"
   ]
 }

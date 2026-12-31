@@ -1,12 +1,12 @@
 ---
-title: Typescript - React Native
+title: TypeScript - React Native
 description: Learn about the different types exported by the `lucide-react-native` package and how to use them in your React Native application.
 ---
 
 # TypeScript Support
 
 List of exported types from the `lucide-react-native` package.
-These can be used to type your components when using Lucide icons in a TypeScript React project
+These can be used to type your components when using Lucide icons in a TypeScript React Native project.
 
 ## `LucideProps`
 
@@ -42,29 +42,27 @@ export default WrapIcon;
 
 ## `LucideIcon`
 
-Type for individual icon components.
-
-```ts
-type LucideIcon = React.FC<LucideProps>;
-```
+`LucideIcon` is the type of an individual icon component. In React Native, it is defined as `ForwardRefExoticComponent<LucideProps>`.
 
 ### Using `LucideIcon`
 
 You can use the `LucideIcon` type when you need to work with icon components directly.
 
 ```tsx
+import { Pressable } from 'react-native';
 import { type LucideIcon } from 'lucide-react-native';
 
 interface ButtonProps {
   icon: LucideIcon;
   label: string;
+  onPress: () => void;
 }
 
-const IconButton = ({ icon: Icon, label }: ButtonProps) => {
+const IconButton = ({ icon: Icon, label, onPress }: ButtonProps) => {
   return (
-    <button aria-label={label}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
       <Icon size={16} />
-    </button>
+    </Pressable>
   );
 };
 

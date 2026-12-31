@@ -3,6 +3,7 @@ import { computed, useSlots } from 'vue';
 import { copy } from '../../../data/iconNodes';
 import Icon from '@lucide/vue/src/Icon';
 import useConfetti from '../../composables/useConfetti';
+import writeToClipboard from '../../utils/writeToClipboard';
 const { animate, confetti } = useConfetti();
 const slots = useSlots();
 
@@ -12,10 +13,8 @@ const copiedText = computed(() => {
   return typeof children === 'string' ? children : '';
 });
 
-function copyText() {
-  navigator.clipboard.writeText(copiedText.value);
-
-  confetti();
+async function copyText() {
+  if (await writeToClipboard(copiedText.value)) confetti();
 }
 </script>
 

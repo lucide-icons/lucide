@@ -1,0 +1,40 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ScarletBytesDev",
+    "karsa-mistmere"
+  ],
+  "use-cases": [
+    "Browsing fabric, vinyl, or carpet sold by the meter in an online store",
+    "Selecting an upholstery or covering material in a furniture design tool",
+    "Calculating the yardage needed for a sewing or tailoring project",
+    "Tracking remaining rolls of raw material in a warehouse inventory",
+    "Choosing the media loaded into a large-format printer or vinyl cutter"
+  ],
+  "tags": [
+    "fabric",
+    "textile",
+    "textiles",
+    "cloth",
+    "bolt",
+    "yardage",
+    "sewing",
+    "tailoring",
+    "upholstery",
+    "drapery",
+    "inventory",
+    "stock",
+    "supply",
+    "vinyl",
+    "carpet",
+    "flooring",
+    "wallpaper",
+    "leather",
+    "foil",
+    "media"
+  ],
+  "categories": [
+    "design",
+    "shopping"
+  ]
+}
