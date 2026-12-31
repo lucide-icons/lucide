@@ -18,7 +18,10 @@
     "battery status",
     "power level",
     "diagnostic",
-    "troubleshooting"
+    "troubleshooting",
+    "capacity",
+    "charge indicator",
+    "battery monitor"
   ],
   "categories": [
     "$extends:battery"
