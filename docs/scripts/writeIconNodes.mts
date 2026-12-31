@@ -19,7 +19,6 @@ if (!fs.existsSync(iconNodesDirectory)) {
 }
 
 const iconIndexFile = path.resolve(iconNodesDirectory, `index.ts`);
-const iconIndexFileImports = [];
 const iconIndexFileNodes = [];
 const iconIndexFileExports = [];
 const iconIndexFileDefaultExports = [];
@@ -32,11 +31,10 @@ const writeIconFiles = Object.entries(icons).map(async ([iconName, { children }]
   const output = JSON.stringify(iconNode, null, 2);
   await fs.promises.writeFile(location, output, 'utf-8');
 
-  iconIndexFileImports.push(
-    `import ${toCamelCase(iconName)}Json from './${iconName}.node.json' with { type: "json" };`,
-  );
+  // Not imported from the .node.json files: the icon details import those as well, and the bundler
+  // then puts every icon in the chunk that all pages load.
   iconIndexFileNodes.push(
-    `const ${toCamelCase(iconName)}Node = ${toCamelCase(iconName)}Json as IconNode;`,
+    `const ${toCamelCase(iconName)}Node: IconNode = ${JSON.stringify(iconNode)};`,
   );
   iconIndexFileExports.push(`  ${toCamelCase(iconName)}Node as ${toCamelCase(iconName)},`);
   iconIndexFileDefaultExports.push(`  '${iconName}': ${toCamelCase(iconName)}Node,`);
@@ -48,7 +46,6 @@ try {
     iconIndexFile,
     `\
 import type { IconNode } from '../../theme/types.ts';
-${iconIndexFileImports.join('\n')}
 
 ${iconIndexFileNodes.join('\n')}
 
