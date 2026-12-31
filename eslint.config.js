@@ -86,6 +86,7 @@ export default defineConfig([
             '**/scripts/**',
             'eslint.config.js',
             'packages/**/tests/**',
+            'integrations/**/*.config.js',
           ],
         },
       ],

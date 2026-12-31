@@ -59,6 +59,8 @@ catalog:
   '@openpanel/web': ^1.5.0
   '@preact/preset-vite': ^2.10.6
   '@react-email/components': 1.0.12
+  '@react-native/babel-preset': ^0.89.1
+  '@react-native/metro-config': ^0.89.1
   '@react-router/dev': 8.5.5
   '@react-router/node': 8.5.5
   '@react-router/serve': 8.5.5
@@ -131,6 +133,7 @@ catalog:
   lodash-es: ^4.18.1
   markdown-it: ^15.2.1
   markdown-it-container: ^4.0.0
+  metro: ^0.88.2
   minimist: ^1.2.8
   motion-v: 2.15.0
   next: 16.5.3
@@ -150,6 +153,7 @@ catalog:
   react-dom: 19.3.1
   react-native: ^0.89.1
   react-native-svg: ^15.16.1
+  react-native-web: ^0.22.0
   react-router: 8.5.5
   resend: ^6.51.2
   rollup: ^5.2.1
@@ -200,6 +204,8 @@ catalog:
   zod: ^4.6.7
 
 catalogs:
+  react-native:
+    '@babel/core': ^7.29.21
   solid1:
     '@solidjs/meta': 0.29.8
     '@solidjs/router': 1.0.3

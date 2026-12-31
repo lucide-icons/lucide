@@ -17,7 +17,9 @@ stats
 *.log
 *.tsbuildinfo
 packages/angular/.angular
+integrations/**/.angular
 integrations/**/.react-router
+integrations/**/.vitest
 integrations/**/.vitest-attachments
 integrations/**/__screenshots__
 integrations/**/.output
