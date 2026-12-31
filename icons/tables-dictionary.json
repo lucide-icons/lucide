@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "colebemis",
+    "zenoamaro",
+    "ericfennis",
+    "csandman",
+    "mittalyashu",
+    "danielbayley",
+    "karsa-mistmere",
+    "jguddas",
+    "michaelsogos"
+  ],
+  "use-cases": [
+    "Managing multiple lookup tables in reference-data settings",
+    "Browsing collections of dictionary or taxonomy tables"
+  ],
+  "tags": [
+    "$extends:table",
+    "multiple",
+    "copy",
+    "lookup",
+    "vocabulary",
+    "taxonomy",
+    "glossary"
+  ],
+  "categories": [
+    "$extends:table",
+    "development"
+  ]
+}
