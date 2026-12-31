@@ -3,7 +3,7 @@ import { useRouter, type Router } from 'vitepress';
 import { SELECTED_PARAM, getDrawerIconName, toHref } from '../utils/iconDrawerUrl';
 
 // Below this width there is no room for the drawer, icons open their detail page instead.
-export const DRAWER_MEDIA_QUERY = '(min-width: 53.75rem)';
+const DRAWER_MEDIA_QUERY = '(min-width: 53.75rem)';
 
 const OVERVIEW_PATH = '/icons/';
 const OVERVIEW_PATHS = [OVERVIEW_PATH, '/icons/categories'];
@@ -11,7 +11,7 @@ const OVERVIEW_PATHS = [OVERVIEW_PATH, '/icons/categories'];
 // Shared by the overview pages and the router hook. Only changes in the browser.
 const activeIconName = ref<string | null>(null);
 
-const canShowDrawer = () => window.matchMedia(DRAWER_MEDIA_QUERY).matches;
+export const canShowDrawer = () => window.matchMedia(DRAWER_MEDIA_QUERY).matches;
 
 /**
  * Swaps the current page for the icons overview with the drawer open. The URL passes through

@@ -224,7 +224,7 @@ function handleCloseDrawer() {
       :count="gridIcons.length"
       :sections="gridSections"
       :layout="sectionLayout"
-      :overscan="10"
+      :overscan="6"
       :initialItemCount="INITIAL_GRID_ITEMS"
     >
       <template #default="{ index }">

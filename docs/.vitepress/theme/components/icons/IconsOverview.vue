@@ -273,7 +273,7 @@ function handleArrowKeys(event: KeyboardEvent) {
       ref="virtualGrid"
       class="icons icons-gw"
       :count="searchResults.length"
-      :overscan="10"
+      :overscan="6"
       :initialItemCount="INITIAL_GRID_ITEMS"
     >
       <template #default="{ index }">

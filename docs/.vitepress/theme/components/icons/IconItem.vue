@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import createLucideIcon from '@lucide/vue/src/createLucideIcon';
-import { useMediaQuery } from '@vueuse/core';
 import { useRouter } from 'vitepress';
 import { toast } from 'vue-sonner';
 import getSVGIcon from '../../utils/getSVGIcon';
@@ -12,7 +11,7 @@ import useConfetti from '../../composables/useConfetti';
 import Tooltip from '../base/Tooltip.vue';
 import { diamond } from '../../../data/iconNodes';
 import { setLibraryParams } from '../../composables/useExternalLibs';
-import { DRAWER_MEDIA_QUERY } from '../../composables/useIconDrawer';
+import { canShowDrawer } from '../../composables/useIconDrawer';
 import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 
 const downloadText = 'Download!';
@@ -34,7 +33,6 @@ const props = defineProps<{
 const emit = defineEmits(['setActiveIcon']);
 
 const { go } = useRouter();
-const showOverlay = useMediaQuery(DRAWER_MEDIA_QUERY);
 const { animate, confetti, confettiText } = useConfetti();
 
 const icon = computed(() => {
@@ -107,7 +105,7 @@ async function navigateToIcon(event) {
     return;
   }
 
-  if (props.overlayMode && showOverlay.value) {
+  if (props.overlayMode && canShowDrawer()) {
     event.preventDefault();
 
     const url = new URL(href.value, window.location.origin);

@@ -1,55 +1,30 @@
 <script setup lang="ts">
-import {onMounted, ref} from 'vue';
-import {useFloating, offset, shift} from '@floating-ui/vue';
-
-const reference = ref(null);
-const tooltip = ref(null);
-const middleware = ref([shift(), offset(8)]);
-const { floatingStyles, update } = useFloating(reference, tooltip, {
-  middleware,
-  transform: false
-});
+import { ref } from 'vue';
+import TooltipContent from './TooltipContent.vue';
 
 defineProps<{
-  title: string
-}>()
+  title: string;
+}>();
 
-onMounted(() => {
-  update()
-});
+const reference = ref<HTMLElement | null>(null);
+// Positioning forces a layout, so with a tooltip on every icon in the grid it has to wait for a hover
+const isOpen = ref(false);
 </script>
 
 <template>
-  <span ref="reference" class="reference">
-    <slot/>
+  <span
+    ref="reference"
+    class="reference"
+    @mouseenter="isOpen = true"
+    @mouseleave="isOpen = false"
+  >
+    <slot />
   </span>
-  <div ref="tooltip" class="tooltip" :style="floatingStyles">
-    {{title}}
-  </div>
+  <Transition name="tooltip">
+    <TooltipContent
+      v-if="isOpen"
+      :reference="reference"
+      :title="title"
+    />
+  </Transition>
 </template>
-
-<style scoped>
-.reference:hover + .tooltip{
-  opacity: 1;
-  transform: scale(1);
-}
-
-.tooltip {
-  display: block;
-  font-size: 12px;
-  line-height: 20px;
-  transform: scale(0.9);
-  font-weight: 400;
-  background: var(--vp-c-brand-dark);
-  color: white;
-  z-index: 99;
-  white-space: nowrap;
-  padding: 2px 8px;
-  border-radius: 4px;
-  box-shadow: var(--vp-shadow-1);
-  opacity: 0;
-  pointer-events: none;
-  transition: cubic-bezier(0.19, 1, 0.22, 1) .2s;
-  transition-property: opacity, transform;
-}
-</style>

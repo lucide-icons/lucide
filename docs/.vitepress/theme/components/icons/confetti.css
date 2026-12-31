@@ -12,7 +12,6 @@
 .confetti-button:before,
 .confetti-button:after {
   position: absolute;
-  content: '';
   display: block;
   width: 140%;
   max-width: 160px;
@@ -25,7 +24,6 @@
 }
 
 .confetti-button:before {
-  content: attr(data-confetti-text);
   letter-spacing: 1px;
   font-weight: bold;
   transform: rotate(-8deg);
@@ -75,11 +73,14 @@
     20% 20%;
 }
 
+/* The content is only set here, so the browser doesn't have to style these for every icon in the grid. */
 .confetti-button.animate:before {
+  content: attr(data-confetti-text);
   display: block;
   animation: topBubbles ease-in-out 1s forwards;
 }
 .confetti-button.animate:after {
+  content: '';
   display: block;
   animation: bottomBubbles ease-in-out 1s forwards;
 }
