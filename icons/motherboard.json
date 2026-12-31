@@ -1,0 +1,29 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "TFJ5183"
+  ],
+  "use-cases": [
+    "Representing a motherboard in a hardware inventory",
+    "Showing motherboard details in a system information tool"
+  ],
+  "tags": [
+    "technology",
+    "computer",
+    "circuit",
+    "specs",
+    "mainboard",
+    "hardware",
+    "electronics",
+    "computing",
+    "system board",
+    "logic board",
+    "pc",
+    "components",
+    "bios"
+  ],
+  "categories": [
+    "devices"
+  ]
+}
