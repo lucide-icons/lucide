@@ -49,6 +49,16 @@ describe('toKebabCase', () => {
     expect(toKebabCase('Clock12')).toBe('clock-12');
   });
 
+  it.each([
+    ['Rotate3d', 'rotate-3d'],
+    ['Axis3d', 'axis-3d'],
+    ['Move3d', 'move-3d'],
+    ['FileAxis3d', 'file-axis-3d'],
+    ['Scale3d', 'scale-3d'],
+  ])('should keep the digit and trailing letter of %s together', (value, expected) => {
+    expect(toKebabCase(value)).toBe(expected);
+  });
+
   it('should handle empty string', () => {
     expect(toKebabCase('')).toBe('');
   });
