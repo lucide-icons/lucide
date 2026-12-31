@@ -1,0 +1,31 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:trash",
+    "ryck"
+  ],
+  "use-cases": [
+    "Marking paper and cardboard recycling bins",
+    "Showing paper collection days in municipal apps",
+    "Sorting packaging waste in recycling guides",
+    "Indicating cardboard disposal options in moving or delivery apps"
+  ],
+  "tags": [
+    "$extends:trash",
+    "cardboard",
+    "box",
+    "packaging",
+    "recycling",
+    "carton",
+    "parcel",
+    "paper waste",
+    "waste sorting",
+    "recyclable",
+    "corrugated"
+  ],
+  "categories": [
+    "$extends:trash",
+    "sustainability",
+    "logistics"
+  ]
+}
