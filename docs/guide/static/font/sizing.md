@@ -1,14 +1,11 @@
 ---
 title: Size the Lucide icon font
-description: Learn how to customize the color of Lucide icons in your static projects using CSS. This guide covers how to change icon colors with CSS classes and inline styles for web font implementations.
+description: Set the size of Lucide font icons with CSS or Tailwind CSS utilities.
 ---
+
 # Size the font
 
-Styling the Lucide icon font with CSS is straightforward. You can change the color of the icons using the `font-size` property in your CSS. This allows you to easily customize the appearance of the icons to match your design.
-
-## Changing the size
-
-To change the size of the icons, simply apply the `font-size` property to the element that contains the icon. For example, if you want to change the size of an icon to 24px, you can use the following CSS:
+Font icons inherit their size from the surrounding text. To set a specific size, add a `font-size` rule after the Lucide stylesheet.
 
 ```css
 .icon-house {
@@ -16,4 +13,22 @@ To change the size of the icons, simply apply the `font-size` property to the el
 }
 ```
 
-This will change the size of the icon with the class `icon-house` to 24px. You can use any valid CSS size value, such as em, rem, or percentage.
+## Tailwind CSS v4
+
+If utilities like `text-2xl` have no effect, check how you import the Lucide stylesheet. An unlayered `font-size: inherit` rule takes precedence over Tailwind's layered utilities.
+
+Import the Lucide stylesheet once, in Tailwind's `components` layer. Replace any existing unlayered import or stylesheet link.
+
+```css
+@import 'tailwindcss';
+@import 'lucide-static/font/lucide.css' layer(components);
+```
+
+The `utilities` layer now takes precedence, so you can set the icon size directly on the element.
+
+```html
+<i
+  class="icon-house text-2xl"
+  aria-hidden="true"
+></i>
+```
