@@ -1,0 +1,38 @@
+---
+import {
+  Camera,
+  Circle,
+  Droplet,
+  Edit2,
+  House,
+  Icon,
+  Pen,
+  createLucideIcon,
+  type LucideIconNode,
+} from '@lucide/astro';
+import Star from '@lucide/astro/icons/star';
+
+const customIconNode: LucideIconNode[] = [['path', { d: 'M4 12h16' }]];
+const ConsumerLine = createLucideIcon({ name: 'consumer-line', node: customIconNode, size: 24 });
+---
+
+<main aria-label="Lucide integration">
+  <Camera data-testid="static-icon" />
+  <Droplet
+    data-testid="custom-icon"
+    class="consumer-icon"
+    color="red"
+    size={48}
+    stroke-width={4}
+    nonScalingStroke
+  />
+  <Star data-testid="subpath-icon" />
+  <Pen data-testid="canonical-icon" />
+  <Edit2 data-testid="alias-icon" />
+  <Icon data-testid="icon-node-icon" iconNode={customIconNode} />
+  <ConsumerLine data-testid="created-icon" />
+  <Circle aria-label="Labelled circle" data-testid="labelled-icon" />
+  <House role="img" aria-labelledby="house-title" data-testid="slot-icon">
+    <title id="house-title">This is my house</title>
+  </House>
+</main>

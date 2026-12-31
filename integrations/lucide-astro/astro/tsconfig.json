@@ -1,0 +1,7 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["node", "astro/client"]
+  },
+  "include": [".astro/types.d.ts", "src", "tests", "astro.config.ts", "vitest.config.ts"]
+}
