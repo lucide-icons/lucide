@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "kamaslau"
+  ],
+  "use-cases": [
+    "Representing a transfer or split-payment action",
+    "Indicating money being sent out or divided among parties"
+  ],
+  "tags": [
+    "$extends:banknote",
+    "$group:direction-up-right",
+    "transfer",
+    "arrow",
+    "split-payment",
+    "split",
+    "disbursement",
+    "allocation",
+    "distribution"
+  ],
+  "categories": [
+    "$extends:banknote"
+  ]
+}
