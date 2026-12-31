@@ -1,0 +1,15 @@
+.background-icon {
+  width: 24px;
+  height: 24px;
+  background-image: url('lucide-static/icons/smile.svg');
+}
+
+.sprite-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
