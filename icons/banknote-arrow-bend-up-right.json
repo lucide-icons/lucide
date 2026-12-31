@@ -13,7 +13,10 @@
     "transfer",
     "arrow",
     "split-payment",
-    "split"
+    "split",
+    "disbursement",
+    "allocation",
+    "distribution"
   ],
   "categories": [
     "$extends:banknote"
