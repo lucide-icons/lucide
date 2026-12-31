@@ -143,6 +143,7 @@ catalog:
   p-memoize: ^9.0.0
   playwright: 1.66.1
   preact: ^11.3.0
+  preact-render-to-string: ^6.8.4
   prettier: 3.10.2
   prettier-plugin-astro: ^1.1.2
   react: 19.3.1
@@ -185,6 +186,7 @@ catalog:
   vitepress-plugin-group-icons: ^1.7.6
   vitepress-plugin-llms: ^1.13.5
   vitest: 5.1.2
+  vitest-browser-preact: 2.0.0
   vitest-browser-react: 2.3.0
   vitest-browser-solid: 1.0.1
   vitest-browser-svelte: 3.1.0
