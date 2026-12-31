@@ -1,0 +1,28 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "$extends:rectangle-vertical",
+    "csandman"
+  ],
+  "use-cases": [
+    "Switching pages from portrait to landscape in print settings",
+    "Changing document orientation before exporting a PDF",
+    "Rotating the canvas orientation in a slide editor"
+  ],
+  "tags": [
+    "portrait",
+    "landscape",
+    "orientation",
+    "rotate",
+    "printing",
+    "document",
+    "page",
+    "aspect ratio",
+    "pdf"
+  ],
+  "categories": [
+    "design",
+    "layout",
+    "files"
+  ]
+}
