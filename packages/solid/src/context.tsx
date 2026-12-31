@@ -1,4 +1,5 @@
 import { createContext, omit, type Element } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 export interface LucideContextValue {
   size?: number;
@@ -9,7 +10,7 @@ export interface LucideContextValue {
    */
   absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
-  class?: string;
+  class?: JSX.ClassValue;
 }
 
 export const LucideContext = createContext<LucideContextValue>({
@@ -31,7 +32,7 @@ interface LucideProviderProps {
    */
   absoluteStrokeWidth?: boolean;
   nonScalingStroke?: boolean;
-  class?: string;
+  class?: JSX.ClassValue;
 }
 
 export function LucideProvider(props: LucideProviderProps) {

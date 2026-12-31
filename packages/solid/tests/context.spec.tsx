@@ -118,4 +118,17 @@ describe('Using LucideProvider', () => {
       'lucide lucide-house lucide-home lucide-icon provider-class icon-class',
     );
   });
+
+  it('should merge class objects from provider and icon', () => {
+    const { container } = render(() => (
+      <LucideProvider class={{ 'from-provider': true }}>
+        <House class={{ 'from-icon': true }} />
+      </LucideProvider>
+    ));
+
+    expect(container.firstElementChild).toHaveClass('from-provider');
+    expect(container.firstElementChild).toHaveClass('from-icon');
+    expect(container.firstElementChild).toHaveClass('lucide');
+    expect(container.firstElementChild).toHaveClass('lucide-house');
+  });
 });
