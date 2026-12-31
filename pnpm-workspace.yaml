@@ -186,6 +186,7 @@ catalog:
   vitepress-plugin-group-icons: ^1.7.6
   vitepress-plugin-llms: ^1.13.5
   vitest: 5.1.2
+  vitest-browser-preact: 2.0.0
   vitest-browser-react: 2.3.0
   vitest-browser-solid: 1.0.1
   vitest-browser-svelte: 3.1.0
