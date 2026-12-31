@@ -11,7 +11,7 @@
     "undelivered"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ],
   "aliases": [
     {

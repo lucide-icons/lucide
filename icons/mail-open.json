@@ -10,6 +10,6 @@
     "read"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ]
 }

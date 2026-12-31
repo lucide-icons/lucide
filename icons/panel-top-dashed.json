@@ -19,7 +19,7 @@
     "bleed"
   ],
   "categories": [
-    "layout"
+    "$extends:panel-top"
   ],
   "aliases": [
     {

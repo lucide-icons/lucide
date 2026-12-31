@@ -9,6 +9,6 @@
     "$group:search"
   ],
   "categories": [
-    "mail"
+    "$extends:mail"
   ]
 }

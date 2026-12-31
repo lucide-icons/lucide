@@ -1,0 +1,34 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ithril-dev",
+    "karsa-mistmere",
+    "danielbayley"
+  ],
+  "use-cases": [
+    "Representing an ironing service in a laundry or dry-cleaning app",
+    "Marking garments that are waiting to be ironed or being ironed",
+    "Showing the ironing step of a laundry order",
+    "Listing an iron as an in-room amenity on a hotel or holiday rental booking page",
+    "Requesting a pressing service from housekeeping in a hotel guest app"
+  ],
+  "tags": [
+    "ironing",
+    "flat iron",
+    "laundry",
+    "press",
+    "wrinkles",
+    "hotel",
+    "hospitality",
+    "housekeeping",
+    "room service",
+    "amenities",
+    "accommodation",
+    "dry cleaning"
+  ],
+  "categories": [
+    "home",
+    "tools",
+    "travel"
+  ]
+}

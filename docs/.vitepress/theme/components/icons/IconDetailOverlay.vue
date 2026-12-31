@@ -6,13 +6,13 @@ import Button from '../base/Button.vue';
 import IconContributors from './IconContributors.vue';
 import IconPreview from './IconPreview.vue';
 import { x, expand } from '../../../data/iconNodes';
-import { useRouter } from 'vitepress';
 import IconInfo from './IconInfo.vue';
 import Badge from '../base/Badge.vue';
 import { computedAsync } from '@vueuse/core';
 import { satisfies } from 'semver';
 import { useExternalLibs } from '../../composables/useExternalLibs';
 import EditInStudioButton from './EditInStudioButton.vue';
+import useIconPageNavigation from '../../composables/useIconPageNavigation';
 
 const props = defineProps<{
   iconName: string | null;
@@ -20,22 +20,27 @@ const props = defineProps<{
 
 const { externalIconNodes } = useExternalLibs();
 
-const { go } = useRouter();
+const goToIconPage = useIconPageNavigation();
 
-const icon = computedAsync<IconEntity | null>(async () => {
-  if (props.iconName) {
+const icon = computedAsync<IconEntity | null>(async (onCancel) => {
+  // The drawer can close or switch to another icon while this one loads
+  const { iconName } = props;
+  let isCancelled = false;
+  onCancel(() => (isCancelled = true));
+
+  if (iconName) {
     try {
-      if (props.iconName.includes(':')) {
-        const [library, name] = props.iconName.split(':');
+      if (iconName.includes(':')) {
+        const [library, name] = iconName.split(':');
 
         return externalIconNodes.value[library].find((icon) => icon.name === name);
       } else {
-        return (await import(`../../../data/iconDetails/${props.iconName}.ts`))
+        return (await import(`../../../data/iconDetails/${iconName}.ts`))
           .default as IconEntity;
       }
     } catch (err) {
-      if (!props.iconName.includes(':')) {
-        go(`/icons/${props.iconName}`);
+      if (!isCancelled && !iconName.includes(':')) {
+        goToIconPage(`/icons/${iconName}`);
       }
     }
   }
@@ -85,7 +90,7 @@ const Expand = createLucideIcon('Expand', expand);
           <EditInStudioButton :icon="icon"/>
           <Button
             @click="
-              go(
+              goToIconPage(
                 icon.externalLibrary
                   ? `/icons/${icon.externalLibrary}/${icon.name}`
                   : `/icons/${icon.name}`,

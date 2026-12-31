@@ -1,0 +1,35 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "karsa-mistmere",
+    "ALADETAN-IFE"
+  ],
+  "use-cases": [
+    "Representing a now-playing music screen on a mobile device",
+    "Showing audio playback or media player controls on a smartphone",
+    "Indicating mobile music streaming or ringtone settings"
+  ],
+  "tags": [
+    "$extends:smartphone",
+    "music",
+    "audio",
+    "sound",
+    "track",
+    "song",
+    "player",
+    "playback",
+    "streaming",
+    "media",
+    "playlist",
+    "ringtone",
+    "melody",
+    "audio player",
+    "listening",
+    "music app"
+  ],
+  "categories": [
+    "$extends:smartphone",
+    "multimedia",
+    "communication"
+  ]
+}
