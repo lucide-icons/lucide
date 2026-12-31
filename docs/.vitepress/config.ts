@@ -90,6 +90,7 @@ export default defineConfig({
           'showcase.md',
           'sponsor.md',
           'mcp.md',
+          'figma.md',
           'waitlist/confirmed.md',
           'brand-logo-statement.md',
           'icons/**', // Not working, need investigation
@@ -120,6 +121,7 @@ export default defineConfig({
       },
       { text: 'Packages', link: '/packages' },
       { text: 'Showcase', link: '/showcase' },
+      { text: 'Figma', link: '/figma' },
       { text: 'MCP <span class="nav-badge">SOON</span>', link: '/mcp' },
       { text: 'Merch', link: 'https://merch.lucide.dev/' },
     ],
