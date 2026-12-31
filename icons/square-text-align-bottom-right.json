@@ -12,10 +12,11 @@
     "$group:position-right",
     "alignment",
     "text box",
-    "table cell"
+    "table cell",
+    "vertical alignment",
+    "horizontal alignment"
   ],
   "categories": [
-    "text",
-    "layout"
+    "$extends:square-text"
   ]
 }
