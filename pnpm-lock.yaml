@@ -516,6 +516,9 @@ catalogs:
     preact:
       specifier: ^11.3.0
       version: 11.3.0
+    preact-render-to-string:
+      specifier: ^6.8.4
+      version: 6.8.4
     prettier:
       specifier: 3.10.2
       version: 3.10.2
@@ -636,6 +639,9 @@ catalogs:
     vitepress-plugin-llms:
       specifier: ^1.13.5
       version: 1.16.0
+    vitest-browser-preact:
+      specifier: 2.0.0
+      version: 2.0.0
     vitest-browser-react:
       specifier: 2.3.0
       version: 2.3.0
@@ -1048,6 +1054,43 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+
+  integrations/lucide-preact/vite:
+    dependencies:
+      lucide-preact:
+        specifier: workspace:*
+        version: link:../../../packages/lucide-preact
+      preact:
+        specifier: 'catalog:'
+        version: 11.3.0(preact-render-to-string@6.8.4)
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: 'catalog:'
+        version: 2.10.6(@babel/core@7.29.21(supports-color@10.2.2))(preact@11.3.0)(rollup@5.2.1)(supports-color@10.2.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      preact-render-to-string:
+        specifier: 'catalog:'
+        version: 6.8.4(preact@11.3.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      vitest-browser-preact:
+        specifier: 'catalog:'
+        version: 2.0.0(preact@11.3.0)(vitest@5.1.2)
 
   integrations/lucide-react/nextjs:
     dependencies:
@@ -1853,7 +1896,7 @@ importers:
         version: 7.1.0
       preact:
         specifier: 'catalog:'
-        version: 11.3.0
+        version: 11.3.0(preact-render-to-string@6.8.4)
       rollup:
         specifier: 'catalog:'
         version: 5.2.1
@@ -12103,6 +12146,11 @@ packages:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
     engines: {node: '>=20'}
 
+  preact-render-to-string@6.8.4:
+    resolution: {integrity: sha512-OsrJuD6MuGhgmrwdqjPU4iJaCLcgLLz9XUBVZmrjzqTgdLZ1dzlCOue+i2L4Tv9gSSw9rhTff5Zgu5lTfP4iZA==}
+    peerDependencies:
+      preact: '>=10 || >= 11.0.0-0'
+
   preact@11.3.0:
     resolution: {integrity: sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==}
     peerDependencies:
@@ -14107,6 +14155,13 @@ packages:
         optional: true
       postcss:
         optional: true
+
+  vitest-browser-preact@2.0.0:
+    resolution: {integrity: sha512-6t/jV0XbBFImwaJFa87RrDEfW6o4J1NvGiE3hxpNFzylt0eUR2+zIcqW0u+lUT6axGNkElBv0X0R2/5TCFcn+g==}
+    engines: {node: ^18.0.0 || >=20.0.0}
+    peerDependencies:
+      preact: ^10.0.0 || ^11.0.0-0
+      vitest: 5.1.2
 
   vitest-browser-react@2.3.0:
     resolution: {integrity: sha512-S5vdGHHA93j2Z6dbmIJI1wtxT3AXPTRlmC1Meo+ekG011yNnEutMAnHrwyj8qFlGhgBYA8ENGK6+o1Q+vnFz6A==}
@@ -19096,7 +19151,7 @@ snapshots:
 
   '@prefresh/core@1.5.11(preact@11.3.0)':
     dependencies:
-      preact: 11.3.0
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@prefresh/utils@1.2.1': {}
 
@@ -19107,7 +19162,7 @@ snapshots:
       '@prefresh/core': 1.5.11(preact@11.3.0)
       '@prefresh/utils': 1.2.1
       '@rollup/pluginutils': 4.2.1
-      preact: 11.3.0
+      preact: 11.3.0(preact-render-to-string@6.8.4)
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
@@ -20479,7 +20534,7 @@ snapshots:
   '@testing-library/preact@3.2.6(preact@11.3.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
-      preact: 11.3.0
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -26255,7 +26310,13 @@ snapshots:
 
   powershell-utils@0.2.1: {}
 
-  preact@11.3.0: {}
+  preact-render-to-string@6.8.4(preact@11.3.0):
+    dependencies:
+      preact: 11.3.0(preact-render-to-string@6.8.4)
+
+  preact@11.3.0(preact-render-to-string@6.8.4):
+    optionalDependencies:
+      preact-render-to-string: 6.8.4(preact@11.3.0)
 
   prelude-ls@1.2.1: {}
 
@@ -28774,6 +28835,11 @@ snapshots:
       - typescript
       - universal-cookie
       - yaml
+
+  vitest-browser-preact@2.0.0(preact@11.3.0)(vitest@5.1.2):
+    dependencies:
+      preact: 11.3.0(preact-render-to-string@6.8.4)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   vitest-browser-react@2.3.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2):
     dependencies:

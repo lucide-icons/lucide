@@ -1,0 +1,28 @@
+{
+  "name": "@lucide/integration-preact-vite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "vitest run",
+    "test:node": "node --test tests/exports.node.test.ts",
+    "check": "pnpm build && pnpm typecheck && pnpm test:node && pnpm test:browser"
+  },
+  "dependencies": {
+    "lucide-preact": "workspace:*",
+    "preact": "catalog:"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
+    "preact-render-to-string": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-preact": "catalog:"
+  }
+}
