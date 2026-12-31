@@ -1,0 +1,37 @@
+{
+  "name": "@lucide/integration-react-native-bare",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm run \"/^build:.*/\"",
+    "build:ios": "react-native bundle --platform ios --dev false --entry-file index.ts --bundle-output dist/ios.js --sourcemap-output dist/ios.js.map",
+    "build:android": "react-native bundle --platform android --dev false --entry-file index.ts --bundle-output dist/android.js --sourcemap-output dist/android.js.map",
+    "build:subpaths": "react-native bundle --platform ios --dev false --entry-file subpaths.ts --bundle-output dist/subpaths.js --sourcemap-output dist/subpaths.js.map",
+    "typecheck": "tsc --noEmit",
+    "test:node": "node --test tests/*.node.test.ts",
+    "test:native": "vitest run",
+    "check": "pnpm build && pnpm typecheck && pnpm test:node && pnpm test:native"
+  },
+  "dependencies": {
+    "lucide-react-native": "workspace:*",
+    "react": "catalog:",
+    "react-native": "catalog:",
+    "react-native-svg": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "npm:@babel/core@7.29.21",
+    "@react-native-community/cli": "catalog:",
+    "@react-native/babel-preset": "catalog:",
+    "@react-native/community-cli-plugin": "catalog:",
+    "@react-native/metro-config": "catalog:",
+    "@testing-library/react-native": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "test-renderer": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-native": "catalog:"
+  }
+}

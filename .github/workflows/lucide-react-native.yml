@@ -10,6 +10,9 @@ on:
       - packages/shared/**
       - tools/build-icons/**
       - tools/rollup-plugins/**
+      - integrations/lucide-react-native/**
+      - package.json
+      - pnpm-workspace.yaml
       - pnpm-lock.yaml
 
 permissions:
@@ -63,3 +66,28 @@ jobs:
 
       - name: Typecheck
         run: pnpm --filter lucide-react-native typecheck
+
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_NO_TELEMETRY: 1
+      EXPO_OFFLINE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: 'pnpm'
+          node-version-file: 'package.json'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @lucide/integration-react-native-expo exec playwright install --with-deps chromium
+
+      - name: Build lucide-react-native
+        run: pnpm --filter lucide-react-native build
+
+      - name: Run integration checks
+        run: pnpm -r --workspace-concurrency=1 --filter './integrations/lucide-react-native/**' check

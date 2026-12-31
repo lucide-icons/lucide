@@ -56,6 +56,8 @@ updates:
           - 'vite-plugin-solid'
       react-native-deps:
         patterns:
+          - '@react-native/*'
+          - '@react-native-community/*'
           - 'react-native'
           - 'react-native-svg'
       angular-deps:

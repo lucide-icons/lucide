@@ -24,6 +24,8 @@ integrations/**/.output
 integrations/**/.nitro
 integrations/**/.nuxt
 integrations/**/.svelte-kit
+integrations/**/.expo
+integrations/**/expo-env.d.ts
 outlined
 lucide-font
 packages/**/src/icons/*.js

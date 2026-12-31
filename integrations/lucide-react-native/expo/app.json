@@ -1,0 +1,7 @@
+{
+  "expo": {
+    "name": "Lucide React Native integration",
+    "slug": "lucide-react-native-integration",
+    "platforms": ["ios", "android", "web"]
+  }
+}
