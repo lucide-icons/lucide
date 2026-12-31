@@ -15,11 +15,10 @@ import useScrollToCategory from '../../composables/useScrollToCategory';
 import { useCategoryView } from '../../composables/useCategoryView';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useIconDrawer from '../../composables/useIconDrawer';
+import useIconSprite from '../../composables/useIconSprite';
 import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
-
-// Icons rendered on the server and in the first client render, before the grid has measured itself.
-const INITIAL_GRID_ITEMS = 120;
+import { INITIAL_GRID_ITEMS } from '../../utils/iconGrid';
 
 const props = defineProps<{
   icons: IconEntity[];
@@ -28,6 +27,7 @@ const props = defineProps<{
 }>();
 
 const { activeIconName } = useIconDrawer();
+useIconSprite();
 const { searchInput, searchQuery, searchQueryDebounced } = useSearchInput();
 const { selectedCategory } = useCategoryView();
 const isSearching = computed(() => !!searchQuery.value);

@@ -14,15 +14,15 @@ import useFetchTags from '../../composables/useFetchTags';
 import useFetchCategories from '../../composables/useFetchCategories';
 import CarbonAdOverlay from './CarbonAdOverlay.vue';
 import useIconDrawer from '../../composables/useIconDrawer';
+import useIconSprite from '../../composables/useIconSprite';
 import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import useSearchPlaceholder from '../../utils/useSearchPlaceholder.ts';
 import Icon from '@lucide/vue/src/Icon';
 import { listSortDescending } from '~/.vitepress/data/iconNodes';
 import { track, trackDebounced } from '../../utils/openpanel';
 import { setLibraryParams } from '../../composables/useExternalLibs';
+import { INITIAL_GRID_ITEMS, sortByPopularity } from '../../utils/iconGrid';
 
-// Icons rendered on the server and in the first client render, before the grid has measured itself.
-const INITIAL_GRID_ITEMS = 120;
 const SORTING = [
   {
     name: 'Popularity',
@@ -43,6 +43,7 @@ const props = defineProps<{
 }>();
 
 const { activeIconName } = useIconDrawer();
+useIconSprite();
 const selectedSort = ref(SORTING[0]);
 
 const { execute: fetchTags, data: tags, isFetching: isFetchingTags } = useFetchTags();
@@ -58,7 +59,7 @@ const virtualGrid = ref<VirtualGridExposed | null>(null);
 const sortedIcons = computed(() => {
   switch (selectedSort.value.value) {
     case 'popularity':
-      return [...props.icons].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+      return sortByPopularity(props.icons);
     case 'release-date':
       return [...props.icons].sort((a, b) => {
         if (a.awaitingRelease !== b.awaitingRelease) return a.awaitingRelease ? -1 : 1;

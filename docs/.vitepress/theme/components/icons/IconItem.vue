@@ -5,6 +5,8 @@ import { useMediaQuery } from '@vueuse/core';
 import { useRouter } from 'vitepress';
 import { toast } from 'vue-sonner';
 import getSVGIcon from '../../utils/getSVGIcon';
+import { getSpriteHref } from '../../composables/useIconSprite';
+import loadIconDetails from '../../utils/loadIconDetails';
 import writeToClipboard from '../../utils/writeToClipboard';
 import useConfetti from '../../composables/useConfetti';
 import Tooltip from '../base/Tooltip.vue';
@@ -20,7 +22,8 @@ export type IconNode = [elementName: string, attrs: Record<string, string>][];
 
 const props = defineProps<{
   name: string;
-  iconNode: IconNode;
+  /** Without an icon node, the icon is drawn from the sprite, see `useIconSprite`. */
+  iconNode?: IconNode;
   active: boolean;
   externalLibrary?: string;
   customizable?: boolean;
@@ -35,8 +38,11 @@ const showOverlay = useMediaQuery(DRAWER_MEDIA_QUERY);
 const { animate, confetti, confettiText } = useConfetti();
 
 const icon = computed(() => {
-  if (!props.name || !props.iconNode) return null;
-  return createLucideIcon(props.name, props.iconNode);
+  if (!props.name) return null;
+  return createLucideIcon(
+    props.name,
+    props.iconNode ?? [['use', { href: getSpriteHref(props.name) }]],
+  );
 });
 
 const href = computed(() =>
@@ -56,8 +62,32 @@ function copyName() {
   return copyToClipboard(props.name, `Copied name!`, `Copied the name of ${props.name}`);
 }
 
-function copySVG(iconButton: HTMLElement) {
-  const svgString = getSVGIcon(iconButton.querySelector('svg'), {
+// Loads the icon node as soon as Shift is involved, because browsers only allow copying shortly
+// after the click or key press.
+function preloadIconNode(event: PointerEvent | KeyboardEvent) {
+  if (props.iconNode || !event.shiftKey) return;
+
+  // A failed load surfaces when copying
+  loadIconDetails(props.name).catch(() => {});
+}
+
+async function copySVG(iconButton: HTMLElement) {
+  const svg = iconButton.querySelector('svg').cloneNode(true) as SVGElement;
+
+  // Replace the reference to the sprite with the actual elements
+  if (!props.iconNode) {
+    const { iconNode } = await loadIconDetails(props.name);
+
+    svg.replaceChildren(
+      ...iconNode.map(([tag, { key, ...attrs }]) => {
+        const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.entries(attrs).forEach(([name, value]) => element.setAttribute(name, value));
+        return element;
+      }),
+    );
+  }
+
+  const svgString = getSVGIcon(svg, {
     class: `lucide lucide-${props.name}`,
   });
 
@@ -103,6 +133,8 @@ async function navigateToIcon(event) {
 // On a selected (focused) icon: Enter opens it, Ctrl/Cmd + C copies its name, Shift + C its SVG.
 // (Ctrl/Cmd + Shift + C is the browser's inspect shortcut, so it can't be used for the SVG.)
 async function handleKeydown(event: KeyboardEvent) {
+  preloadIconNode(event);
+
   if (
     event.key === 'Enter' &&
     !(event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
@@ -137,6 +169,7 @@ const DiamondIcon = createLucideIcon('Diamond', diamond);
       class="icon-button confetti-button vp-raw"
       tabindex="0"
       @click="navigateToIcon"
+      @pointerdown="preloadIconNode"
       @keydown="handleKeydown"
       :class="{ active, animate }"
       :aria-label="name"

@@ -12,6 +12,7 @@ import { computedAsync } from '@vueuse/core';
 import { satisfies } from 'semver';
 import { useExternalLibs } from '../../composables/useExternalLibs';
 import EditInStudioButton from './EditInStudioButton.vue';
+import loadIconDetails from '../../utils/loadIconDetails';
 import useIconPageNavigation from '../../composables/useIconPageNavigation';
 
 const props = defineProps<{
@@ -35,8 +36,7 @@ const icon = computedAsync<IconEntity | null>(async (onCancel) => {
 
         return externalIconNodes.value[library].find((icon) => icon.name === name);
       } else {
-        return (await import(`../../../data/iconDetails/${iconName}.ts`))
-          .default as IconEntity;
+        return await loadIconDetails(iconName);
       }
     } catch (err) {
       if (!isCancelled && !iconName.includes(':')) {

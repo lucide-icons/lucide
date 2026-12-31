@@ -926,6 +926,9 @@ importers:
       lucide-react:
         specifier: workspace:*
         version: link:../packages/lucide-react
+      lucide-static:
+        specifier: workspace:*
+        version: link:../packages/lucide-static
       motion-v:
         specifier: 'catalog:'
         version: 2.15.0(@vueuse/core@15.1.0(vue@3.5.48(typescript@6.0.3)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vue@3.5.48(typescript@6.0.3))
