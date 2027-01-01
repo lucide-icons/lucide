@@ -65,8 +65,7 @@ If you are a designer who wants to contribute to Lucide but you don't know what 
 
 ## Development
 
-You will need minimum version of [Nodejs 16.4+](https://nodejs.org)
-For package management you will need [PNPM](https://pnpm.io/installation).
+Install [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io/installation) using the versions specified by `engines.node` and `packageManager` in the [root package.json](https://github.com/lucide-icons/lucide/blob/main/package.json).
 For flutter package development, you need [Flutter 1.17+](https://docs.flutter.dev/get-started/install).
 
 After cloning the project you need to run:
@@ -106,7 +105,7 @@ pnpm --filter lucide-react build
 
 #### Testing
 
-Run unit tests with jest for each package to make sure all the package apis still works as expected.
+Run the test script defined by each package (for example, the Vue and Preact packages use Vitest) to verify that its API works as expected.
 
 ```sh
 pnpm --filter [package-name] test
