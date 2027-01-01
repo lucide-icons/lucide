@@ -41,7 +41,9 @@ export abstract class LucideIconBase {
   private readonly elementRef = inject<ElementRef<SVGElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
   private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
-  private readonly anchor = viewChild<string, ElementRef<Comment>>('lucideAnchor', { read: ElementRef });
+  private readonly anchor = viewChild<string, ElementRef<Comment>>('lucideAnchor', {
+    read: ElementRef,
+  });
   private readonly shapes: { element: SVGElement; attributes: LucideIconNode[1] }[] = [];
 
   constructor() {
