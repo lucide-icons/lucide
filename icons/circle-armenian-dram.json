@@ -12,7 +12,9 @@
     "amd",
     "armenian-dram",
     "symbol",
-    "coin"
+    "coin",
+    "circular",
+    "round"
   ],
   "categories": [
     "finance"
