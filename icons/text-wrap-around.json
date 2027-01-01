@@ -4,7 +4,9 @@
     "elawphant"
   ],
   "use-cases": [
-    "Wrapping text around all sides of a shape or image"
+    "Wrapping text around all sides of a shape or image",
+    "Toggling text flow around embedded images in document editors",
+    "Indicating the active object-wrapping mode in a formatting toolbar"
   ],
   "tags": [
     "$group:text",
