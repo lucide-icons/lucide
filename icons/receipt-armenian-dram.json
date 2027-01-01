@@ -10,7 +10,10 @@
   "tags": [
     "$group:currency",
     "amd",
-    "armenian-dram"
+    "armenian-dram",
+    "purchase",
+    "point of sale",
+    "sales"
   ],
   "categories": [
     "finance",
