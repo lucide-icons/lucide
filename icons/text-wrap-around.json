@@ -11,7 +11,11 @@
     "wrap",
     "text wrap",
     "shape",
-    "layout"
+    "layout",
+    "image",
+    "object",
+    "text flow",
+    "word processing"
   ],
   "categories": [
     "text",
