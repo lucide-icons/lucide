@@ -17,6 +17,7 @@
     "round"
   ],
   "categories": [
+    "$extends:circle",
     "finance"
   ]
 }
