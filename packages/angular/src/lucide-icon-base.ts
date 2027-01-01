@@ -1,17 +1,29 @@
-import { Component, computed, ElementRef, inject, input, Signal } from '@angular/core';
+import {
+  Directive,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  PLATFORM_ID,
+  Renderer2,
+  Signal,
+  viewChild,
+} from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { LUCIDE_CONFIG } from './lucide-config';
 import { LucideIconData, LucideIconNode, Nullable } from './types';
 import defaultAttributes from './default-attributes';
-import { lucideIconTemplate } from './lucide-icon-template';
 import buildLucideIconNode from './utils/buildLucideIconNode';
 import { hasA11yProp } from './utils/hasA11yProp';
+
+// Marks server-rendered shapes, to tell them apart from projected content.
+const SHAPE_ATTRIBUTE = 'data-lucide-shape';
 
 /**
  * @internal
  */
-@Component({
-  selector: 'svg[lucideIcon]',
-  template: lucideIconTemplate,
+@Directive({
   host: {
     ...defaultAttributes,
     '[class]': 'computedClass()',
@@ -27,6 +39,70 @@ export abstract class LucideIconBase {
   protected abstract readonly icon: Signal<Nullable<LucideIconData>>;
   protected readonly iconConfig = inject(LUCIDE_CONFIG);
   private readonly elementRef = inject<ElementRef<SVGElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
+  private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
+  private readonly anchor = viewChild<string, ElementRef<Comment>>('lucideAnchor', {
+    read: ElementRef,
+  });
+  private readonly shapes: { element: SVGElement; attributes: LucideIconNode[1] }[] = [];
+
+  constructor() {
+    // Adopt the server-rendered shapes. They stay in place: hydration counts them.
+    for (const element of Array.from(this.elementRef.nativeElement.children)) {
+      if (!this.isServer && element.hasAttribute(SHAPE_ATTRIBUTE)) {
+        element.removeAttribute(SHAPE_ATTRIBUTE);
+        const attributes = Object.fromEntries(
+          Array.from(element.attributes, ({ name, value }) => [name, value]),
+        );
+        this.shapes.push({ element: element as SVGElement, attributes });
+      }
+    }
+
+    effect(() => {
+      const anchor = this.anchor()?.nativeElement;
+      if (anchor) {
+        this.renderShapes(this.computedIconNode(), anchor);
+      }
+    });
+  }
+
+  /**
+   * Updates the shapes in place, and only replaces an element when its tag changes.
+   */
+  private renderShapes(nodes: LucideIconNode[], anchor: Comment): void {
+    const host = this.elementRef.nativeElement;
+
+    nodes.forEach(([tag, attributes], index) => {
+      let shape = this.shapes[index];
+      if (shape?.element.localName !== tag || shape.element.parentNode !== host) {
+        const element: SVGElement = this.renderer.createElement(tag, 'svg');
+        if (this.isServer) {
+          this.renderer.setAttribute(element, SHAPE_ATTRIBUTE, '');
+        }
+        this.renderer.insertBefore(
+          host,
+          element,
+          shape?.element.parentNode === host ? shape.element : anchor,
+        );
+        shape?.element.remove();
+        shape = this.shapes[index] = { element, attributes: {} };
+      }
+
+      for (const name of Object.keys(shape.attributes)) {
+        if (!(name in attributes)) {
+          this.renderer.removeAttribute(shape.element, name);
+        }
+      }
+      for (const [name, value] of Object.entries(attributes)) {
+        if (name !== 'key') {
+          this.renderer.setAttribute(shape.element, name, String(value));
+        }
+      }
+      shape.attributes = attributes;
+    });
+
+    this.shapes.splice(nodes.length).forEach((shape) => shape.element.remove());
+  }
 
   /**
    * An optional accessible label for the icon.

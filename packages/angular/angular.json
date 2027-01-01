@@ -14,7 +14,10 @@
       "prefix": "lucide",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
+          "options": {
+            "outputPath": "dist"
+          },
           "configurations": {
             "production": {
               "tsConfig": "./tsconfig.lib.prod.json"

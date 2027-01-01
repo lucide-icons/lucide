@@ -489,9 +489,6 @@ catalogs:
     next:
       specifier: 16.5.3
       version: 16.5.3
-    ng-packagr:
-      specifier: ^22.2.5
-      version: 22.3.0
     nitro:
       specifier: 3.0.26122300
       version: 3.0.26122300
@@ -1677,9 +1674,6 @@ importers:
       angular-eslint:
         specifier: 'catalog:'
         version: 22.9.0(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
-      ng-packagr:
-        specifier: 'catalog:'
-        version: 22.3.0(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@volar/typescript@2.4.36(typescript@6.0.3))(supports-color@10.2.2)(tailwindcss@4.3.5)(tslib@2.9.1)(typescript@6.0.3)
       rxjs:
         specifier: 'catalog:'
         version: 7.8.2
@@ -22347,7 +22341,8 @@ snapshots:
 
   common-ancestor-path@2.0.0: {}
 
-  common-path-prefix@3.0.0: {}
+  common-path-prefix@3.0.0:
+    optional: true
 
   commondir@1.0.1: {}
 
@@ -22427,6 +22422,7 @@ snapshots:
   copy-anything@3.0.5:
     dependencies:
       is-what: 4.1.16
+    optional: true
 
   copy-file@11.1.0:
     dependencies:
@@ -22728,7 +22724,8 @@ snapshots:
 
   depd@2.0.0: {}
 
-  dependency-graph@1.0.0: {}
+  dependency-graph@1.0.0:
+    optional: true
 
   dequal@2.0.3: {}
 
@@ -23292,8 +23289,10 @@ snapshots:
     dependencies:
       common-path-prefix: 3.0.0
       pkg-dir: 8.0.0
+    optional: true
 
-  find-up-simple@1.0.1: {}
+  find-up-simple@1.0.1:
+    optional: true
 
   find-up@5.0.0:
     dependencies:
@@ -23828,6 +23827,7 @@ snapshots:
   injection-js@2.6.1:
     dependencies:
       tslib: 2.9.1
+    optional: true
 
   internal-slot@1.1.0:
     dependencies:
@@ -24243,6 +24243,7 @@ snapshots:
       source-map: 0.6.1
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   leven@3.1.0: {}
 
@@ -25200,6 +25201,7 @@ snapshots:
       - supports-color
       - tsrs
       - vue-tsc
+    optional: true
 
   nitro@3.0.26122300:
     dependencies:
@@ -26170,7 +26172,8 @@ snapshots:
       xml-parse-from-string: 1.0.1
       xml2js: 0.5.0
 
-  parse-node-version@1.0.1: {}
+  parse-node-version@1.0.1:
+    optional: true
 
   parse5-html-rewriting-stream@8.1.1:
     dependencies:
@@ -26256,6 +26259,7 @@ snapshots:
   pkg-dir@8.0.0:
     dependencies:
       find-up-simple: 1.0.1
+    optional: true
 
   pkg-types@1.3.1:
     dependencies:
@@ -26691,6 +26695,7 @@ snapshots:
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
       - oxc-resolver
+    optional: true
 
   rolldown-string@0.3.1(rolldown@1.5.1):
     dependencies:
@@ -27213,6 +27218,7 @@ snapshots:
       sass-embedded-unknown-all: 1.109.0
       sass-embedded-win32-arm64: 1.109.0
       sass-embedded-win32-x64: 1.109.0
+    optional: true
 
   sass-formatter@0.8.0:
     dependencies:
@@ -27233,6 +27239,7 @@ snapshots:
       source-map-js: 1.3.0
     optionalDependencies:
       '@parcel/watcher': 2.6.0
+    optional: true
 
   satteri@0.11.7:
     dependencies:
@@ -29346,6 +29353,7 @@ snapshots:
       '@yuku-toolchain/linux-x64': 0.30.2
       '@yuku-toolchain/win32-arm64': 0.30.2
       '@yuku-toolchain/win32-x64': 0.30.2
+    optional: true
 
   zimmerframe@1.1.5: {}
 
