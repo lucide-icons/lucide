@@ -64,7 +64,6 @@ updates:
           - '@angular-eslint/*'
           - '@vitest/browser-playwright'
           - 'angular-eslint'
-          - 'ng-packagr'
           - 'rxjs'
           - 'tslib'
       preact-deps:

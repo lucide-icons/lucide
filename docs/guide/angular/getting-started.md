@@ -16,7 +16,7 @@ Make sure you have an Angular environment set up. If you don't have one yet, you
 
 ## Prerequisites
 
-This package requires Angular 17+ and uses standalone components, signals, and zoneless change detection.
+This package requires Angular 17.2+ and uses standalone components, signals, and zoneless change detection.
 
 ## Installation
 
@@ -58,6 +58,12 @@ import { LucideFileText } from '@lucide/angular';
   imports: [LucideFileText],
 })
 export class App {}
+```
+
+Each icon can also be imported from its own path:
+
+```ts
+import LucideCamera from '@lucide/angular/icons/camera';
 ```
 
 ### Dynamic icon component

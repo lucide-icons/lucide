@@ -21,6 +21,18 @@ class StaticHydrationRootComponent {}
 })
 class DynamicHydrationRootComponent {}
 
+@Component({
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'lucide-projected-hydration-root',
+  template: `<svg lucideBadgeExclamationPoint title="Warning">
+    @if (true) {
+      <svg:circle r="1" />
+    }
+  </svg>`,
+  imports: [LucideBadgeExclamationPoint],
+})
+class ProjectedHydrationRootComponent {}
+
 describe('Lucide hydration', () => {
   let appRef: ApplicationRef | undefined;
   let warnSpy: ReturnType<typeof vi.spyOn>;
@@ -90,6 +102,7 @@ describe('Lucide hydration', () => {
     );
 
     expectBadgeExclamationPointShapeNodes(svg);
+    expect(svg.querySelector('[data-lucide-shape]')).toBeNull();
     for (const child of Array.from(svg.children)) {
       expect(child.getAttribute('vector-effect')).toBe('non-scaling-stroke');
     }
@@ -103,5 +116,40 @@ describe('Lucide hydration', () => {
     );
 
     expectBadgeExclamationPointShapeNodes(svg);
+  });
+
+  it('should keep the title first and the projected content last', async () => {
+    const errorSpy = vi.spyOn(console, 'error');
+    delete (globalThis as { ngServerMode?: boolean }).ngServerMode;
+    const providers = [provideClientHydration()];
+    const html = await renderApplication(
+      (context) =>
+        bootstrapApplication(
+          ProjectedHydrationRootComponent,
+          { providers: [provideServerRendering(), ...providers] },
+          context,
+        ),
+      {
+        document:
+          '<body><lucide-projected-hydration-root></lucide-projected-hydration-root></body>',
+        url: 'http://localhost/',
+        allowedHosts: ['localhost'],
+      },
+    );
+    (globalThis as { ngServerMode?: boolean }).ngServerMode = false;
+    const tags = (root: ParentNode) =>
+      Array.from(root.querySelector('svg')!.children, (child) => child.localName);
+    const expected = ['title', 'path', 'line', 'line', 'circle'];
+    const serverDocument = new DOMParser().parseFromString(html, 'text/html');
+    expect(tags(serverDocument)).toEqual(expected);
+    document.head.innerHTML = serverDocument.head.innerHTML;
+    document.body.innerHTML = serverDocument.body.innerHTML;
+
+    appRef = await bootstrapApplication(ProjectedHydrationRootComponent, { providers });
+    await appRef.whenStable();
+
+    expect(tags(document)).toEqual(expected);
+    expect(errorSpy.mock.calls).toEqual([]);
+    errorSpy.mockRestore();
   });
 });

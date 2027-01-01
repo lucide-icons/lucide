@@ -11,6 +11,13 @@
     "url": "https://github.com/lucide-icons/lucide.git",
     "directory": "packages/angular"
   },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./icons/*": {
+      "types": "./types/icons/*.d.ts",
+      "default": "./icons/*.mjs"
+    }
+  },
   "publishConfig": {
     "directory": "dist"
   },
@@ -24,6 +31,7 @@
     "clean": "rm -rf dist && rm -rf ./src/icons/*.ts",
     "build:icons": "build-icons --output=./src --templateSrc=./scripts/exportTemplate.mts --renderUniqueKey --iconFileExtension=.ts --exportFileName=lucide-angular.ts --useDefaultExports=0",
     "build:ng": "ng build --configuration production",
+    "postbuild": "node ./scripts/generateIconEntries.mts",
     "test": "pnpm copy:utils && pnpm build:icons && ng test --no-watch",
     "test:watch": "pnpm copy:utils && ng test",
     "lint": "eslint 'src/**/*.{js,jsx,ts,tsx,html,css,scss}' --quiet --fix",
@@ -58,13 +66,12 @@
     "@lucide/helpers": "workspace:*",
     "@vitest/browser-playwright": "catalog:",
     "angular-eslint": "catalog:",
-    "ng-packagr": "catalog:",
     "rxjs": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@angular/common": ">=17.0.0",
-    "@angular/core": ">=17.0.0"
+    "@angular/common": ">=17.2.0",
+    "@angular/core": ">=17.2.0"
   }
 }

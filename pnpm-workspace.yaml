@@ -134,7 +134,6 @@ catalog:
   minimist: ^1.2.8
   motion-v: 2.15.0
   next: 16.5.3
-  ng-packagr: ^22.2.5
   nitro: 3.0.26122300
   nitropack: ^2.13.5
   nuxt: 4.7.1
