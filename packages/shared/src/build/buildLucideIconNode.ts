@@ -81,13 +81,15 @@ function buildLucideIconNode(icon: LucideIconData, params: LucideBuildParams = {
   return [
     'svg',
     attributes,
-    icon.node.map((child): LucideIconNode => {
+    icon.node.map(function buildChild(child): LucideIconNode {
       const [name, attrs, children] = child;
       const nextAttrs = params.nonScalingStroke
         ? { [getAttributeName('vector-effect')]: 'non-scaling-stroke', ...attrs }
         : attrs;
 
-      return children ? [name, nextAttrs, children] : [name, nextAttrs];
+      if (!children) return [name, nextAttrs];
+
+      return [name, nextAttrs, params.nonScalingStroke ? children.map(buildChild) : children];
     }),
   ];
 }
