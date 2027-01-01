@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Displaying prices in Armenian dram on a receipt",
+    "Representing the Armenian dram currency symbol"
+  ],
+  "tags": [
+    "$group:currency",
+    "amd",
+    "armenian-dram",
+    "purchase",
+    "point of sale",
+    "sales"
+  ],
+  "categories": [
+    "finance",
+    "shopping"
+  ]
+}

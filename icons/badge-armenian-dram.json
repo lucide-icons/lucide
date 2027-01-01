@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Selecting Armenian dram in a currency selector",
+    "Displaying prices in Armenian dram on a badge"
+  ],
+  "tags": [
+    "$group:currency",
+    "amd",
+    "armenian-dram",
+    "symbol",
+    "badge"
+  ],
+  "categories": [
+    "finance"
+  ]
+}
