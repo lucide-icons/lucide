@@ -1,0 +1,21 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Wrapping text above and below a shape or image"
+  ],
+  "tags": [
+    "$group:text",
+    "wrap",
+    "text wrap",
+    "top",
+    "bottom",
+    "layout"
+  ],
+  "categories": [
+    "text",
+    "layout"
+  ]
+}

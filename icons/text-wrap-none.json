@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Disabling text wrapping around a shape or image"
+  ],
+  "tags": [
+    "$group:text",
+    "wrap",
+    "text wrap",
+    "none",
+    "layout"
+  ],
+  "categories": [
+    "text",
+    "layout"
+  ]
+}
