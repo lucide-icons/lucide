@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Treating a shape or image as inline text"
+  ],
+  "tags": [
+    "$group:text",
+    "wrap",
+    "text wrap",
+    "inline",
+    "layout",
+    "image",
+    "embedded object",
+    "text flow",
+    "word processing"
+  ],
+  "categories": [
+    "text",
+    "layout"
+  ]
+}

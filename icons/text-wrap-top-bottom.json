@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Wrapping text above and below a shape or image",
+    "Indicating the active text flow setting in a formatting toolbar"
+  ],
+  "tags": [
+    "$group:text",
+    "wrap",
+    "text wrap",
+    "top",
+    "bottom",
+    "layout",
+    "text flow",
+    "document",
+    "image",
+    "object"
+  ],
+  "categories": [
+    "text",
+    "layout"
+  ]
+}

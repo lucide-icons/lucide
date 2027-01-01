@@ -1,0 +1,26 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "elawphant"
+  ],
+  "use-cases": [
+    "Wrapping text around all sides of a shape or image",
+    "Toggling text flow around embedded images in document editors",
+    "Indicating the active object-wrapping mode in a formatting toolbar"
+  ],
+  "tags": [
+    "$group:text",
+    "wrap",
+    "text wrap",
+    "shape",
+    "layout",
+    "image",
+    "object",
+    "text flow",
+    "word processing"
+  ],
+  "categories": [
+    "text",
+    "layout"
+  ]
+}
