@@ -12,7 +12,11 @@
     "text wrap",
     "top",
     "bottom",
-    "layout"
+    "layout",
+    "text flow",
+    "document",
+    "image",
+    "object"
   ],
   "categories": [
     "text",
