@@ -11,7 +11,13 @@
     "wrap",
     "text wrap",
     "none",
-    "layout"
+    "layout",
+    "overlap",
+    "object",
+    "image",
+    "shape",
+    "flow",
+    "editor"
   ],
   "categories": [
     "text",
