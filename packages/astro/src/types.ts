@@ -1,13 +1,13 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore `astro` is an optional peer. Without it this import is `any`.
+import type { HTMLAttributes } from 'astro/types';
 import type {
   LucideIconData as SharedLucideIconData,
   LucideIconNode as SharedLucideIconNode,
 } from './utils/types';
 
-/**
- * SVG attributes Lucide writes onto the root `<svg>`, plus any other attribute a caller passes
- * through. `@astrojs/runtime` does not ship Astro's JSX attribute map.
- */
-export interface SVGAttributes {
+/** For Vite apps without `astro`: `@astrojs/runtime` does not ship Astro's JSX attribute map. */
+interface FallbackSVGAttributes {
   [key: string]: unknown;
   xmlns?: string;
   width?: number | string;
@@ -25,6 +25,11 @@ export interface SVGAttributes {
   'aria-label'?: string;
   'aria-labelledby'?: string;
 }
+
+// `keyof any` includes `string`. Astro's own attribute map has known keys only.
+export type SVGAttributes = string extends keyof HTMLAttributes<'svg'>
+  ? FallbackSVGAttributes
+  : HTMLAttributes<'svg'>;
 
 // Type that the Astro language server needs to infer component props in Astro files
 export type AstroComponent = (_props: LucideProps) => unknown;

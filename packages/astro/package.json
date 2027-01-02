@@ -46,15 +46,17 @@
     "copy:utils": "cpy ../../packages/shared/src/build/{buildLucideIconNode.ts,defaultAttributes.ts,types.ts} ../../packages/shared/src/utils/{hasA11yProp.ts,toKebabCase.ts,mergeClasses.ts} ./src/utils/",
     "test": "pnpm copy:utils && pnpm build:icons && vitest run",
     "test:watch": "pnpm build:icons && vitest run --watch",
-    "typecheck": "pnpm copy:utils && pnpm build:icons && tsc --noEmit"
+    "typecheck": "pnpm copy:utils && pnpm build:icons && astro check"
   },
   "devDependencies": {
+    "@astrojs/check": "catalog:",
     "@astrojs/runtime": "catalog:",
     "@astrojs/ts-plugin": "catalog:",
     "@astrojs/vite-plugin-astro": "catalog:",
     "@lucide/build-icons": "workspace:*",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",
+    "astro": "catalog:",
     "jest-serializer-html": "catalog:",
     "linkedom": "catalog:",
     "prettier": "catalog:",

@@ -1763,11 +1763,10 @@ importers:
     publishDirectory: dist
 
   packages/astro:
-    dependencies:
-      astro:
-        specifier: '>=7.4.9'
-        version: 7.5.4(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(@vercel/blob@3.0.1)(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
     devDependencies:
+      '@astrojs/check':
+        specifier: 'catalog:'
+        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@6.0.3)
       '@astrojs/runtime':
         specifier: 'catalog:'
         version: 0.1.6
@@ -1786,6 +1785,9 @@ importers:
       '@testing-library/jest-dom':
         specifier: 'catalog:'
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
+      astro:
+        specifier: 'catalog:'
+        version: 7.5.4(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(@vercel/blob@3.0.1)(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
       jest-serializer-html:
         specifier: 'catalog:'
         version: 7.1.0
