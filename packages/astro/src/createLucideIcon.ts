@@ -1,7 +1,24 @@
-import type { AstroComponentFactory } from 'astro/runtime/server/render/astro/factory.js';
+import type { AstroComponentFactory } from '@astrojs/runtime';
 import type { LucideIconData, LucideIconNode } from './types';
-import { render, renderSlot, createComponent, renderComponent } from 'astro/compiler-runtime';
+import {
+  createComponent,
+  render,
+  renderComponent,
+  renderSlot,
+} from '@astrojs/runtime/compiler-runtime';
 import Icon from './Icon.astro';
+
+// The Astro TS plugin types this import as `(props) => any`, which has no `moduleId`.
+// The compiled module still has it, and `renderToString()` looks component assets up by it.
+function compiledModuleId(component: object): string {
+  if ('moduleId' in component && typeof component.moduleId === 'string' && component.moduleId) {
+    return component.moduleId;
+  }
+
+  throw new Error(
+    'Icon.astro has no moduleId. Compile @lucide/astro with Astro or @astrojs/vite-plugin-astro before rendering icons.',
+  );
+}
 
 /**
  * Creates a Lucide icon component from icon data.
@@ -38,24 +55,22 @@ function createLucideIcon(
           aliases,
         }
       : iconOrIconName;
-  const Component = createComponent(
-    ($$result, $$props: Record<string, unknown>, $$slots) => {
-      const { class: className, ...restProps } = $$props;
-      return render`${renderComponent(
-        $$result,
-        'Icon',
-        Icon,
-        {
-          class: className,
-          icon,
-          ...restProps,
-        },
-        { default: () => render`${renderSlot($$result, $$slots['default'])}` },
-      )}`;
-    },
-    undefined,
-    'none',
-  );
+  const moduleId = compiledModuleId(Icon);
+  const factory: AstroComponentFactory = ($$result, $$props, $$slots) => {
+    const { class: className, ...restProps } = $$props;
+    return render`${renderComponent(
+      $$result,
+      'Icon',
+      Icon,
+      {
+        class: className,
+        icon,
+        ...restProps,
+      },
+      { default: () => render`${renderSlot($$result, $$slots['default'])}` },
+    )}`;
+  };
+  const Component = createComponent(factory, moduleId, 'none');
   return Component;
 }
 

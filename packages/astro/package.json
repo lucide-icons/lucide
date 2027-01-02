@@ -2,7 +2,7 @@
   "name": "@lucide/astro",
   "version": "0.470.0",
   "author": "Moustapha Kebe",
-  "description": "A Lucide icon library package for Astro applications.",
+  "description": "A Lucide icon library package for Astro components, including Vite projects that use the Astro plugin.",
   "license": "ISC",
   "homepage": "https://lucide.dev",
   "bugs": "https://github.com/lucide-icons/lucide/issues",
@@ -50,7 +50,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",
+    "@astrojs/runtime": "catalog:",
     "@astrojs/ts-plugin": "catalog:",
+    "@astrojs/vite-plugin-astro": "catalog:",
     "@lucide/build-icons": "workspace:*",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "catalog:",
@@ -63,6 +65,12 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "astro": "^4 || ^5 || ^6 || ^7"
+    "@astrojs/runtime": "^0.1.4",
+    "astro": ">=7.5.0"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    }
   }
 }

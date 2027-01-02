@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { airVent } from './testIconNodes';
-import { createAstroHTMLString, render } from './utils';
+import { render } from './utils';
 import { Icon, Rocket } from '../src/lucide-astro';
 
 describe('Using Icon Component', async () => {
@@ -64,9 +64,7 @@ describe('Icon Component Accessibility', () => {
         'aria-labelledby': 'warn-title',
       },
       slots: {
-        default: createAstroHTMLString(
-          '<title id="warn-title">Warning: Action cannot be undone</title>',
-        ),
+        default: '<title id="warn-title">Warning: Action cannot be undone</title>',
       },
     });
 
@@ -81,7 +79,7 @@ describe('Icon Component Accessibility', () => {
   it('should keep aria-hidden prop when there are only children', async () => {
     const { container } = await render(Rocket, {
       slots: {
-        default: createAstroHTMLString('<title>Some title</title>'),
+        default: '<title>Some title</title>',
       },
     });
 

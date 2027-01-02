@@ -1,6 +1,6 @@
 ---
 title: Getting started - Astro
-description: This guide will help you get started with Lucide in your Astro project.
+description: This guide will help you get started with Lucide in an Astro 7 project or a Vite app that uses the Astro Vite plugin.
 ---
 
 <script setup>
@@ -11,8 +11,8 @@ import { astroSidebar } from '../../.vitepress/sidebar/astro'
 
 # Getting started
 
-This guide will help you get started with Lucide in your Astro project.
-Make sure you have a Astro environment set up. If you don't have one yet, you can create a new Astro project using Vite, or any other Astro boilerplate of your choice.
+This guide will help you get started with Lucide in your Astro 7 project.
+Make sure you have an Astro project set up. If you don't have one yet, create one with the [Astro CLI](https://docs.astro.build/en/install-and-setup/).
 
 ## Installation
 
@@ -77,3 +77,29 @@ More examples and details how to use props, continue the guide:
 <OverviewLinkGrid>
   <OverviewLink v-for="item in astroSidebar[1].items" :key="item.link" :href="item.link" :title="item.text" :desc="item.desc"/>
 </OverviewLinkGrid>
+
+## Vite
+
+`@lucide/astro` also works in a Vite app that is not an Astro project. Install the runtime and the Vite plugin as well:
+
+::: code-group
+
+```sh [pnpm]
+pnpm add @lucide/astro @astrojs/runtime @astrojs/vite-plugin-astro
+```
+
+```sh [yarn]
+yarn add @lucide/astro @astrojs/runtime @astrojs/vite-plugin-astro
+```
+
+```sh [npm]
+npm install @lucide/astro @astrojs/runtime @astrojs/vite-plugin-astro
+```
+
+```sh [bun]
+bun add @lucide/astro @astrojs/runtime @astrojs/vite-plugin-astro
+```
+
+:::
+
+Add the plugin as described in the [Astro Vite plugin](https://docs.astro.build/en/reference/vite-plugin-astro/) guide. In `.astro` files, use icons the same way as in [Importing your first icon](#importing-your-first-icon).

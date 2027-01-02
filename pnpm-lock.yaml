@@ -228,9 +228,15 @@ catalogs:
     '@astrojs/check':
       specifier: ^0.9.12
       version: 0.9.12
+    '@astrojs/runtime':
+      specifier: ^0.1.4
+      version: 0.1.6
     '@astrojs/ts-plugin':
       specifier: ^1.11.1
       version: 1.11.1
+    '@astrojs/vite-plugin-astro':
+      specifier: ^0.1.6
+      version: 0.1.9
     '@babel/core':
       specifier: ^8.1.9
       version: 8.1.9
@@ -1027,6 +1033,71 @@ importers:
         specifier: 'catalog:'
         version: 3.4.5(typescript@6.0.3)
 
+  integrations/lucide-astro/astro:
+    dependencies:
+      '@astrojs/runtime':
+        specifier: 'catalog:'
+        version: 0.1.6
+      '@lucide/astro':
+        specifier: workspace:*
+        version: link:../../../packages/astro
+      astro:
+        specifier: 'catalog:'
+        version: 7.5.4(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(@vercel/blob@3.0.1)(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+    devDependencies:
+      '@astrojs/check':
+        specifier: 'catalog:'
+        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@6.0.3)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+
+  integrations/lucide-astro/vite:
+    dependencies:
+      '@astrojs/runtime':
+        specifier: 'catalog:'
+        version: 0.1.6
+      '@astrojs/vite-plugin-astro':
+        specifier: 'catalog:'
+        version: 0.1.9(@typescript-eslint/types@8.79.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      '@lucide/astro':
+        specifier: workspace:*
+        version: link:../../../packages/astro
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+
   integrations/lucide-hono/vite:
     dependencies:
       '@lucide/hono':
@@ -1696,9 +1767,15 @@ importers:
       '@astrojs/check':
         specifier: 'catalog:'
         version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@6.0.3)
+      '@astrojs/runtime':
+        specifier: 'catalog:'
+        version: 0.1.6
       '@astrojs/ts-plugin':
         specifier: 'catalog:'
         version: 1.11.1(typescript@6.0.3)
+      '@astrojs/vite-plugin-astro':
+        specifier: 'catalog:'
+        version: 0.1.9(@typescript-eslint/types@8.79.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
       '@lucide/build-icons':
         specifier: workspace:*
         version: link:../../tools/build-icons

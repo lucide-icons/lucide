@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-Lucide icon library for Astro sites and applications.
+Lucide icon library for Astro 7 and Vite.
 </p>
 
 <div align="center">
@@ -28,7 +28,9 @@ Lucide icon library for Astro sites and applications.
 
 # Lucide Astro
 
-Implementation of the Lucide icon library for Astro applications.
+Implementation of the Lucide icon library for Astro 7.
+
+Icons are Astro components. In a Vite app, use them with the [Astro Vite plugin](https://docs.astro.build/en/reference/vite-plugin-astro/).
 
 ## Installation
 

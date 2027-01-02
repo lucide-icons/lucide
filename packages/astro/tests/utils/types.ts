@@ -1,34 +1,20 @@
 import type { queries, BoundFunctions } from '@testing-library/dom';
-import type { ContainerRenderOptions } from 'astro/container';
-import type { ComponentProps } from 'astro/types';
-import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import type { AstroComponentFactory } from '@astrojs/runtime';
+import type { AstroComponent } from '../../src/types';
 
-export type RenderFn = <T = PossibleComponentType>(
-  AstroComponent: T,
-  options?: RenderFnOptions<T>,
-) => RenderResult;
+export type RenderOptions = {
+  props?: Record<string, unknown>;
+  slots?: Record<string, string>;
+};
 
-type RenderFnOptions<T> = T extends AstroComponentVirtualType
-  ? ContainerRenderOptionsWithInferedProps<T>
-  : ContainerRenderOptions;
+export type Renderable = AstroComponentFactory | AstroComponent;
 
-type RenderResult = Promise<
+export type RenderFn = (
+  component: Renderable,
+  options?: RenderOptions,
+) => Promise<
   {
     container: HTMLElement;
     html: string;
-  } & Queries
+  } & BoundFunctions<typeof queries>
 >;
-
-type ContainerRenderOptionsWithInferedProps<T extends AstroComponentVirtualType> = Omit<
-  ContainerRenderOptions,
-  'props'
-> & {
-  props?: ComponentProps<T>;
-};
-
-// types may either be coming from the compiler (through the language tools)
-// or from the Astro component's signature itself
-type PossibleComponentType = AstroComponentFactory | AstroComponentVirtualType;
-type AstroComponentVirtualType = (args: any) => any;
-
-type Queries = BoundFunctions<typeof queries>;

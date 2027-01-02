@@ -1,0 +1,37 @@
+---
+import { Camera, Circle, Droplet, Edit2, Icon, Pen } from '@lucide/astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lucide Astro</title>
+  </head>
+  <body>
+    <main aria-label="Lucide integration">
+      <Camera data-testid="static-icon" />
+      <Droplet
+        data-testid="custom-icon"
+        class="consumer-icon"
+        color="red"
+        size={48}
+        stroke-width={4}
+        nonScalingStroke
+      />
+      <Pen data-testid="alias-icon" />
+      <Edit2 data-testid="canonical-icon" />
+      <Circle
+        data-testid="labelled-icon"
+        aria-label="Labelled circle"
+      />
+      <Camera data-testid="slotted-icon">
+        <title>Slot title</title>
+      </Camera>
+      <Icon
+        data-testid="icon-component"
+        iconNode={[]}
+      />
+      <a href="/about">About</a>
+    </main>
+  </body>
+</html>

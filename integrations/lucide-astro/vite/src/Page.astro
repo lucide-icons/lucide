@@ -1,0 +1,43 @@
+---
+import { Camera, Circle, Droplet, Edit2, Icon, Info, Pen } from '@lucide/astro';
+
+interface Props {
+  variant?: 'home' | 'about';
+}
+
+const { variant = 'home' } = Astro.props;
+---
+
+{
+  variant === 'about' ? (
+    <main aria-label="About">
+      <Info data-testid="route-icon" />
+    </main>
+  ) : (
+    <main aria-label="Lucide integration">
+      <Camera data-testid="static-icon" />
+      <Droplet
+        data-testid="custom-icon"
+        class="consumer-icon"
+        color="red"
+        size={48}
+        stroke-width={4}
+        nonScalingStroke
+      />
+      <Pen data-testid="alias-icon" />
+      <Edit2 data-testid="canonical-icon" />
+      <Circle
+        data-testid="labelled-icon"
+        aria-label="Labelled circle"
+      />
+      <Camera data-testid="slotted-icon">
+        <title>Slot title</title>
+      </Camera>
+      <Icon
+        data-testid="icon-component"
+        iconNode={[]}
+      />
+      <a href="/about">About</a>
+    </main>
+  )
+}
