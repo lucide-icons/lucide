@@ -5,9 +5,14 @@
     "csandman",
     "ericfennis"
   ],
-  "use-cases": [],
+  "use-cases": [
+    "Ending an authenticated session"
+  ],
   "tags": [
     "sign out",
+    "sign-out",
+    "signout",
+    "logout",
     "arrow",
     "exit",
     "auth",

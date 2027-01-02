@@ -14,6 +14,6 @@
     "up"
   ],
   "categories": [
-    "layout"
+    "$extends:panel-top"
   ]
 }
